@@ -20,16 +20,22 @@
 #include <gtk/gtk.h>
 
 #include "stage.hpp"
-#include "canvas_module.hpp"
+#include "players_list.hpp"
 
-class Splitting : public virtual Stage_c, public CanvasModule_c
+class Tournament;
+
+class Splitting : public virtual Stage_c, public PlayersList
 {
   public:
     static void Init ();
 
+    static void SetHostTournament (Tournament *tournament);
+
     Splitting (StageClass *stage_class);
 
     void Save (xmlTextWriter *xml_writer);
+
+    void OnMove ();
 
   public:
     static const gchar *_class_name;
@@ -38,10 +44,11 @@ class Splitting : public virtual Stage_c, public CanvasModule_c
   private:
     void OnLocked ();
     void OnUnLocked ();
+    void Display ();
     void Wipe ();
 
   private:
-    void OnAttrListUpdated ();
+    static Tournament *_tournament;
 
     static Stage_c *CreateInstance (StageClass *stage_class);
 
