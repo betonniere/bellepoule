@@ -18,11 +18,12 @@
 #define score_hpp
 
 #include "object.hpp"
+#include "data.hpp"
 
 class Score_c : public Object_c
 {
   public:
-    Score_c  (guint max_score);
+    Score_c  (Data *max);
     ~Score_c ();
 
     gboolean IsKnown ();
@@ -39,12 +40,10 @@ class Score_c : public Object_c
 
     gboolean IsConsistentWith (Score_c *with);
 
-    void SetMaxScore (guint max_score);
-
   private:
-    gboolean  _is_known;
-    guint     _max_score;
-    guint     _score;
+    gboolean   _is_known;
+    Data      *_max;
+    guint      _score;
 };
 
 #endif
