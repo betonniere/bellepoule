@@ -37,7 +37,7 @@ msgid "Choisissez un fichier de tireurs ? importer ..."
 msgstr ""
 
 #: ../../sources/checkin.cpp:474
-msgid "All FFE files (.FFF)"
+msgid "Tous Tous Tous Tous Tous (.FFF)"
 msgstr ""
 
 #: ../../sources/checkin.cpp:485 ../../sources/general_classification.cpp:208
