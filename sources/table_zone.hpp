@@ -55,16 +55,6 @@ class TableZone : public DropZone
     virtual ~TableZone ();
 
     guint GetNbMatchs ();
-
-    static gboolean OnEnterNotify  (GooCanvasItem    *item,
-                                    GooCanvasItem    *target_item,
-                                    GdkEventCrossing *event,
-                                    TableZone    *sector);
-
-    static gboolean OnLeaveNotify  (GooCanvasItem    *item,
-                                    GooCanvasItem    *target_item,
-                                    GdkEventCrossing *event,
-                                    TableZone    *sector);
 };
 
 #endif
