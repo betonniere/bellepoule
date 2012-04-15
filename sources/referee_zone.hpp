@@ -45,7 +45,7 @@ class RefereeZone : public DropZone
 
     virtual void RemoveReferee (Player *referee);
 
-    void BookReferee (Player *referee);
+    virtual void BookReferee (Player *referee);
 
     void FreeReferee (Player *referee);
 
