@@ -22,9 +22,9 @@
 #include "object.hpp"
 #include "module.hpp"
 #include "pool.hpp"
-#include "drop_zone.hpp"
+#include "referee_zone.hpp"
 
-class PoolZone : public DropZone
+class PoolZone : public RefereeZone
 {
   public:
     PoolZone (Module *container,
@@ -32,18 +32,16 @@ class PoolZone : public DropZone
 
     void Draw (GooCanvasItem *root_item);
 
-    void AddReferee (Player *referee);
-
-    void RemoveReferee (Player *referee);
-
     Pool *GetPool ();
 
   private:
-    static GtkTargetEntry  _dnd_target_list[];
-
     Pool *_pool;
 
     virtual ~PoolZone ();
+
+    void AddReferee (Player *referee);
+
+    void RemoveReferee (Player *referee);
 
     guint GetNbMatchs ();
 };
