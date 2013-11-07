@@ -18,39 +18,24 @@
 #define flash_code_hpp
 
 #include "util/object.hpp"
-#include "network/wifi_network.hpp"
-
-class Player;
 
 class FlashCode : public Object
 {
   public:
-    FlashCode (const gchar *user_name);
+    FlashCode (const gchar *text);
 
-    FlashCode (Player *player);
+    GdkPixbuf *GetPixbuf (guint pixel_size = 3);
 
-    void SetWifiNetwork (Net::WifiNetwork *network);
+  protected:
+    gchar *_text;
 
-    GdkPixbuf *GetPixbuf ();
+    virtual ~FlashCode ();
 
   private:
-    static Net::WifiNetwork *_wifi_network;
-
-    gchar     *_user_name;
-    gchar     *_key;
-    Player    *_player;
-    GdkPixbuf *_pixbuf;
-
-    gchar *GetNetwork ();
-
-    gchar *GetIpAddress ();
-
-    gchar *GetKey ();
-
     static void DestroyPixbuf (guchar   *pixels,
                                gpointer  data);
 
-    virtual ~FlashCode ();
+    virtual gchar *GetText ();
 };
 
 #endif
