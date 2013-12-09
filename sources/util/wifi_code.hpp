@@ -33,6 +33,8 @@ class WifiCode : public FlashCode
 
     void SetWifiNetwork (Net::WifiNetwork *network);
 
+    gchar *GetKey ();
+
   private:
     static Net::WifiNetwork *_wifi_network;
     Player                  *_player;
@@ -41,8 +43,6 @@ class WifiCode : public FlashCode
     gchar *GetNetwork ();
 
     gchar *GetIpAddress ();
-
-    gchar *GetKey ();
 
     virtual ~WifiCode ();
 
