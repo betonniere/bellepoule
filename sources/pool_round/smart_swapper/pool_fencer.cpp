@@ -19,7 +19,6 @@
 #include "pool_round/pool.hpp"
 #include "pool_round/pool_zone.hpp"
 
-#include "criteria_profile.hpp"
 #include "pool_data.hpp"
 #include "pool_fencer.hpp"
 
