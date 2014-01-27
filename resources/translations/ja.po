@@ -1,0 +1,757 @@
+# Japanese translation for bellepoule
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the bellepoule package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bellepoule\n"
+"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2013-04-23 15:21+0200\n"
+"PO-Revision-Date: 2014-01-26 10:46+0000\n"
+"Last-Translator: brun <Unknown>\n"
+"Language-Team: Japanese <ja@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Launchpad-Export-Date: 2014-01-27 05:27+0000\n"
+"X-Generator: Launchpad (build 16914)\n"
+
+msgid "Sabre"
+msgstr "サーブル"
+
+msgid "Epée"
+msgstr "エペ"
+
+msgid "Foil"
+msgstr "フルーレ"
+
+msgid "Kendo"
+msgstr "剣道"
+
+msgid "Male"
+msgstr "男性"
+
+msgid "Female"
+msgstr "女性"
+
+msgid "Mixed"
+msgstr ""
+
+msgid "U8"
+msgstr "U8"
+
+msgid "U10"
+msgstr "U10"
+
+msgid "U12"
+msgstr "U12"
+
+msgid "U14"
+msgstr "U14"
+
+msgid "U16"
+msgstr "U16"
+
+msgid "U18"
+msgstr "U18"
+
+msgid "Senior"
+msgstr ""
+
+msgid "Veteran"
+msgstr "ベテラン"
+
+msgid "Choose a file..."
+msgstr "ファイルの選択..."
+
+msgid "BellePoule files (.cotcot)"
+msgstr "ベルプルのファイル (.cotcot)"
+
+msgid "All files"
+msgstr "すべてのファイル"
+
+msgid "ref"
+msgstr ""
+
+msgid "place"
+msgstr "場所"
+
+msgid "last name"
+msgstr "姓"
+
+msgid "first name"
+msgstr "名"
+
+msgid "date of birth"
+msgstr "生年月日"
+
+msgid "gender"
+msgstr "性別"
+
+msgid "country"
+msgstr "国"
+
+msgid "league"
+msgstr "リーグ"
+
+msgid "club"
+msgstr "クラブ"
+
+msgid "licence"
+msgstr "ライセンス"
+
+msgid "smartphone"
+msgstr "スマートフォン"
+
+msgid "rate"
+msgstr ""
+
+msgid "level"
+msgstr "レベル"
+
+msgid "ranking"
+msgstr "ランキング"
+
+msgid "start rank"
+msgstr "始めるのランク"
+
+msgid "presence"
+msgstr "出席"
+
+msgid "exported"
+msgstr "エクスポート"
+
+msgid "global status"
+msgstr ""
+
+msgid "Qualified"
+msgstr "資格のある"
+
+msgid "Not qualified"
+msgstr "資格がない"
+
+msgid "Withdrawal"
+msgstr ""
+
+msgid "Excluded"
+msgstr "除外"
+
+msgid "Forfeit"
+msgstr "負ける"
+
+msgid "status"
+msgstr "ステータス"
+
+msgid "pool #"
+msgstr "プール＃"
+
+msgid "Vict./Bouts (‰)"
+msgstr "勝つ/試合 (‰)"
+
+msgid "index"
+msgstr "インデックス"
+
+msgid "Hits scored"
+msgstr ""
+
+msgid "Round start rank"
+msgstr ""
+
+msgid "availability"
+msgstr "可用性"
+
+msgid "Busy"
+msgstr "忙しい"
+
+msgid "Absent"
+msgstr "欠勤"
+
+msgid "Free"
+msgstr "空き"
+
+msgid "Formula"
+msgstr "式"
+
+#, c-format
+msgid "Round #%d"
+msgstr "ラウンド #%d"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>今のラウンドキャンセルしたいですか？</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "前のラウンドに行く？"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "このラウンドのすべての入力はキャンセルされます。"
+
+msgid "Payment book"
+msgstr "納付書"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Restart BellePoule for this change to take effect"
+msgstr "この変更を有効にするにベルプルを再起動"
+
+msgid "Choose a competion file to open... "
+msgstr "開くために競争ファイルを選択してください... "
+
+msgid "Competition files (.cotcot / .xml)"
+msgstr "競争のファイル　(.cotcot / .xml)"
+
+msgid "Recently opened files"
+msgstr "最近開いたファイル"
+
+msgid "BellePoule files"
+msgstr "ベルプルのファイル"
+
+msgid "Meal tickets"
+msgstr "食券"
+
+msgid "Choose a backup files location..."
+msgstr "バックアップファイルの場所を選んでください"
+
+msgid "<b><big>Do you really want to quit BellePoule</big></b>"
+msgstr "<b><big>本当にベルプルを終了しますか</big></b>"
+
+msgid "Quit BellePoule?"
+msgstr "ベルプルを終了しますか？"
+
+msgid "All the unsaved competions will be lost."
+msgstr "すべての保存されていない競技は失われます。"
+
+msgid "<b><big>What do you want to print?</big></b>"
+msgstr "b><big>何を印刷したいのですか？</big></b>"
+
+msgid "Fencer list printing"
+msgstr "フェンサーリスト印刷"
+
+msgid "Choose a fencer file to import..."
+msgstr ""
+
+msgid "Fencer files"
+msgstr ""
+
+msgid "Referee files"
+msgstr ""
+
+msgid "List of registered"
+msgstr ""
+
+msgid "List of presents"
+msgstr ""
+
+msgid "List of absents"
+msgstr ""
+
+msgid "Fencer list"
+msgstr ""
+
+msgid "Check-in"
+msgstr ""
+
+msgid "Fencer"
+msgstr ""
+
+msgid "Referee"
+msgstr ""
+
+msgid ""
+"Uncheck this box to quicken the data input. The corresponding field will be "
+"ignored on TAB key pressed."
+msgstr ""
+
+msgid "General classification"
+msgstr ""
+
+msgid "Choose a target file..."
+msgstr ""
+
+msgid "All Excel files (.CSV)"
+msgstr ""
+
+msgid "All FFF files (.FFF)"
+msgstr ""
+
+msgid "All PDF files (.PDF)"
+msgstr ""
+
+msgid "Split"
+msgstr ""
+
+msgid "List of fencers to extract"
+msgstr ""
+
+#, c-format
+msgid "Pool #%02d"
+msgstr ""
+
+msgid "Piste"
+msgstr ""
+
+msgid "Signature"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Victories"
+msgstr ""
+
+msgid "Vict./Matchs"
+msgstr ""
+
+msgid "H. scored"
+msgstr ""
+
+msgid "H. received"
+msgstr ""
+
+msgid "Index"
+msgstr ""
+
+msgid "Place"
+msgstr ""
+
+msgid "Pools arrangement"
+msgstr ""
+
+msgid "<i>None</i>"
+msgstr ""
+
+msgid "or"
+msgstr ""
+
+msgid "Wrong fencers count!"
+msgstr ""
+
+msgid "Allocation"
+msgstr ""
+
+msgid "Pools"
+msgstr ""
+
+msgid "<b><big>Print...</big></b>"
+msgstr ""
+
+msgid "Pool sheets printing"
+msgstr ""
+
+msgid "Bout without winner!"
+msgstr ""
+
+msgid "Pools classification"
+msgstr ""
+
+msgid "Winner"
+msgstr ""
+
+msgid "Final"
+msgstr ""
+
+msgid "Semi-final"
+msgstr ""
+
+#, c-format
+msgid "Table of %d"
+msgstr ""
+
+msgid "Place #"
+msgstr ""
+
+msgid ""
+"<b><big>Which score sheets of the selected table do you want to "
+"print?</big></b>"
+msgstr ""
+
+msgid "Table printing"
+msgstr ""
+
+msgid "cutting"
+msgstr ""
+
+#, c-format
+msgid "Match %s"
+msgstr ""
+
+msgid "Table"
+msgstr ""
+
+#, c-format
+msgid "%s: score sheets printing"
+msgstr ""
+
+msgid "No winner!"
+msgstr ""
+
+msgid "Table classification"
+msgstr ""
+
+msgid "Long text"
+msgstr ""
+
+msgid "Short text"
+msgstr ""
+
+msgid "Graphic"
+msgstr ""
+
+msgid "Data to display"
+msgstr ""
+
+msgid "Visibility"
+msgstr ""
+
+msgid "Data"
+msgstr ""
+
+msgid "Look"
+msgstr ""
+
+msgid "All the presents"
+msgstr ""
+
+msgid "All the absents"
+msgstr ""
+
+msgid "Presents"
+msgstr ""
+
+msgid "Absents"
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "Import fencer file"
+msgstr ""
+
+msgid "Date of competition"
+msgstr ""
+
+msgid "Competition properties"
+msgstr ""
+
+msgid "Weapon"
+msgstr ""
+
+msgid "Gender"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "<b>Type</b>"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Organizer"
+msgstr ""
+
+msgid "Web site"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "<b>Overviews</b>"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Scratch"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "<b>Date / Time</b>"
+msgstr ""
+
+msgid "Allow"
+msgstr ""
+
+msgid "Forbid"
+msgstr ""
+
+msgid ""
+"Automatic\n"
+"score\n"
+"stuffing"
+msgstr ""
+
+msgid "<b>Scores</b>"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "FTP server"
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "<b>Publisher URL</b>"
+msgstr ""
+
+msgid "Publication"
+msgstr ""
+
+msgid "Save the current state of the competition."
+msgstr ""
+
+msgid "To specify the features of the competition."
+msgstr ""
+
+msgid ""
+"To configure the schedule of the competition in terms of pools, tables and "
+"other rounds."
+msgstr ""
+
+msgid "Referees"
+msgstr ""
+
+msgid "Man"
+msgstr ""
+
+msgid "Add a fencer"
+msgstr ""
+
+msgid ""
+"Export the general classification to a .csv file that a spreadsheet like "
+"Excel or OpenOffice can open."
+msgstr ""
+
+msgid "Export to CSV"
+msgstr ""
+
+msgid "Export to FFF"
+msgstr ""
+
+msgid "Export to PDF"
+msgstr ""
+
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Number of pools"
+msgstr ""
+
+msgid "Fencers / pools"
+msgstr ""
+
+msgid "Swapping"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Max score"
+msgstr ""
+
+msgid "Number"
+msgstr ""
+
+msgid "Seeding"
+msgstr ""
+
+msgid "Balanced"
+msgstr ""
+
+msgid "Grouped by strength"
+msgstr ""
+
+msgid "All the pools"
+msgstr ""
+
+msgid "Only the selected pool"
+msgstr ""
+
+msgid "<b>What?</b>"
+msgstr ""
+
+msgid "For arbitration"
+msgstr ""
+
+msgid "Content designed for the referees."
+msgstr ""
+
+msgid "For the bulletin board"
+msgstr ""
+
+msgid "<b>For what?</b>"
+msgstr ""
+
+msgid "Classification"
+msgstr ""
+
+msgid "Automatic stuffing"
+msgstr ""
+
+msgid "Combined classification"
+msgstr ""
+
+msgid ""
+"The classification cumulating  the current score and the scores of the "
+"previous pool rounds."
+msgstr ""
+
+msgid "Single classification"
+msgstr ""
+
+msgid ""
+"The classification of the current round that doesn't take into account the "
+"scores of the previous rounds. "
+msgstr ""
+
+msgid "Import referee file"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "<b>Schedule</b>"
+msgstr ""
+
+msgid "<b>Parameters</b>"
+msgstr ""
+
+msgid "Previous round"
+msgstr ""
+
+msgid "Next round"
+msgstr ""
+
+msgid "Select the fencers to move to a new competition."
+msgstr ""
+
+msgid "The table"
+msgstr ""
+
+msgid "Score sheets"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "All the score sheets"
+msgstr ""
+
+msgid "The pending score sheets"
+msgstr ""
+
+msgid "<b>Match</b>"
+msgstr ""
+
+msgid "A fencer"
+msgstr ""
+
+msgid "B fencer"
+msgstr ""
+
+msgid "<b>Score</b>"
+msgstr ""
+
+msgid "Fenced places"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Third place"
+msgstr ""
+
+msgid "Fill in a match"
+msgstr ""
+
+msgid ""
+"Fill in all the scores randomly.\n"
+"To activate/deactivate this button, go to the properties of the competition."
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "For place"
+msgstr ""
+
+msgid "Zoom"
+msgstr ""
+
+msgid ""
+"Fencing tournament management software.\n"
+"\n"
+"\n"
+msgstr ""
+
+msgid "Broadcasted competitions"
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "host"
+msgstr ""
+
+msgid "BellePoule - Fencing tournament"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Recently opened"
+msgstr ""
+
+msgid "Watch"
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+msgid "Backup files location..."
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "Print meal tickets"
+msgstr ""
+
+msgid "Print payment book"
+msgstr ""
+
+msgid "New version!"
+msgstr ""
+
+msgid "Open an example..."
+msgstr ""
+
+msgid "User manual"
+msgstr ""
+
+msgid "Fencer file template (.csv)"
+msgstr ""
