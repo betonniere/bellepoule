@@ -17,9 +17,6 @@
 #ifndef cryptor_hpp
 #define cryptor_hpp
 
-#include <openssl/aes.h>
-#include <openssl/evp.h>
-
 #include "util/object.hpp"
 
 namespace Net
