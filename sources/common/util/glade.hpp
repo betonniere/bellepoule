@@ -32,6 +32,7 @@ class Glade : public Object
     GtkWidget *GetWidget        (const gchar *name);
     GObject   *GetGObject       (const gchar *name);
     void       DetachFromParent (GtkWidget *widget);
+    GSList    *GetObjectList    ();
 
   private:
     static guint  _stamp;
