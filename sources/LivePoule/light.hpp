@@ -26,7 +26,6 @@ class Light : public Object
 {
   public:
     Light (GtkWidget *w,
-           guint      pin,
            ...);
 
     static void SetEventHandler (Gpio::EventHandler handler);
@@ -38,10 +37,13 @@ class Light : public Object
 
     void SwitchOff ();
 
+    void WireGpioPin (const gchar *state,
+                      guint        pin_id);
+
   private:
     static Gpio::EventHandler  _event_handler;
     GtkWidget                 *_widget;
-    Gpio                      *_pin;
+    GList                     *_pin_list;
 
     virtual ~Light ();
 };

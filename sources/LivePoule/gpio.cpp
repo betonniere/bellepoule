@@ -26,22 +26,21 @@
 #include "gpio.hpp"
 
 // --------------------------------------------------------------------------------
-Gpio::Gpio (guint        pin,
+Gpio::Gpio (guint        pin_id,
             EventHandler handler)
   : Object ("Gpio")
 {
-  _pin           = pin;
-  _event_handler = handler;
+  _pin_id = pin_id;
 
 #ifdef WIRING_PI
-  pinMode         (_pin, INPUT);
-  pullUpDnControl (_pin, PUD_UP);
+  pinMode         (_pin_id, INPUT);
+  pullUpDnControl (_pin_id, PUD_UP);
 
-  if (wiringPiISR (pin,
+  if (wiringPiISR (pin_id,
                    INT_EDGE_BOTH,
                    handler) < 0)
   {
-    g_warning ("OnSignal[%d] registration error", pin);
+    g_warning ("OnSignal[%d] registration error", pin_id);
   }
 #endif
 }
@@ -60,11 +59,11 @@ void Gpio::Init ()
 }
 
 // --------------------------------------------------------------------------------
-guint Gpio::GetState ()
+guint Gpio::GetVoltageState ()
 {
 #ifdef WIRING_PI
-  return digitalRead (_pin);
+  return digitalRead (_pin_id);
 #else
-  return 0;
+  return 1;
 #endif
 }
