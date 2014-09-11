@@ -18,8 +18,8 @@
 #include "scoring_machine.hpp"
 
 // --------------------------------------------------------------------------------
-ScoringMachine::ScoringMachine ()
-  : Object ("ScoringMachine")
+ScoringMachine::ScoringMachine (const gchar *class_name)
+  : Object (class_name)
 {
 }
 
@@ -32,31 +32,15 @@ ScoringMachine::~ScoringMachine ()
 void ScoringMachine::ConnectToLights (GData *lights)
 {
   g_datalist_foreach (&lights,
-                      (GDataForeachFunc) ScoringMachine::OnConnect,
+                      (GDataForeachFunc) ScoringMachine::ConnectToLight,
                       this);
 }
 
 // --------------------------------------------------------------------------------
-void ScoringMachine::OnConnect (GQuark          quark,
-                                Light          *light,
-                                ScoringMachine *machine)
+void ScoringMachine::ConnectToLight (GQuark          quark,
+                                     Light          *light,
+                                     ScoringMachine *machine)
 {
-  if (quark == g_quark_from_string ("red_hit_light"))
-  {
-    light->WireGpioPin ("valid",     0);
-    light->WireGpioPin ("non-valid", 1);
-  }
-  else if (quark == g_quark_from_string ("red_failure_light"))
-  {
-    light->WireGpioPin ("on", 2);
-  }
-  else if (quark == g_quark_from_string ("green_hit_light"))
-  {
-    light->WireGpioPin ("valid",     3);
-    light->WireGpioPin ("non-valid", 4);
-  }
-  else if (quark == g_quark_from_string ("green_failure_light"))
-  {
-    light->WireGpioPin ("on", 5);
-  }
+  machine->Wire (quark,
+                 light);
 }

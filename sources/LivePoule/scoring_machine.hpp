@@ -18,20 +18,25 @@
 #define scoring_machine_hpp
 
 #include "util/object.hpp"
+#include "light.hpp"
 
 class ScoringMachine : public Object
 {
   public:
-    ScoringMachine ();
-
     void ConnectToLights (GData *lights);
 
-  private:
+  protected:
+    ScoringMachine (const gchar *class_name);
+
     virtual ~ScoringMachine ();
 
-    static void OnConnect (GQuark          quark,
-                           Light          *light,
-                           ScoringMachine *machine);
+    virtual void Wire (GQuark  quark,
+                       Light  *light) = 0;
+
+  private:
+    static void ConnectToLight (GQuark          quark,
+                                Light          *light,
+                                ScoringMachine *machine);
 };
 
 #endif
