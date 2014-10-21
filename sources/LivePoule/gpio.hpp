@@ -22,16 +22,13 @@
 class Gpio : public Object
 {
   public:
-    typedef void (*EventHandler) (void *context);
-
-  public:
     static void Init ();
 
-    Gpio (guint         pin_id,
-          EventHandler  handler,
-          void         *context,
-          guint         edge,
-          gboolean      fake_event_allowed = FALSE);
+    Gpio (guint        pin_id,
+          GSourceFunc  handler,
+          void        *context);
+
+    void GenerateFakeEvent ();
 
     guint GetVoltageState ();
 
@@ -41,8 +38,10 @@ class Gpio : public Object
   private:
     guint         _pin_id;
     guint         _fake_voltage;
-    EventHandler  _event_handler;
+    GSourceFunc   _event_handler;
     void         *_context;
+
+    static void OnEvent (Gpio *gpio);
 
     static gpointer FakeLoop (Gpio *gpio);
 };
