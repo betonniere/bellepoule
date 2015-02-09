@@ -1,8 +1,8 @@
-#EXEC    = bellepoulebeta
-EXEC    = bellepoule
-TARGET  = Release
+EXEC    = bellepoulebeta
+#EXEC    = bellepoule
+TARGET  = Debug
 PACKAGE = /local/$(USER)/$(EXEC)
-VERSION = 4.1
+VERSION = 4.2
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
