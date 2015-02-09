@@ -1065,6 +1065,7 @@ void Tournament::EnumerateLanguages ()
           g_setenv ("LANGUAGE",
                     tokens[0],
                     TRUE);
+          textdomain ("BellePoule");
 
           g_strdelimit (tokens[1],
                         "\n\r",
@@ -1099,6 +1100,7 @@ void Tournament::EnumerateLanguages ()
         g_setenv ("LANGUAGE",
                   original_env,
                   TRUE);
+        textdomain ("BellePoule");
         g_free (original_env);
       }
       else
