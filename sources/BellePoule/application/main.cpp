@@ -236,6 +236,7 @@ int main (int argc, char **argv)
           g_setenv ("LANGUAGE",
                     user_language,
                     TRUE);
+          g_free (user_language);
         }
       }
 

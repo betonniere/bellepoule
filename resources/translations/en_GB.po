@@ -7,14 +7,14 @@ msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-12-10 09:00+0100\n"
-"PO-Revision-Date: 2014-04-28 08:36+0000\n"
-"Last-Translator: Mikael Hiort af Ornäs <lakritslemmel@hotmail.com>\n"
+"PO-Revision-Date: 2015-02-14 12:36+0000\n"
+"Last-Translator: Dom134 <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2015-01-21 05:39+0000\n"
-"X-Generator: Launchpad (build 17306)\n"
+"X-Launchpad-Export-Date: 2015-02-15 05:43+0000\n"
+"X-Generator: Launchpad (build 17341)\n"
 
 msgid "Classification"
 msgstr "Classification"
@@ -65,16 +65,16 @@ msgid "Veteran"
 msgstr "Veteran"
 
 msgid "Veteran 1"
-msgstr ""
+msgstr "Veteran Cat 1"
 
 msgid "Veteran 2"
-msgstr ""
+msgstr "Veteran Cat 2"
 
 msgid "Veteran 3"
-msgstr ""
+msgstr "Veteran Cat 3"
 
 msgid "Veteran 4"
-msgstr ""
+msgstr "Veteran Cat 4"
 
 msgid "Choose a file..."
 msgstr "Choose a file..."
@@ -95,7 +95,7 @@ msgid "place"
 msgstr "place"
 
 msgid "team"
-msgstr ""
+msgstr "team"
 
 msgid "last name"
 msgstr "last name"
@@ -122,7 +122,7 @@ msgid "licence"
 msgstr "licence"
 
 msgid "IP address"
-msgstr ""
+msgstr "IP address"
 
 msgid "rate"
 msgstr "rate"
@@ -167,7 +167,7 @@ msgid "Victories"
 msgstr "Victories"
 
 msgid "Bouts"
-msgstr ""
+msgstr "Bouts"
 
 msgid "Vict./Bouts (‰)"
 msgstr "Vict./Bouts (‰)"
@@ -182,7 +182,7 @@ msgid "Round start rank"
 msgstr "Round start rank"
 
 msgid "promoted"
-msgstr ""
+msgstr "promoted"
 
 msgid "availability"
 msgstr "availability"
@@ -197,19 +197,19 @@ msgid "Free"
 msgstr "Free"
 
 msgid "connection"
-msgstr ""
+msgstr "connection"
 
 msgid "Broken"
-msgstr ""
+msgstr "Broken"
 
 msgid "Waiting"
-msgstr ""
+msgstr "Waiting"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Manual"
-msgstr ""
+msgstr "Manual"
 
 #, c-format
 msgid "Round #%d"
@@ -228,24 +228,26 @@ msgid "All the inputs of this round will be cancelled."
 msgstr "All the inputs of this round will be cancelled."
 
 msgid ""
-"<b><big>Because of ties, quota is exceeded.\n"
-"Do you want to add a barrage round?</big></b>"
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
 msgstr ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
 
 msgid "Barrage"
-msgstr ""
+msgstr "Barrage"
 
 msgid "Meal"
-msgstr ""
+msgstr "Meal"
 
 msgid "Drink"
-msgstr ""
+msgstr "Drink"
 
 msgid "Dessert"
-msgstr ""
+msgstr "Dessert"
 
 msgid "Coffee"
-msgstr ""
+msgstr "Coffee"
 
 msgid "Payment book"
 msgstr "Payment book"
@@ -311,13 +313,13 @@ msgid "Check-in"
 msgstr "Check-in"
 
 msgid "Expected fencers"
-msgstr ""
+msgstr "Expected fencers"
 
 msgid "Team size"
-msgstr ""
+msgstr "Team size"
 
 msgid "<b>Smartpoule</b> configuration code"
-msgstr ""
+msgstr "Configuration code for <b>SmartPoule</b>"
 
 msgid ""
 "Uncheck this box to quicken the data input. The corresponding field will be "
@@ -339,19 +341,19 @@ msgid "All PDF files (.PDF)"
 msgstr "All PDF files (.PDF)"
 
 msgid "All HTML files (.HTML)"
-msgstr ""
+msgstr "All HTML files (.HTML)"
 
 msgid "Copy"
-msgstr ""
+msgstr "Copy"
 
 msgid "Paste"
-msgstr ""
+msgstr "Paste"
 
 msgid "Choose a rank file to apply..."
-msgstr ""
+msgstr "Choose a rankings file to apply..."
 
 msgid "Rank files: cotcot, xml, txt (France)"
-msgstr ""
+msgstr "Rankings files: cotcot, xml, txt"
 
 msgid "Split"
 msgstr "Split"
@@ -366,7 +368,7 @@ msgid "or"
 msgstr "or"
 
 msgid "Swapping failed"
-msgstr ""
+msgstr "Swapping failed"
 
 msgid "Wrong fencers count!"
 msgstr "Invalid fencers count!"
@@ -502,25 +504,25 @@ msgid "<b>For what?</b>"
 msgstr "<b>For what?</b>"
 
 msgid "Promoted"
-msgstr ""
+msgstr "Promoted"
 
 msgid "Eliminated"
-msgstr ""
+msgstr "Eliminated"
 
 msgid "Team classification"
-msgstr ""
+msgstr "Team classification"
 
 msgid "Manually assigned"
-msgstr ""
+msgstr "Manually assigned"
 
 msgid "Derived from fencer classification"
 msgstr ""
 
 msgid "when unknown"
-msgstr ""
+msgstr "when unknown"
 
 msgid "Minimum team size"
-msgstr ""
+msgstr "Minimum team size"
 
 msgid "Fencer list printing"
 msgstr "Fencer list printing"
@@ -544,10 +546,10 @@ msgid "all"
 msgstr "all"
 
 msgid "Import fencers"
-msgstr ""
+msgstr "Import fencers"
 
 msgid "Import ranking"
-msgstr ""
+msgstr "Import ranking"
 
 msgid "Date of competition"
 msgstr "Date of competition"
@@ -565,10 +567,10 @@ msgid "Category"
 msgstr "Category"
 
 msgid "Individual"
-msgstr ""
+msgstr "Individual"
 
 msgid "Team"
-msgstr ""
+msgstr "Team"
 
 msgid "<b>Type</b>"
 msgstr "<b>Type</b>"
@@ -634,16 +636,16 @@ msgid "Man"
 msgstr "Man"
 
 msgid "Form"
-msgstr ""
+msgstr "Form"
 
 msgid "Export to <b>HTML</b>"
-msgstr ""
+msgstr "Export to <b>HTML</b>"
 
 msgid "Export to <b>FFF</b>"
-msgstr ""
+msgstr "Export to <b>FFF</b>"
 
 msgid "Export to <b>PDF</b>"
-msgstr ""
+msgstr "Export to <b>PDF</b>"
 
 msgid "Mask or unmask some data type as well as define their display order."
 msgstr "Mask or unmask some data type as well as define their display order."
@@ -718,7 +720,7 @@ msgid "Table printing"
 msgstr "Table printing"
 
 msgid "<b><big>How to print?</big></b>"
-msgstr ""
+msgstr "<b><big>Printing options</big></b>"
 
 msgid "The table"
 msgstr "The table"
@@ -786,16 +788,19 @@ msgstr ""
 "\n"
 
 msgid "Security"
-msgstr ""
+msgstr "Security"
 
 msgid "Passphrase"
-msgstr ""
+msgstr "Passphrase"
 
 msgid ""
-"Copy here your WIFI network parameters.\n"
-"They'll be used to automatically configure\n"
-"the smartphones running <b>SmartPoule</b>."
+"Enter your WIFI network settings here.\n"
+"They will be used to automatically configure\n"
+"the smarthphones running <b>SmartPoule</b>"
 msgstr ""
+"Enter your WIFI network settings here.\n"
+"They will be used to automatically configure\n"
+"the smarthphones running <b>SmartPoule</b>"
 
 msgid "User"
 msgstr "User"
@@ -807,10 +812,10 @@ msgid "FTP server"
 msgstr "FTP server"
 
 msgid "<b>Web site</b>"
-msgstr ""
+msgstr "<b>Website</b>"
 
 msgid "<b>Video server</b>"
-msgstr ""
+msgstr "<b>Video server</b>"
 
 msgid "BellePoule - Fencing tournament"
 msgstr "BellePoule - Fencing tournament"
@@ -843,7 +848,7 @@ msgid "Ecosystem"
 msgstr ""
 
 msgid "Score sheet scanner"
-msgstr ""
+msgstr "Score sheet scanner"
 
 msgid "New version!"
 msgstr "New version!"
@@ -862,9 +867,12 @@ msgid ""
 "to make your smarphone\n"
 "a score sheet scanner."
 msgstr ""
+"Scan this code with <b>SmartPoule</b>\n"
+"to make your smartphone\n"
+"a score sheet scanner."
 
 msgid "<b>Score sheet scanner</b>"
-msgstr ""
+msgstr "<b>Score sheet scanner</b>"
 
 #~ msgid "Masculin"
 #~ msgstr "Male"

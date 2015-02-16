@@ -116,6 +116,7 @@ Tournament::Tournament (gchar *filename)
       "Michel Relet",
       "Vincent Rémy",
       "Tina Schliemann",
+      "Dom Walden",
       "Claude Simonnot",
       "Sébastien Vermandel",
       NULL};
@@ -129,6 +130,7 @@ Tournament::Tournament (gchar *filename)
     gchar     *translators = g_strdup_printf ("Julien Diaz           (German)\n"
                                               "Tina Schliemann       (German)\n"
                                               "Michael Weber         (German)\n"
+                                              "Dom Walden            (English\n"
                                               "Aureliano Martini     (Italian)\n"
                                               "Jihwan Cho            (Korean)\n"
                                               "Marijn Somers         (Dutch)\n"
@@ -1043,10 +1045,7 @@ void Tournament::EnumerateLanguages ()
       const gchar *env     = g_getenv ("LANGUAGE");
       gchar  *original_env = NULL;
       GSList *group        = NULL;
-      gchar  *last_setting = g_key_file_get_string (_config_file,
-                                                    "Tournament",
-                                                    "interface_language",
-                                                    NULL);
+
       if (env)
       {
         original_env = g_strdup (env);
@@ -1082,7 +1081,7 @@ void Tournament::EnumerateLanguages ()
           g_signal_connect (item, "toggled",
                             G_CALLBACK (OnLocaleToggled), (void *)
                             g_strdup (tokens[0]));
-          if (last_setting && strcmp (last_setting, tokens[0]) == 0)
+          if (env && strcmp (env, tokens[0]) == 0)
           {
             gtk_menu_item_set_label (GTK_MENU_ITEM (_glade->GetWidget ("locale_menuitem")),
                                      tokens[0]);
@@ -1119,10 +1118,22 @@ void Tournament::EnumerateLanguages ()
 // --------------------------------------------------------------------------------
 gchar *Tournament::GetUserLanguage ()
 {
-  return g_key_file_get_string (_config_file,
-                                "Tournament",
-                                "interface_language",
-                                NULL);
+  gchar *language = g_key_file_get_string (_config_file,
+                                           "Tournament",
+                                           "interface_language",
+                                           NULL);
+
+  if (language == NULL)
+  {
+    language = g_ascii_strdown (setlocale (LC_ALL, NULL), -1);
+
+    if (language && (strlen (language) >= 2))
+    {
+      language[2] = '\0';
+    }
+  }
+
+  return language;
 }
 
 // --------------------------------------------------------------------------------
@@ -1280,11 +1291,33 @@ void Tournament::OnSave ()
 // --------------------------------------------------------------------------------
 void Tournament::OnOpenUserManual ()
 {
-  gchar *uri;
+  gchar *uri           = NULL;
+  gchar *language_code = g_key_file_get_string (_config_file,
+                                                "Tournament",
+                                                "interface_language",
+                                                NULL);
+
+  if (language_code)
+  {
+    uri = g_build_filename (_share_dir, "resources", "translations", language_code, "user_manual.pdf", NULL);
+
+    if (g_file_test (uri,
+                     G_FILE_TEST_EXISTS) == FALSE)
+    {
+      g_free (uri);
+      uri = NULL;
+    }
+
+    g_free (language_code);
+  }
+
+  if (uri == NULL)
+  {
+    uri = g_build_filename (_share_dir, "resources", "translations", "user_manual.pdf", NULL);
+  }
+
 
 #ifdef WINDOWS_TEMPORARY_PATCH
-  uri = g_build_filename (_share_dir, "resources", "user_manual.pdf", NULL);
-
   ShellExecute (NULL,
                 "open",
                 uri,
@@ -1292,12 +1325,15 @@ void Tournament::OnOpenUserManual ()
                 NULL,
                 SW_SHOWNORMAL);
 #else
-  uri = g_build_filename ("file://", _share_dir, "resources", "user_manual.pdf", NULL);
+  {
+    gchar *full_uri = g_build_filename ("file://", uri, NULL);
 
-  gtk_show_uri (NULL,
-                uri,
-                GDK_CURRENT_TIME,
-                NULL);
+    gtk_show_uri (NULL,
+                  full_uri,
+                  GDK_CURRENT_TIME,
+                  NULL);
+    g_free (full_uri);
+  }
 #endif
 
   g_free (uri);
