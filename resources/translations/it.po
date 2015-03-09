@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-02-16 10:21+0100\n"
+"POT-Creation-Date: 2015-03-09 14:54+0100\n"
 "PO-Revision-Date: 2015-03-04 06:48+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -848,8 +848,14 @@ msgstr "Stampa elenco pagamenti"
 msgid "Ecosystem"
 msgstr "Ecosystem"
 
+msgid "WIFI"
+msgstr ""
+
 msgid "Score sheet scanner"
 msgstr "Scanner codici QR"
+
+msgid "Publication"
+msgstr ""
 
 msgid "New version!"
 msgstr "Nuova versione!"

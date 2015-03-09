@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-02-16 10:21+0100\n"
+"POT-Creation-Date: 2015-03-09 14:54+0100\n"
 "PO-Revision-Date: 2013-01-28 16:18+0000\n"
 "Last-Translator: Rui Pedro Vieira <rpn.vieira@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -833,7 +833,13 @@ msgstr ""
 msgid "Ecosystem"
 msgstr ""
 
+msgid "WIFI"
+msgstr ""
+
 msgid "Score sheet scanner"
+msgstr ""
+
+msgid "Publication"
 msgstr ""
 
 msgid "New version!"

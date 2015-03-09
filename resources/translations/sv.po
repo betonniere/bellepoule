@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-02-16 10:21+0100\n"
+"POT-Creation-Date: 2015-03-09 14:54+0100\n"
 "PO-Revision-Date: 2015-02-27 23:47+0000\n"
 "Last-Translator: Mikael Hiort af Ornäs <lakritslemmel@hotmail.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
@@ -849,8 +849,14 @@ msgstr "Skriv ut lista för utbetalade ersättningar"
 msgid "Ecosystem"
 msgstr "Nätverk"
 
+msgid "WIFI"
+msgstr ""
+
 msgid "Score sheet scanner"
 msgstr "Poängformulärläsare"
+
+msgid "Publication"
+msgstr ""
 
 msgid "New version!"
 msgstr "Ny version!"

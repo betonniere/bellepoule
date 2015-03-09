@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-02-16 10:21+0100\n"
+"POT-Creation-Date: 2015-03-09 14:54+0100\n"
 "PO-Revision-Date: 2013-04-11 00:53+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: Korean <ko@li.org>\n"
@@ -842,7 +842,13 @@ msgstr "지출 장부 인쇄"
 msgid "Ecosystem"
 msgstr ""
 
+msgid "WIFI"
+msgstr ""
+
 msgid "Score sheet scanner"
+msgstr ""
+
+msgid "Publication"
 msgstr ""
 
 msgid "New version!"
