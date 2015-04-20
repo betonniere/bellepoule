@@ -149,7 +149,7 @@ msgid "Qualified"
 msgstr "Qualifiés"
 
 msgid "Not qualified"
-msgstr "Éliminés"
+msgstr "Éliminé"
 
 msgid "Withdrawal"
 msgstr "Abandon"
