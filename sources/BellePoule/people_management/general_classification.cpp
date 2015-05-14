@@ -195,7 +195,7 @@ namespace People
     while (current)
     {
       Player    *player    = (Player *) current->data;
-      Attribute *rank_attr = player->GetAttribute ( &rank_attr_id);
+      Attribute *rank_attr = player->GetAttribute (&rank_attr_id);
 
       player->SetAttributeValue (&final_rank_attr_id,
                                  rank_attr->GetUIntValue ());
