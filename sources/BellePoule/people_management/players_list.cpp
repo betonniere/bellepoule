@@ -397,7 +397,8 @@ namespace People
   // --------------------------------------------------------------------------------
   void PlayersList::TogglePlayerAttr (Player              *player,
                                       Player::AttributeId *attr_id,
-                                      gboolean             new_value)
+                                      gboolean             new_value,
+                                      gboolean             popup_on_error)
   {
     if (player)
     {
@@ -445,7 +446,8 @@ namespace People
 
       TogglePlayerAttr (p,
                         attr_id,
-                        !is_active);
+                        !is_active,
+                        TRUE);
     }
     attr_id->Release ();
     gtk_tree_path_free (toggeled_path);
