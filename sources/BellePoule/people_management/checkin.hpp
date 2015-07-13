@@ -63,7 +63,7 @@ namespace People
 
       void OnPrint ();
 
-      void OnListChanged ();
+      virtual void OnListChanged ();
 
     protected:
       Form         *_form;
