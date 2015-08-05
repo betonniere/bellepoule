@@ -20,23 +20,23 @@
 			</Target>
 		</Build>
 		<Compiler>
-			<Add option="-Winit-self" />
-			<Add option="-Wcast-align" />
-			<Add option="-Wswitch-enum" />
-			<Add option="-Wswitch-default" />
-			<Add option="-Wextra" />
-			<Add option="-Wall" />
-			<Add option="-Wno-long-long" />
-			<Add option="-Wno-unused-parameter" />
-			<Add option="-Wno-shadow" />
 			<Add option="-mms-bitfields" />
+			<Add option="-Wall" />
+			<Add option="-Wcast-align" />
+			<Add option="-Wextra" />
+			<Add option="-Winit-self" />
+			<Add option="-Wno-long-long" />
+			<Add option="-Wno-shadow" />
+			<Add option="-Wno-unused-parameter" />
+			<Add option="-Wswitch-default" />
+			<Add option="-Wswitch-enum" />
 			<Add option="-D_FILE_OFFSET_BITS=32" />
 			<Add option="-DWINDOWS_TEMPORARY_PATCH=1" />
 			<Add option="-DWIN32" />
 			<Add option="-DGTK_DISABLE_SINGLE_INCLUDES" />
 			<Add option="-DGDK_DISABLE_DEPRECATED" />
 			<Add option="-DGSEAL_ENABLE" />
-			<Add option="-DLIBXML_STATIC" />
+			<Add option="-DLIBXML2_STATIC" />
 			<Add directory="/usr/i586-mingw32msvc/include" />
 			<Add directory="/home/yannick/.wine/drive_c/MinGW/msys/1.0/include" />
 			<Add directory="/home/yannick/.wine/drive_c/MinGW/msys/1.0/include/libxml2" />
@@ -74,7 +74,6 @@
 			<Add library="intl" />
 			<Add library="ws2_32" />
 			<Add library="curl" />
-			<Add library="libcurl" />
 			<Add library="libcurldll" />
 			<Add library="libz" />
 			<Add library="libzdll" />

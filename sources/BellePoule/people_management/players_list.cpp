@@ -849,18 +849,18 @@ namespace People
 
         while (current_player)
         {
-          Player              *p           = (Player *) current_player->data;
-          GtkTreeRowReference *current_ref = _store->GetTreeRowRef (model, p);
+          Player              *player     = (Player *) current_player->data;
+          GtkTreeRowReference *player_ref = _store->GetTreeRowRef (model, player);
 
-          if (current_ref)
+          if (player_ref)
           {
             GtkTreePath *current_path;
 
-            current_path = gtk_tree_row_reference_get_path (current_ref);
+            current_path = gtk_tree_row_reference_get_path (player_ref);
             if (gtk_tree_path_compare (selected_path,
                                        current_path) == 0)
             {
-              Remove (p);
+              Remove (player);
               gtk_tree_path_free (current_path);
               break;
             }
@@ -870,6 +870,7 @@ namespace People
 
           current_player = g_slist_next (current_player);
         }
+
         gtk_tree_path_free (selected_path);
         current_ref = g_list_next (current_ref);
       }

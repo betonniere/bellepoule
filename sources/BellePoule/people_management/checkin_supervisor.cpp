@@ -361,28 +361,30 @@ namespace People
     // Two different file formats are used. One for preparation one for result.
     // Both are almost similar except that they use a same keyword ("classement")
     // for a different meanning.
-    GSList *current = _player_list;
-
-    while (current)
     {
-      Player *p = (Player *) current->data;
+      GSList *current = _player_list;
 
-      if (p)
+      while (current)
       {
-        Player::AttributeId  place_attr_id ("final_rank");
-        Attribute           *final_rank  = p->GetAttribute (&place_attr_id);
+        Player *p = (Player *) current->data;
 
-        if (final_rank)
+        if (p)
         {
-          Player::AttributeId ranking_attr_id ("ranking");
+          Player::AttributeId  place_attr_id ("final_rank");
+          Attribute           *final_rank  = p->GetAttribute (&place_attr_id);
 
-          p->SetAttributeValue (&ranking_attr_id,
-                                final_rank->GetUIntValue ());
-          p->RemoveAttribute (&place_attr_id);
-          Update (p);
+          if (final_rank)
+          {
+            Player::AttributeId ranking_attr_id ("ranking");
+
+            p->SetAttributeValue (&ranking_attr_id,
+                                  final_rank->GetUIntValue ());
+            p->RemoveAttribute (&place_attr_id);
+            Update (p);
+          }
         }
+        current = g_slist_next (current);
       }
-      current = g_slist_next (current);
     }
 
     // FFE xml files may have teams with attending attribute set!
@@ -871,9 +873,9 @@ namespace People
 
       while (current)
       {
-        Player *player = (Player *) current->data;
+        Player *member = (Player *) current->data;
 
-        Remove (player);
+        Remove (member);
         current = g_slist_next (current);
       }
       g_slist_free (members);
@@ -1352,9 +1354,9 @@ namespace People
 
         if (dest->Is ("Fencer"))
         {
-          Fencer *fencer = (Fencer *) dest;
+          Fencer *dest_fencer = (Fencer *) dest;
 
-          dest = fencer->GetTeam ();
+          dest = dest_fencer->GetTeam ();
         }
 
         fencer->SetAttributeValue (&attr_id,
