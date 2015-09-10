@@ -215,7 +215,8 @@ int main (int argc, char **argv)
       gtk_init (&argc, &argv);
 
       g_type_class_unref (g_type_class_ref (GTK_TYPE_IMAGE_MENU_ITEM));
-      g_object_set (gtk_settings_get_default (), "gtk-menu-images", TRUE, NULL);
+      g_object_set (gtk_settings_get_default (), "gtk-menu-images",   TRUE, NULL);
+      g_object_set (gtk_settings_get_default (), "gtk-button-images", TRUE, NULL);
     }
 
     //Object::Track ("Player");
