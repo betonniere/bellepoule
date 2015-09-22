@@ -22,13 +22,14 @@
 namespace Net
 {
   class Message;
+  class MessageUploader;
 
   class Partner : public Object
   {
     public:
       Partner (Message *message);
 
-      gboolean SendMessage (Message *message);
+      void SendMessage (Message *message);
 
       gboolean Is (Partner *partner);
 
@@ -39,11 +40,10 @@ namespace Net
       const gchar *GetAddress ();
 
     private:
-      gchar *_ip;
-      gchar *_role;
-      gchar *_address;
-      guint  _port;
-      GList *_message_list;
+      gchar           *_role;
+      gchar           *_address;
+      GList           *_message_list;
+      MessageUploader *_uploader;
 
       ~Partner ();
   };
