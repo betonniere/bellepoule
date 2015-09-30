@@ -20,11 +20,13 @@
 #include "util/object.hpp"
 
 class Batch;
+class Piste;
 
 class Job : public Object
 {
   public:
     Job (Batch    *batch,
+         guint     uuid,
          GdkColor *gdk_color);
 
     void SetName (const gchar *name);
@@ -35,12 +37,20 @@ class Job : public Object
 
     GdkColor *GetGdkColor ();
 
+    guint GetUUID ();
+
+    Net::Message *GetRoadMap ();
+
   private:
     gchar    *_name;
+    guint     _uuid;
     GdkColor *_gdk_color;
     Batch    *_batch;
+    Piste    *_piste;
 
     ~Job ();
+
+    void FeedParcel (Net::Message *parcel);
 };
 
 #endif
