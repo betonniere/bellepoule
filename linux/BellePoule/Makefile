@@ -2,7 +2,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/PPA/$(EXEC)
-VERSION = 4.10
+VERSION = 4.11
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -67,7 +67,7 @@ CFLAGS += -Wno-vla
 CFLAGS += -Wno-deprecated-declarations
 CFLAGS += -Wredundant-decls
 CFLAGS += -Wunreachable-code
-CFLAGS += $(shell pkg-config --cflags gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode libssl)
+CFLAGS += $(shell pkg-config --cflags gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode)
 endif
 
 ifeq ($(UBUNTU), windows)
@@ -90,6 +90,8 @@ CFLAGS += -Isources/BellePoule
 
 
 LDFLAGS  = -lstdc++
+LDFLAGS += -lssl
+LDFLAGS += -lcrypto
 
 ifeq ($(UBUNTU), windows)
 LDFLAGS += -mwindows
@@ -114,8 +116,6 @@ LDFLAGS += -lcurl
 LDFLAGS += -lcurldll
 LDFLAGS += -lz
 LDFLAGS += -lzdll
-LDFLAGS += -lssl
-LDFLAGS += -lcrypto
 LDFLAGS += -lmicrohttpd
 LDFLAGS += -lqrencode
 LDFLAGS += -liphlpapi
@@ -125,7 +125,7 @@ LDFLAGS += -L/usr/i586-mingw32msvc/lib
 LDFLAGS += -L/home/yannick/.wine/drive_c/MinGW/lib
 LDFLAGS += -L/home/yannick/.wine/drive_c/MinGW/msys/1.0/lib
 else
-LDFLAGS += $(shell pkg-config --libs gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode libssl)
+LDFLAGS += $(shell pkg-config --libs gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode)
 endif
 
 ifeq ($(TARGET), Release)
@@ -221,7 +221,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/es    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/it    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ko    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/pt_br $(PACKAGE)/$(RELEASE)/resources/translations
+	cp -rf ../../resources/translations/pt_BR $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/sv    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ja    $(PACKAGE)/$(RELEASE)/resources/translations
 	mkdir -p $(PACKAGE)/$(RELEASE)/resources/glade
@@ -326,8 +326,8 @@ help:
 	@echo "\033[1;34m**** Ubuntu ****\033[0m"
 	@echo "make -s UBUNTU=precise V=$(V) package"
 	@echo "make -s UBUNTU=trusty  V=$(V) package"
-	@echo "make -s UBUNTU=utopic  V=$(V) package"
 	@echo "make -s UBUNTU=vivid   V=$(V) package"
+	@echo "make -s UBUNTU=wily    V=$(V) package"
 	@echo ""
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo ""
