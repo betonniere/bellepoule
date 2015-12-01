@@ -2,7 +2,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/PPA/$(EXEC)
-VERSION = 4.11
+VERSION = 4.12
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -221,6 +221,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/es    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/it    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ko    $(PACKAGE)/$(RELEASE)/resources/translations
+	cp -rf ../../resources/translations/pt    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/pt_BR $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/sv    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ja    $(PACKAGE)/$(RELEASE)/resources/translations
@@ -320,7 +321,7 @@ help:
 	@echo "make -s UBUNTU=windows V=$(V) package"
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo "make -s UBUNTU=windows V=$(V)"
-	@echo "cp Release/bellepoule /media/usb0/BellePoule/bazaar/4.0/windows/BellePoule/Release/BellePoule.exe"
+	@echo "cp Release/bellepoule /home/yannick/Project/BellePoule/4.0/windows/BellePoule/Release/BellePoule.exe"
 	@echo ""
 	@echo "\033[1;34m****************\033[0m"
 	@echo "\033[1;34m**** Ubuntu ****\033[0m"
