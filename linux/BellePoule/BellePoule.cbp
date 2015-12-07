@@ -155,6 +155,16 @@
 		<Unit filename="../../sources/BellePoule/pool_round/dispatcher/pair.cpp" />
 		<Unit filename="../../sources/BellePoule/pool_round/dispatcher/pair.hpp" />
 		<Unit filename="../../sources/BellePoule/pool_round/dispatcher/test.cpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/criteria_value.cpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/criteria_value.hpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/list_crawler.cpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/list_crawler.hpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/neo_swapper.cpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/neo_swapper.hpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/pool_data.cpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/pool_data.hpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/pool_fencer.cpp" />
+		<Unit filename="../../sources/BellePoule/pool_round/neo_swapper/pool_fencer.hpp" />
 		<Unit filename="../../sources/BellePoule/pool_round/pool.cpp" />
 		<Unit filename="../../sources/BellePoule/pool_round/pool.hpp" />
 		<Unit filename="../../sources/BellePoule/pool_round/pool_allocator.cpp" />
@@ -239,6 +249,7 @@
 		<Extensions>
 			<code_completion />
 			<debugger />
+			<envvars />
 		</Extensions>
 	</Project>
 </CodeBlocks_project_file>
