@@ -23,6 +23,7 @@
 namespace NeoSwapper
 {
   class Fencer;
+  class CriteriaValue;
 
   class PoolData : public Object
   {
@@ -54,18 +55,15 @@ namespace NeoSwapper
                          guint  criteria_depth,
                          GQuark criteria_quark);
 
-      guint GetTeammateRank (Fencer *fencer,
-                             guint   criteria_depth);
-
     private:
       guint        _criteria_count;
       GHashTable **_criteria_scores;
 
       ~PoolData ();
 
-      void ChangeCriteriaScore (GQuark      criteria,
-                                GHashTable *criteria_score,
-                                gint        delta_score);
+      void ChangeCriteriaScore (CriteriaValue *criteria,
+                                GHashTable    *criteria_score,
+                                gint           delta_score);
   };
 }
 

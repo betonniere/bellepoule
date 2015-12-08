@@ -23,25 +23,35 @@
 namespace NeoSwapper
 {
   class PoolData;
+  class CriteriaValue;
 
   class Fencer : public Object
   {
     public:
-      Player   *_player;
-      GQuark   *_criteria_quarks;
-      PoolData *_original_pool;
-      PoolData *_new_pool;
-      guint     _rank;
+      Player         *_player;
+      PoolData       *_original_pool;
+      PoolData       *_new_pool;
+      guint           _rank;
 
       Fencer (Player   *player,
               guint     rank,
               PoolData *original_pool,
               guint     criteria_count);
 
+      gboolean HasQuark (guint  at_depth,
+                         GQuark quark);
+
+      void SetCriteria (guint          at_depth,
+                        CriteriaValue *criteria);
+
+      CriteriaValue *GetCriteria (guint at_depth);
+
       static gint CompareRank (Fencer *a,
                                Fencer *b);
 
     private:
+      CriteriaValue **_criterias;
+
       ~Fencer ();
   };
 }

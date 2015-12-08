@@ -65,11 +65,6 @@ namespace NeoSwapper
                          PoolData *pool_data,
                          GSList   *criteria_list);
 
-    private:
-      GHashTable *LookUpDistribution (GList               *fencer_list,
-                                      Player::AttributeId *criteria_id,
-                                      guint                depth);
-
       void InsertCriteria (Fencer              *fencer,
                            GHashTable          *criteria_distribution,
                            Player::AttributeId *criteria_id,
@@ -87,15 +82,15 @@ namespace NeoSwapper
                               guint     depth);
 
     private:
-      Object        *_owner;
-      GSList        *_zones;
-      GList         *_fencer_list;
-      guint          _nb_pools;
-      PoolData     **_pool_table;
-      GHashTable   **_distributions;
-      GList         *_error_list;
-      guint          _moved;
-      guint          _criteria_count;
+      Object      *_owner;
+      GSList      *_zones;
+      GList       *_fencer_list;
+      guint        _nb_pools;
+      PoolData   **_pool_table;
+      GHashTable **_distributions;
+      GList       *_error_list;
+      guint        _moved;
+      guint        _criteria_count;
   };
 }
 

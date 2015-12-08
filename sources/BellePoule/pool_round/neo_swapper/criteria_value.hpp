@@ -37,10 +37,20 @@ namespace NeoSwapper
 
       GList *GetErrors (GList *errors);
 
+      GQuark GetQuark ();
+
+      gboolean HasQuark (GQuark quark);
+
       static void Dump (GQuark         quark,
                         CriteriaValue *criteria_value);
 
     private:
+      struct Profile
+      {
+        guint _score;
+        guint _pool_count;
+      };
+
       Object *_owner;
       GQuark  _quark;
       guint   _depth;
@@ -48,8 +58,8 @@ namespace NeoSwapper
       GSList *_fencer_list;
       guint   _fencer_count;
 
-      guint   _min_per_pool;
-      guint   _over_populated_pool;
+      Profile _big_profile;
+      Profile _small_profile;
 
       ~CriteriaValue ();
 

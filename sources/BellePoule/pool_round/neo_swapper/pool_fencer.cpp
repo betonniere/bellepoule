@@ -16,10 +16,9 @@
 
 #include "util/object.hpp"
 
-#include "pool_round/pool.hpp"
-#include "pool_round/pool_zone.hpp"
-
 #include "pool_data.hpp"
+#include "criteria_value.hpp"
+
 #include "pool_fencer.hpp"
 
 namespace NeoSwapper
@@ -31,17 +30,37 @@ namespace NeoSwapper
                   guint     criteria_count)
     : Object ("SmartSwapper::Fencer")
   {
-    _new_pool        = NULL;
-    _player          = player;
-    _rank            = rank;
-    _original_pool   = original_pool;
-    _criteria_quarks = g_new0 (GQuark, criteria_count);
+    _new_pool      = NULL;
+    _player        = player;
+    _rank          = rank;
+    _original_pool = original_pool;
+    _criterias     = g_new0 (CriteriaValue *, criteria_count);
   }
 
   // --------------------------------------------------------------------------------
   Fencer::~Fencer ()
   {
-    g_free (_criteria_quarks);
+    g_free (_criterias);
+  }
+
+  // --------------------------------------------------------------------------------
+  gboolean Fencer::HasQuark (guint  at_depth,
+                             GQuark quark)
+  {
+    return _criterias[at_depth]->HasQuark (quark);
+  }
+
+  // --------------------------------------------------------------------------------
+  void Fencer::SetCriteria (guint          at_depth,
+                            CriteriaValue *criteria)
+  {
+    _criterias[at_depth] = criteria;
+  }
+
+  // --------------------------------------------------------------------------------
+  CriteriaValue *Fencer::GetCriteria (guint at_depth)
+  {
+    return _criterias[at_depth];
   }
 
   // --------------------------------------------------------------------------------

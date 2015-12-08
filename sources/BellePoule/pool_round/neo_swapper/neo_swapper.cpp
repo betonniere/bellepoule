@@ -100,9 +100,19 @@ namespace NeoSwapper
   void Swapper::Swap (GSList *criteria_list,
                       GSList *fencer_list)
   {
-    _moved          = 0;
-    _criteria_count = g_slist_length (criteria_list);
-    _distributions  = g_new (GHashTable *, _criteria_count);
+     _moved = 0;
+
+    {
+      _criteria_count = g_slist_length (criteria_list);
+      _distributions  = g_new (GHashTable *, _criteria_count);
+      for (guint i = 0; i < _criteria_count; i++)
+      {
+        _distributions[i] = g_hash_table_new_full (NULL,
+                                                   NULL,
+                                                   NULL,
+                                                   (GDestroyNotify) Object::TryToRelease);
+      }
+    }
 
     CreatePoolTable (_zones);
 
@@ -131,19 +141,15 @@ namespace NeoSwapper
       }
     }
 
-    // Look up distribution
+#ifdef DEBUG_SWAPPING
     for (guint i = 0; i < _criteria_count; i++)
     {
-      AttributeDesc       *attr_desc   = (AttributeDesc *) criteria_list->data;
-      Player::AttributeId *criteria_id = new Player::AttributeId (attr_desc->_code_name);
-
-      _distributions[i] = LookUpDistribution (_fencer_list,
-                                              criteria_id,
-                                              i);
-      criteria_id->Release ();
-
-      criteria_list = g_slist_next (criteria_list);
+      g_hash_table_foreach (_distributions[i],
+                            (GHFunc) CriteriaValue::Dump,
+                            NULL);
+      PRINT (" ");
     }
+#endif
 
     // Error processing
     {
@@ -249,17 +255,14 @@ namespace NeoSwapper
 
       for (guint i = 0; i < _criteria_count; i++)
       {
-        AttributeDesc       *attr_desc     = (AttributeDesc *) criteria_list->data;
-        Player::AttributeId *criteria_id   = new Player::AttributeId (attr_desc->_code_name);
-        Attribute           *criteria_attr = player->GetAttribute (criteria_id);
+        AttributeDesc       *attr_desc   = (AttributeDesc *) criteria_list->data;
+        Player::AttributeId *criteria_id = new Player::AttributeId (attr_desc->_code_name);
 
-        if (criteria_attr)
-        {
-          gchar *user_image = criteria_attr->GetUserImage (AttributeDesc::LONG_TEXT);
+        InsertCriteria (fencer,
+                        _distributions[i],
+                        criteria_id,
+                        i);
 
-          fencer->_criteria_quarks[i] = g_quark_from_string (user_image);
-          g_free (user_image);
-        }
         criteria_id->Release ();
 
         criteria_list = g_slist_next (criteria_list);
@@ -267,36 +270,6 @@ namespace NeoSwapper
 
       fencer->_original_pool->AddFencer (fencer);
     }
-  }
-
-  // --------------------------------------------------------------------------------
-  GHashTable *Swapper::LookUpDistribution (GList               *fencer_list,
-                                           Player::AttributeId *criteria_id,
-                                           guint                depth)
-  {
-    GHashTable *criteria_distribution = g_hash_table_new_full (NULL,
-                                                               NULL,
-                                                               NULL,
-                                                               (GDestroyNotify) Object::TryToRelease);
-
-    while (fencer_list)
-    {
-      InsertCriteria ((Fencer *) fencer_list->data,
-                      criteria_distribution,
-                      criteria_id,
-                      depth);
-
-      fencer_list = g_list_next (fencer_list);
-    }
-
-#ifdef DEBUG_SWAPPING
-    g_hash_table_foreach (criteria_distribution,
-                          (GHFunc) CriteriaValue::Dump,
-                          NULL);
-    PRINT (" ");
-#endif
-
-    return criteria_distribution;
   }
 
   // --------------------------------------------------------------------------------
@@ -327,11 +300,13 @@ namespace NeoSwapper
                                                 _nb_pools,
                                                 depth,
                                                 _owner);
-
             g_hash_table_insert (criteria_distribution,
                                  (gpointer) quark,
                                  criteria_value);
           }
+
+          fencer->SetCriteria(depth,
+                              criteria_value);
           criteria_value->Use (fencer);
         }
 
@@ -463,16 +438,7 @@ namespace NeoSwapper
       }
     }
 
-    {
-      CriteriaValue *criteria_value = (CriteriaValue *) g_hash_table_lookup (_distributions[depth],
-                                                                             (const void *) fencer->_criteria_quarks[depth]);
-
-      if (criteria_value)
-      {
-      }
-
-      return FALSE;
-    }
+    return FALSE;
   }
 
   // --------------------------------------------------------------------------------

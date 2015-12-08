@@ -15,6 +15,7 @@
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "pool_fencer.hpp"
+#include "criteria_value.hpp"
 #include "pool_data.hpp"
 
 namespace NeoSwapper
@@ -76,7 +77,7 @@ namespace NeoSwapper
 
     for (guint i = 0; i < _criteria_count; i++)
     {
-      ChangeCriteriaScore (fencer->_criteria_quarks[i],
+      ChangeCriteriaScore (fencer->GetCriteria (i),
                            _criteria_scores[i],
                            1);
     }
@@ -107,7 +108,7 @@ namespace NeoSwapper
 
     for (guint i = 0; i < _criteria_count; i++)
     {
-      ChangeCriteriaScore (fencer->_criteria_quarks[i],
+      ChangeCriteriaScore (fencer->GetCriteria (i),
                            _criteria_scores[i],
                            -1);
     }
@@ -134,7 +135,8 @@ namespace NeoSwapper
     {
       Fencer *fencer = (Fencer *) current->data;
 
-      if (fencer->_criteria_quarks[criteria_depth] == criteria_quark)
+      if (fencer->HasQuark (criteria_depth,
+                            criteria_quark))
       {
         if (found >= from)
         {
@@ -163,7 +165,8 @@ namespace NeoSwapper
     {
       Fencer *fencer = (Fencer *) current->data;
 
-      if (fencer->_criteria_quarks[criteria_depth] == criteria_quark)
+      if (fencer->HasQuark (criteria_depth,
+                            criteria_quark))
       {
         found++;
         if (found >= at)
@@ -179,48 +182,16 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  guint PoolData::GetTeammateRank (Fencer *fencer,
-                                   guint   criteria_depth)
-  {
-    guint  rank    = 1;
-    GList *current = _fencer_list;
-
-    while (current)
-    {
-      Fencer *teammate = (Fencer *) current->data;
-
-      if (teammate == fencer)
-      {
-        return rank;
-      }
-
-      if (teammate->_criteria_quarks[criteria_depth] == fencer->_criteria_quarks[criteria_depth])
-      {
-        if (fencer->_rank < teammate->_rank)
-        {
-          return rank;
-        }
-
-        rank++;
-      }
-
-      current = g_list_next (current);
-    }
-
-    return rank;
-  }
-
-  // --------------------------------------------------------------------------------
-  void PoolData::ChangeCriteriaScore (GQuark      criteria,
-                                      GHashTable *criteria_score,
-                                      gint        delta_score)
+  void PoolData::ChangeCriteriaScore (CriteriaValue *criteria,
+                                      GHashTable    *criteria_score,
+                                      gint           delta_score)
   {
     guint score = GPOINTER_TO_UINT (g_hash_table_lookup (criteria_score,
-                                                         (const void *) criteria));
+                                                         GUINT_TO_POINTER (criteria->GetQuark ())));
     score += delta_score;
 
     g_hash_table_insert (criteria_score,
-                         (void *) criteria,
-                         (void *) score);
+                         GUINT_TO_POINTER (criteria->GetQuark ()),
+                         GUINT_TO_POINTER (score));
   }
 }

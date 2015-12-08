@@ -63,13 +63,42 @@ namespace NeoSwapper
                                    fencer);
 
     UpdateProfile ();
+
+    fencer->SetCriteria (_depth,
+                         this);
+  }
+
+  // --------------------------------------------------------------------------------
+  GQuark CriteriaValue::GetQuark ()
+  {
+    return _quark;
+  }
+
+  // --------------------------------------------------------------------------------
+  gboolean CriteriaValue::HasQuark (GQuark quark)
+  {
+    return _quark == quark;
   }
 
   // --------------------------------------------------------------------------------
   void CriteriaValue::UpdateProfile ()
   {
-    _min_per_pool        = _fencer_count / _pool_count;
-    _over_populated_pool = _fencer_count % _pool_count;
+    if (_fencer_count % _pool_count)
+    {
+      _big_profile._pool_count   = _fencer_count % _pool_count;
+      _small_profile._pool_count = _pool_count - _big_profile._pool_count;
+
+      _small_profile._score = _fencer_count / _pool_count;
+      _big_profile._score   = _small_profile._score + 1;
+    }
+    else
+    {
+      _big_profile._pool_count = _pool_count;
+      _big_profile._score      = _fencer_count / _pool_count;
+
+      _small_profile._pool_count = 0;
+      _small_profile._score      = 0;
+    }
   }
 
   // --------------------------------------------------------------------------------
@@ -92,16 +121,16 @@ namespace NeoSwapper
           score_table[pool->_id-1] = pool->GetScore (_depth,
                                                      _quark);
 
-          if (score_table[pool->_id-1] > _min_per_pool + (_over_populated_pool != 0))
+          if (score_table[pool->_id-1] > _big_profile._score)
           {
-            GList *pool_errors = pool->GetFencers (_min_per_pool + (_over_populated_pool != 0),
+            GList *pool_errors = pool->GetFencers (_big_profile._score,
                                                    _depth,
                                                    _quark);
 
             own_errors = g_list_concat (own_errors,
                                         pool_errors);
           }
-          if (score_table[pool->_id-1] > _min_per_pool)
+          if (_small_profile._score && (score_table[pool->_id-1] > _small_profile._score))
           {
             over_populated_list = g_list_prepend (over_populated_list,
                                                   pool);
@@ -111,26 +140,36 @@ namespace NeoSwapper
       }
     }
 
+    //printf (GREEN "  big  ==> %dx%d\n", _big_profile._pool_count, _big_profile._score);
+    //printf (RED   "  over ==> %d\n" ESC, g_list_length (over_populated_list));
+
     {
       guint  remaining_errors = 0;
       GList *current          = over_populated_list;
 
-      printf (GREEN "  min  ==> %d\n", _min_per_pool);
-      printf (BLUE  "  over ==> %d / %d\n", _over_populated_pool, g_list_length (over_populated_list));
-      if (g_list_length (over_populated_list) - g_list_length (own_errors) > _over_populated_pool)
+      if (g_list_length (over_populated_list) > _big_profile._pool_count)
       {
-        remaining_errors = g_list_length (over_populated_list) - _over_populated_pool;
+        remaining_errors = g_list_length (over_populated_list) - _big_profile._pool_count;
+
+        if (remaining_errors > g_list_length (own_errors))
+        {
+          remaining_errors -= g_list_length (own_errors);
+        }
+        else if (own_errors)
+        {
+          remaining_errors = 0;
+        }
       }
 
       for (guint i = 0; i < remaining_errors; i++)
       {
         PoolData *pool   = (PoolData *) current->data;
-        Fencer   *fencer = pool->GetFencer (_min_per_pool + (_over_populated_pool != 0),
+        Fencer   *fencer = pool->GetFencer (_big_profile._score,
                                             _depth,
                                             _quark);
         if (fencer)
         {
-          printf (YELLOW "  %02d  %s\n", pool->_id, fencer->_player->GetName ());
+          PRINT (YELLOW "  %02d  %s", pool->_id, fencer->_player->GetName ());
           own_errors = g_list_prepend (own_errors,
                                        fencer);
         }
@@ -163,10 +202,12 @@ namespace NeoSwapper
   void CriteriaValue::Dump (GQuark         quark,
                             CriteriaValue *criteria_value)
   {
-    PRINT ("%d x %30s >> " RED "%d" ESC " (min) " GREEN "%d" ESC " (floating)",
+    PRINT ("%d x %30s >> " GREEN "%dx%d" ESC " + " RED "%dx%d" ESC,
            criteria_value->_fencer_count,
            g_quark_to_string (quark),
-           criteria_value->_min_per_pool,
-           criteria_value->_over_populated_pool);
+           criteria_value->_small_profile._pool_count,
+           criteria_value->_small_profile._score,
+           criteria_value->_big_profile._pool_count,
+           criteria_value->_big_profile._score);
   }
 }
