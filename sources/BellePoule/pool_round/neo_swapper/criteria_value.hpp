@@ -41,6 +41,11 @@ namespace NeoSwapper
 
       gboolean HasQuark (GQuark quark);
 
+      void ChangeScore (gint      delta,
+                        PoolData *for_pool);
+
+      gboolean FreePlaceIn (PoolData *pool);
+
       static void Dump (GQuark         quark,
                         CriteriaValue *criteria_value);
 
@@ -51,15 +56,19 @@ namespace NeoSwapper
         guint _pool_count;
       };
 
-      Object *_owner;
-      GQuark  _quark;
-      guint   _depth;
-      guint   _pool_count;
-      GSList *_fencer_list;
-      guint   _fencer_count;
+      Object  *_owner;
+      GQuark   _quark;
+      guint    _depth;
+      guint    _pool_count;
+      GSList  *_fencer_list;
+      guint    _fencer_count;
+      Profile  _big_profile;
+      Profile  _small_profile;
 
-      Profile _big_profile;
-      Profile _small_profile;
+    private:
+      guint     *_score_table;
+      PoolData **_pool_table;
+      GList     *_errors;
 
       ~CriteriaValue ();
 

@@ -44,9 +44,6 @@ namespace NeoSwapper
 
       void RemoveFencer (Fencer *fencer);
 
-      guint GetScore (guint  criteria_depth,
-                      GQuark criteria_quark);
-
       GList *GetFencers (guint  from,
                          guint  criteria_depth,
                          GQuark criteria_quark);
@@ -56,14 +53,9 @@ namespace NeoSwapper
                          GQuark criteria_quark);
 
     private:
-      guint        _criteria_count;
-      GHashTable **_criteria_scores;
+      guint _criteria_count;
 
       ~PoolData ();
-
-      void ChangeCriteriaScore (CriteriaValue *criteria,
-                                GHashTable    *criteria_score,
-                                gint           delta_score);
   };
 }
 

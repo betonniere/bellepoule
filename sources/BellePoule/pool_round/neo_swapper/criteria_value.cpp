@@ -46,12 +46,19 @@ namespace NeoSwapper
     _pool_count   = pool_count;
     _fencer_count = 0;
     _fencer_list  = NULL;
+
+    _score_table = g_new0 (guint, pool_count);
+    _pool_table  = g_new0 (PoolData *, pool_count);
+    _errors      = NULL;
   }
 
   // --------------------------------------------------------------------------------
   CriteriaValue::~CriteriaValue ()
   {
     g_slist_free (_fencer_list);
+    g_free       (_score_table);
+    g_free       (_pool_table);
+    g_list_free  (_errors);
   }
 
   // --------------------------------------------------------------------------------
@@ -102,41 +109,67 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  GList *CriteriaValue::GetErrors (GList *errors)
+  void CriteriaValue::ChangeScore (gint      delta,
+                                   PoolData *for_pool)
   {
-    guint  *score_table         = g_new0 (guint, _pool_count);
-    GList  *own_errors          = NULL;
-    GList  *over_populated_list = NULL;
+    _pool_table[for_pool->_id-1]  = for_pool;
+    _score_table[for_pool->_id-1] += delta;
+  }
 
+  // --------------------------------------------------------------------------------
+  gboolean CriteriaValue::FreePlaceIn (PoolData *pool)
+  {
+    guint score = _score_table[pool->_id-1];
+
+    if (score < _small_profile._score)
     {
-      GSList *current = _fencer_list;
+      return TRUE;
+    }
 
-      while (current)
+    if (score == (_big_profile._score - 1))
+    {
+      guint over_populated = 0;
+
+      for (guint i = 0; i < _pool_count; i ++)
       {
-        Fencer   *fencer = (Fencer *) current->data;
-        PoolData *pool   = fencer->_new_pool;
-
-        if (score_table[pool->_id-1] == 0)
+        if (_score_table[i] >= _big_profile._score)
         {
-          score_table[pool->_id-1] = pool->GetScore (_depth,
-                                                     _quark);
-
-          if (score_table[pool->_id-1] > _big_profile._score)
+          over_populated++;
+          if (over_populated >= _big_profile._pool_count)
           {
-            GList *pool_errors = pool->GetFencers (_big_profile._score,
-                                                   _depth,
-                                                   _quark);
-
-            own_errors = g_list_concat (own_errors,
-                                        pool_errors);
-          }
-          if (_small_profile._score && (score_table[pool->_id-1] > _small_profile._score))
-          {
-            over_populated_list = g_list_prepend (over_populated_list,
-                                                  pool);
+            return FALSE;
           }
         }
-        current = g_slist_next (current);
+      }
+      return TRUE;
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
+  GList *CriteriaValue::GetErrors (GList *errors)
+  {
+    GList *own_errors          = NULL;
+    GList *over_populated_list = NULL;
+
+    for (guint i = 0; i < _pool_count; i++)
+    {
+      PoolData *pool = _pool_table[i];
+
+      if (_score_table[i] > _big_profile._score)
+      {
+        GList *pool_errors = pool->GetFencers (_big_profile._score,
+                                               _depth,
+                                               _quark);
+
+        own_errors = g_list_concat (own_errors,
+                                    pool_errors);
+      }
+      if (_small_profile._score && (_score_table[i] > _small_profile._score))
+      {
+        over_populated_list = g_list_prepend (over_populated_list,
+                                              pool);
       }
     }
 
@@ -192,8 +225,6 @@ namespace NeoSwapper
       }
       g_list_free (own_errors);
     }
-
-    g_free (score_table);
 
     return errors;
   }

@@ -34,35 +34,15 @@ namespace NeoSwapper
       _fencer_list = NULL;
       _size        = 0;
     }
-
-    {
-      _criteria_scores = g_new (GHashTable *, criteria_count);
-
-      for (guint i = 0; i < criteria_count; i++)
-      {
-        _criteria_scores[i] = g_hash_table_new (NULL, NULL);
-      }
-    }
   }
 
   // --------------------------------------------------------------------------------
   PoolData::~PoolData ()
   {
-    {
-      g_list_foreach (_fencer_list,
-                      (GFunc) Object::TryToRelease,
-                      NULL);
-      g_list_free (_fencer_list);
-    }
-
-    {
-      for (guint i = 0; i < _criteria_count; i++)
-      {
-        g_hash_table_destroy (_criteria_scores[i]);
-      }
-
-      g_free (_criteria_scores);
-    }
+    g_list_foreach (_fencer_list,
+                    (GFunc) Object::TryToRelease,
+                    NULL);
+    g_list_free (_fencer_list);
   }
 
   // --------------------------------------------------------------------------------
@@ -77,9 +57,10 @@ namespace NeoSwapper
 
     for (guint i = 0; i < _criteria_count; i++)
     {
-      ChangeCriteriaScore (fencer->GetCriteria (i),
-                           _criteria_scores[i],
-                           1);
+      CriteriaValue *criteria = fencer->GetCriteria (i);
+
+      criteria->ChangeScore (1,
+                             this);
     }
   }
 
@@ -108,18 +89,11 @@ namespace NeoSwapper
 
     for (guint i = 0; i < _criteria_count; i++)
     {
-      ChangeCriteriaScore (fencer->GetCriteria (i),
-                           _criteria_scores[i],
-                           -1);
-    }
-  }
+      CriteriaValue *criteria = fencer->GetCriteria (i);
 
-  // --------------------------------------------------------------------------------
-  guint PoolData::GetScore (guint  criteria_depth,
-                            GQuark criteria_quark)
-  {
-    return GPOINTER_TO_UINT (g_hash_table_lookup (_criteria_scores[criteria_depth],
-                                                  GUINT_TO_POINTER (criteria_quark)));
+      criteria->ChangeScore (-1,
+                             this);
+    }
   }
 
   // --------------------------------------------------------------------------------
@@ -179,19 +153,5 @@ namespace NeoSwapper
     }
 
     return NULL;
-  }
-
-  // --------------------------------------------------------------------------------
-  void PoolData::ChangeCriteriaScore (CriteriaValue *criteria,
-                                      GHashTable    *criteria_score,
-                                      gint           delta_score)
-  {
-    guint score = GPOINTER_TO_UINT (g_hash_table_lookup (criteria_score,
-                                                         GUINT_TO_POINTER (criteria->GetQuark ())));
-    score += delta_score;
-
-    g_hash_table_insert (criteria_score,
-                         GUINT_TO_POINTER (criteria->GetQuark ()),
-                         GUINT_TO_POINTER (score));
   }
 }

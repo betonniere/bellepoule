@@ -333,7 +333,7 @@ namespace NeoSwapper
                                      &key,
                                      (void **) &criteria_value))
       {
-        printf (CYAN "%s\n" ESC, g_quark_to_string (GPOINTER_TO_UINT (key)));
+        PRINT (CYAN "%s" ESC, g_quark_to_string (GPOINTER_TO_UINT (key)));
         _error_list = criteria_value->GetErrors (_error_list);
       }
     }
@@ -352,6 +352,20 @@ namespace NeoSwapper
     remaining = DispatchFencers (_error_list);
     g_list_free (_error_list);
     _error_list = remaining;
+
+#ifdef DEBUG_SWAPPING
+    {
+      GList *current = _error_list;
+
+      while (current)
+      {
+        Fencer *fencer = (Fencer *) current->data;
+
+        printf ("<<  %s >>\n", fencer->_player->GetName ());
+        current = g_list_next (current);
+      }
+    }
+#endif
   }
 
   // --------------------------------------------------------------------------------
@@ -380,16 +394,17 @@ namespace NeoSwapper
         {
           x_pool->RemoveFencer (x_fencer);
 
-          PRINT ("     %s", x_fencer->_player->GetName ());
-          if (FencerCanGoTo (x_fencer,
-                             error_pool,
+          if (FencerCanGoTo (error,
+                             x_pool,
                              _criteria_count-1))
           {
             if (FencerCanGoTo (x_fencer,
                                error_pool,
                                _criteria_count-1))
             {
+              PRINT (GREEN "     %s" ESC, x_fencer->_player->GetName ());
               error_pool->InsertFencer (x_fencer);
+
               x_pool->InsertFencer     (error);
               error = NULL;
 
@@ -403,6 +418,7 @@ namespace NeoSwapper
 
               break;
             }
+            PRINT (RED "     %s" ESC, x_fencer->_player->GetName ());
           }
 
           x_pool->InsertFencer (x_fencer);
@@ -436,6 +452,12 @@ namespace NeoSwapper
       {
         return FALSE;
       }
+    }
+
+    {
+      CriteriaValue *criteria = fencer->GetCriteria (depth);
+
+      return criteria->FreePlaceIn (pool_data);
     }
 
     return FALSE;
