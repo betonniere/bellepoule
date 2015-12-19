@@ -21,19 +21,19 @@
 #include "util/attribute.hpp"
 #include "util/player.hpp"
 
-#include "pool_fencer.hpp"
+#include "fencer_proxy.hpp"
 
 namespace NeoSwapper
 {
-  class CriteriaValue : public Object
+  class Criteria : public Object
   {
     public:
-      CriteriaValue (GQuark  quark,
-                     guint   pool_count,
-                     guint   depth,
-                     Object *owner);
+      Criteria (GQuark  quark,
+                guint   pool_count,
+                guint   depth,
+                Object *owner);
 
-      void Use (Fencer *fencer);
+      void Use (FencerProxy *fencer);
 
       GList *GetErrors (GList *errors);
 
@@ -41,13 +41,13 @@ namespace NeoSwapper
 
       gboolean HasQuark (GQuark quark);
 
-      void ChangeScore (gint      delta,
-                        PoolData *for_pool);
+      void ChangeScore (gint       delta,
+                        PoolProxy *for_pool);
 
-      gboolean FreePlaceIn (PoolData *pool);
+      gboolean FreePlaceIn (PoolProxy *pool);
 
       static void Dump (GQuark         quark,
-                        CriteriaValue *criteria_value);
+                        Criteria *criteria_value);
 
     private:
       struct Profile
@@ -56,25 +56,24 @@ namespace NeoSwapper
         guint _pool_count;
       };
 
-      Object  *_owner;
-      GQuark   _quark;
-      guint    _depth;
-      guint    _pool_count;
-      GSList  *_fencer_list;
-      guint    _fencer_count;
-      Profile  _big_profile;
-      Profile  _small_profile;
+      Object      *_owner;
+      GQuark       _quark;
+      const gchar *_image;
+      guint        _depth;
+      guint        _pool_count;
+      GSList      *_fencer_list;
+      guint        _fencer_count;
+      Profile      _big_profile;
+      Profile      _small_profile;
 
     private:
-      guint     *_score_table;
-      PoolData **_pool_table;
-      GList     *_errors;
+      guint      *_score_table;
+      PoolProxy **_pool_table;
+      GList      *_errors;
 
-      ~CriteriaValue ();
+      ~Criteria ();
 
       void UpdateProfile ();
-
-      gboolean CanFloat (Fencer *fencer);
   };
 }
 

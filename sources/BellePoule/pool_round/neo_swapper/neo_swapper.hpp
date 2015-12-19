@@ -21,9 +21,9 @@
 #include "util/player.hpp"
 #include "pool_round/swapper.hpp"
 
-#include "criteria_value.hpp"
-#include "pool_fencer.hpp"
-#include "pool_data.hpp"
+#include "criteria.hpp"
+#include "fencer_proxy.hpp"
+#include "pool_proxy.hpp"
 #include "list_crawler.hpp"
 
 namespace NeoSwapper
@@ -61,11 +61,11 @@ namespace NeoSwapper
 
       void DeletePoolTable ();
 
-      void ManageFencer (Player   *player,
-                         PoolData *pool_data,
-                         GSList   *criteria_list);
+      void ManageFencer (Player    *player,
+                         PoolProxy *pool_proxy,
+                         GSList    *criteria_list);
 
-      void InsertCriteria (Fencer              *fencer,
+      void InsertCriteria (FencerProxy         *fencer,
                            GHashTable          *criteria_distribution,
                            Player::AttributeId *criteria_id,
                            guint                depth);
@@ -77,20 +77,21 @@ namespace NeoSwapper
 
       GList *DispatchFencers (GList *list);
 
-      gboolean FencerCanGoTo (Fencer   *fencer,
-                              PoolData *pool_data,
-                              guint     depth);
+      gboolean FencerCanGoTo (FencerProxy *fencer,
+                              PoolProxy   *pool_proxy,
+                              guint        depth);
 
     private:
       Object      *_owner;
       GSList      *_zones;
       GList       *_fencer_list;
       guint        _nb_pools;
-      PoolData   **_pool_table;
+      PoolProxy  **_pool_table;
       GHashTable **_distributions;
       GList       *_error_list;
       guint        _moved;
       guint        _criteria_count;
+      guint        _deep;
   };
 }
 

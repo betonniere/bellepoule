@@ -14,13 +14,15 @@
 //   You should have received a copy of the GNU General Public License
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "pool_data.hpp"
+#include "pool_proxy.hpp"
 
-#include "criteria_value.hpp"
+#include "criteria.hpp"
 
 namespace NeoSwapper
 {
+#ifdef DEBUG
 #define DEBUG_SWAPPING
+#endif
 
 #ifdef DEBUG_SWAPPING
 #define PRINT(...)\
@@ -33,14 +35,15 @@ namespace NeoSwapper
 #endif
 
   // --------------------------------------------------------------------------------
-  CriteriaValue::CriteriaValue (GQuark  quark,
-                                guint   pool_count,
-                                guint   depth,
-                                Object *owner)
-    : Object ("CriteriaValue")
+  Criteria::Criteria (GQuark  quark,
+                      guint   pool_count,
+                      guint   depth,
+                      Object *owner)
+    : Object ("Criteria")
   {
     _owner = owner;
     _quark = quark;
+    _image = g_quark_to_string (quark);
     _depth = depth;
 
     _pool_count   = pool_count;
@@ -48,12 +51,12 @@ namespace NeoSwapper
     _fencer_list  = NULL;
 
     _score_table = g_new0 (guint, pool_count);
-    _pool_table  = g_new0 (PoolData *, pool_count);
+    _pool_table  = g_new0 (PoolProxy *, pool_count);
     _errors      = NULL;
   }
 
   // --------------------------------------------------------------------------------
-  CriteriaValue::~CriteriaValue ()
+  Criteria::~Criteria ()
   {
     g_slist_free (_fencer_list);
     g_free       (_score_table);
@@ -62,7 +65,7 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void CriteriaValue::Use (Fencer *fencer)
+  void Criteria::Use (FencerProxy *fencer)
   {
     _fencer_count++;
 
@@ -76,19 +79,19 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  GQuark CriteriaValue::GetQuark ()
+  GQuark Criteria::GetQuark ()
   {
     return _quark;
   }
 
   // --------------------------------------------------------------------------------
-  gboolean CriteriaValue::HasQuark (GQuark quark)
+  gboolean Criteria::HasQuark (GQuark quark)
   {
     return _quark == quark;
   }
 
   // --------------------------------------------------------------------------------
-  void CriteriaValue::UpdateProfile ()
+  void Criteria::UpdateProfile ()
   {
     if (_fencer_count % _pool_count)
     {
@@ -109,19 +112,26 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void CriteriaValue::ChangeScore (gint      delta,
-                                   PoolData *for_pool)
+  void Criteria::ChangeScore (gint       delta,
+                              PoolProxy *for_pool)
   {
     _pool_table[for_pool->_id-1]  = for_pool;
     _score_table[for_pool->_id-1] += delta;
   }
 
   // --------------------------------------------------------------------------------
-  gboolean CriteriaValue::FreePlaceIn (PoolData *pool)
+  gboolean Criteria::FreePlaceIn (PoolProxy *pool)
   {
     guint score = _score_table[pool->_id-1];
 
-    if (score < _small_profile._score)
+    if (_small_profile._score)
+    {
+      if (score < _small_profile._score)
+      {
+        return TRUE;
+      }
+    }
+    else if (score < _big_profile._score)
     {
       return TRUE;
     }
@@ -148,14 +158,14 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  GList *CriteriaValue::GetErrors (GList *errors)
+  GList *Criteria::GetErrors (GList *errors)
   {
     GList *own_errors          = NULL;
     GList *over_populated_list = NULL;
 
     for (guint i = 0; i < _pool_count; i++)
     {
-      PoolData *pool = _pool_table[i];
+      PoolProxy *pool = _pool_table[i];
 
       if (_score_table[i] > _big_profile._score)
       {
@@ -196,10 +206,10 @@ namespace NeoSwapper
 
       for (guint i = 0; i < remaining_errors; i++)
       {
-        PoolData *pool   = (PoolData *) current->data;
-        Fencer   *fencer = pool->GetFencer (_big_profile._score,
-                                            _depth,
-                                            _quark);
+        PoolProxy   *pool   = (PoolProxy *) current->data;
+        FencerProxy *fencer = pool->GetFencer (_big_profile._score,
+                                               _depth,
+                                               _quark);
         if (fencer)
         {
           PRINT (YELLOW "  %02d  %s", pool->_id, fencer->_player->GetName ());
@@ -218,8 +228,10 @@ namespace NeoSwapper
         if (g_list_find (errors,
                          current->data) == FALSE)
         {
+          FencerProxy *fencer = (FencerProxy *) current->data;
+
           errors = g_list_prepend (errors,
-                                   current->data);
+                                   fencer);
         }
         current = g_list_next (current);
       }
@@ -230,8 +242,8 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void CriteriaValue::Dump (GQuark         quark,
-                            CriteriaValue *criteria_value)
+  void Criteria::Dump (GQuark         quark,
+                       Criteria *criteria_value)
   {
     PRINT ("%d x %30s >> " GREEN "%dx%d" ESC " + " RED "%dx%d" ESC,
            criteria_value->_fencer_count,

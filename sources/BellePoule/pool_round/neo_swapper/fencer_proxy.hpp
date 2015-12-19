@@ -14,45 +14,45 @@
 //   You should have received a copy of the GNU General Public License
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
-#ifndef pool_fencer_hpp
-#define pool_fencer_hpp
+#ifndef fencer_proxy_hpp
+#define fencer_proxy_hpp
 
 #include "util/object.hpp"
 #include "util/player.hpp"
 
 namespace NeoSwapper
 {
-  class PoolData;
-  class CriteriaValue;
+  class PoolProxy;
+  class Criteria;
 
-  class Fencer : public Object
+  class FencerProxy : public Object
   {
     public:
-      Player         *_player;
-      PoolData       *_original_pool;
-      PoolData       *_new_pool;
-      guint           _rank;
+      Player    *_player;
+      PoolProxy *_original_pool;
+      PoolProxy *_new_pool;
+      guint      _rank;
 
-      Fencer (Player   *player,
-              guint     rank,
-              PoolData *original_pool,
-              guint     criteria_count);
+      FencerProxy (Player    *player,
+                   guint      rank,
+                   PoolProxy *original_pool,
+                   guint      criteria_count);
 
       gboolean HasQuark (guint  at_depth,
                          GQuark quark);
 
-      void SetCriteria (guint          at_depth,
-                        CriteriaValue *criteria);
+      void SetCriteria (guint     at_depth,
+                        Criteria *criteria);
 
-      CriteriaValue *GetCriteria (guint at_depth);
+      Criteria *GetCriteria (guint at_depth);
 
-      static gint CompareRank (Fencer *a,
-                               Fencer *b);
+      static gint CompareRank (FencerProxy *a,
+                               FencerProxy *b);
 
     private:
-      CriteriaValue **_criterias;
+      Criteria **_criterias;
 
-      ~Fencer ();
+      ~FencerProxy ();
   };
 }
 

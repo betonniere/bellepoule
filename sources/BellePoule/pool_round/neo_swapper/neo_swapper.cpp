@@ -100,7 +100,7 @@ namespace NeoSwapper
   void Swapper::Swap (GSList *criteria_list,
                       GSList *fencer_list)
   {
-     _moved = 0;
+    _moved = 0;
 
     {
       _criteria_count = g_slist_length (criteria_list);
@@ -145,16 +145,46 @@ namespace NeoSwapper
     for (guint i = 0; i < _criteria_count; i++)
     {
       g_hash_table_foreach (_distributions[i],
-                            (GHFunc) CriteriaValue::Dump,
+                            (GHFunc) Criteria::Dump,
                             NULL);
       PRINT (" ");
     }
 #endif
 
     // Error processing
+    for (_deep = 1; _deep <= _criteria_count; _deep++)
     {
+      guint remaining_errors = 0;
+
       FindErrors ();
-      DispatchErrors ();
+
+      while (_error_list && (g_list_length (_error_list) != remaining_errors))
+      {
+        remaining_errors = g_list_length (_error_list);
+        DispatchErrors ();
+      }
+    }
+
+    // Remove errors that have been silently fixed
+    {
+      GList *remaining = NULL;
+      GList *current   = _error_list;
+
+      while (current)
+      {
+        FencerProxy *error = (FencerProxy *) current->data;
+
+        if (error->_original_pool == error->_new_pool)
+        {
+          remaining = g_list_prepend (remaining,
+                                      error);
+        }
+
+        current = g_list_next (current);
+      }
+
+      g_list_free (_error_list);
+      _error_list = remaining;
     }
 
     StoreSwapping ();
@@ -169,12 +199,12 @@ namespace NeoSwapper
   {
     for (guint i = 0; i < _nb_pools; i++)
     {
-      PoolData *pool_data = _pool_table[i];
-      GList    *current   = pool_data->_fencer_list;
+      PoolProxy *pool_proxy = _pool_table[i];
+      GList     *current    = pool_proxy->_fencer_list;
 
       while (current)
       {
-        Fencer *fencer = (Fencer *) current->data;
+        FencerProxy *fencer = (FencerProxy *) current->data;
 
         if (fencer->_player->GetIntData (_owner, "no_swapping_pool") != (gint) (i+1))
         {
@@ -188,8 +218,8 @@ namespace NeoSwapper
         fencer->_player->SetData (_owner,
                                   "original_pool",
                                   (void *) (i+1));
-        pool_data->_pool->AddFencer (fencer->_player,
-                                     _owner);
+        pool_proxy->_pool->AddFencer (fencer->_player,
+                                      _owner);
 
         current = g_list_next (current);
       }
@@ -199,15 +229,15 @@ namespace NeoSwapper
   // --------------------------------------------------------------------------------
   void Swapper::CreatePoolTable (GSList *zones)
   {
-    _pool_table = g_new (PoolData *, _nb_pools);
+    _pool_table = g_new (PoolProxy *, _nb_pools);
 
     for (guint i = 0; i < _nb_pools; i++)
     {
       Pool::PoolZone *zone = (Pool::PoolZone *) zones->data;
 
-      _pool_table[i] = new PoolData (zone->GetPool (),
-                                     i+1,
-                                     _criteria_count);
+      _pool_table[i] = new PoolProxy (zone->GetPool (),
+                                      i+1,
+                                      _criteria_count);
 
       zones = g_slist_next (zones);
     }
@@ -226,9 +256,9 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void Swapper::ManageFencer (Player   *player,
-                              PoolData *pool_data,
-                              GSList   *criteria_list)
+  void Swapper::ManageFencer (Player    *player,
+                              PoolProxy *pool_proxy,
+                              GSList    *criteria_list)
   {
     Player::AttributeId stage_start_rank_attr_id ("stage_start_rank", _owner);
     Attribute *stage_start_rank = player->GetAttribute (&stage_start_rank_attr_id);
@@ -239,10 +269,10 @@ namespace NeoSwapper
     }
     else
     {
-      Fencer *fencer = new Fencer (player,
-                                   stage_start_rank->GetUIntValue (),
-                                   pool_data,
-                                   _criteria_count);
+      FencerProxy *fencer = new FencerProxy (player,
+                                             stage_start_rank->GetUIntValue (),
+                                             pool_proxy,
+                                             _criteria_count);
 
       _fencer_list = g_list_append (_fencer_list,
                                     fencer);
@@ -251,7 +281,7 @@ namespace NeoSwapper
                           "swapped_from");
       player->SetData (_owner,
                        "no_swapping_pool",
-                       (void *) pool_data->_id);
+                       (void *) pool_proxy->_id);
 
       for (guint i = 0; i < _criteria_count; i++)
       {
@@ -273,7 +303,7 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void Swapper::InsertCriteria (Fencer              *fencer,
+  void Swapper::InsertCriteria (FencerProxy         *fencer,
                                 GHashTable          *criteria_distribution,
                                 Player::AttributeId *criteria_id,
                                 guint                depth)
@@ -289,25 +319,25 @@ namespace NeoSwapper
         GQuark quark      = g_quark_from_string (user_image);
 
         {
-          CriteriaValue *criteria_value;
+          Criteria *criteria;
 
           if (g_hash_table_lookup_extended (criteria_distribution,
                                             (gconstpointer) quark,
                                             NULL,
-                                            (gpointer *) &criteria_value) == FALSE)
+                                            (gpointer *) &criteria) == FALSE)
           {
-            criteria_value = new CriteriaValue (quark,
-                                                _nb_pools,
-                                                depth,
-                                                _owner);
+            criteria = new Criteria (quark,
+                                     _nb_pools,
+                                     depth,
+                                     _owner);
             g_hash_table_insert (criteria_distribution,
                                  (gpointer) quark,
-                                 criteria_value);
+                                 criteria);
           }
 
           fencer->SetCriteria(depth,
-                              criteria_value);
-          criteria_value->Use (fencer);
+                              criteria);
+          criteria->Use (fencer);
         }
 
         g_free (user_image);
@@ -320,26 +350,26 @@ namespace NeoSwapper
   {
     PRINT (GREEN "\n\nFind ERRORS" ESC);
 
-    for (guint i = 0; i < _criteria_count; i++)
+    for (guint i = 0; i < _deep; i++)
     {
       GHashTableIter  iter;
       gpointer        key;
-      CriteriaValue  *criteria_value;
+      Criteria       *criteria;
 
       g_hash_table_iter_init (&iter,
                               _distributions[i]);
 
       while (g_hash_table_iter_next (&iter,
                                      &key,
-                                     (void **) &criteria_value))
+                                     (void **) &criteria))
       {
         PRINT (CYAN "%s" ESC, g_quark_to_string (GPOINTER_TO_UINT (key)));
-        _error_list = criteria_value->GetErrors (_error_list);
+        _error_list = criteria->GetErrors (_error_list);
       }
     }
 
     _error_list = g_list_sort (_error_list,
-                               (GCompareFunc) Fencer::CompareRank);
+                               (GCompareFunc) FencerProxy::CompareRank);
   }
 
   // --------------------------------------------------------------------------------
@@ -357,11 +387,12 @@ namespace NeoSwapper
     {
       GList *current = _error_list;
 
+      PRINT ("\n");
       while (current)
       {
-        Fencer *fencer = (Fencer *) current->data;
+        FencerProxy *fencer = (FencerProxy *) current->data;
 
-        printf ("<<  %s >>\n", fencer->_player->GetName ());
+        PRINT ("<<  %s >>", fencer->_player->GetName ());
         current = g_list_next (current);
       }
     }
@@ -376,9 +407,9 @@ namespace NeoSwapper
 
     while (list)
     {
-      Fencer   *error      = (Fencer *) list->data;
-      PoolData *error_pool = error->_new_pool;
-      GList    *next;
+      FencerProxy *error      = (FencerProxy *) list->data;
+      PoolProxy   *error_pool = error->_new_pool;
+      GList       *next;
 
       PRINT ("  %s", error->_player->GetName ());
       error_pool->RemoveFencer (error);
@@ -387,38 +418,43 @@ namespace NeoSwapper
       next = crawler->GetNext ();
       while (next)
       {
-        Fencer   *x_fencer = (Fencer *) next->data;
-        PoolData *x_pool   = x_fencer->_new_pool;
+        FencerProxy *x_fencer = (FencerProxy *) next->data;
+        PoolProxy   *x_pool   = x_fencer->_new_pool;
 
-        if (error_pool != x_pool)
+        if (   (error_pool != x_pool)
+            && (x_fencer->_rank != x_pool->_id)) // Prevent pool leader from being moved
         {
           x_pool->RemoveFencer (x_fencer);
 
           if (FencerCanGoTo (error,
                              x_pool,
-                             _criteria_count-1))
+                             _deep-1))
           {
             if (FencerCanGoTo (x_fencer,
                                error_pool,
-                               _criteria_count-1))
+                               _deep-1))
             {
-              PRINT (GREEN "     %s" ESC, x_fencer->_player->GetName ());
+              //PRINT (GREEN "     %s" ESC, x_fencer->_player->GetName ());
               error_pool->InsertFencer (x_fencer);
-
               x_pool->InsertFencer     (error);
-              error = NULL;
 
               {
                 GList *fixed = g_list_find (remaining,
-                                            list->data);
+                                            error);
 
                 remaining = g_list_remove_link (remaining,
                                                 fixed);
               }
 
+              error = NULL;
+
               break;
             }
             PRINT (RED "     %s" ESC, x_fencer->_player->GetName ());
+          }
+          else
+          {
+            PRINT (RED "   %s" ESC, x_fencer->_player->GetName ());
           }
 
           x_pool->InsertFencer (x_fencer);
@@ -440,14 +476,14 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  gboolean Swapper::FencerCanGoTo (Fencer   *fencer,
-                                   PoolData *pool_data,
-                                   guint     depth)
+  gboolean Swapper::FencerCanGoTo (FencerProxy *fencer,
+                                   PoolProxy   *pool_proxy,
+                                   guint        depth)
   {
     if (depth != 0)
     {
       if (FencerCanGoTo (fencer,
-                         pool_data,
+                         pool_proxy,
                          depth-1) == FALSE)
       {
         return FALSE;
@@ -455,9 +491,9 @@ namespace NeoSwapper
     }
 
     {
-      CriteriaValue *criteria = fencer->GetCriteria (depth);
+      Criteria *criteria = fencer->GetCriteria (depth);
 
-      return criteria->FreePlaceIn (pool_data);
+      return criteria->FreePlaceIn (pool_proxy);
     }
 
     return FALSE;
@@ -470,13 +506,13 @@ namespace NeoSwapper
     PRINT (" ");
     for (guint i = 0; i < _nb_pools; i++)
     {
-      PoolData *pool_data = _pool_table[i];
-      GList    *current   = pool_data->_fencer_list;
+      PoolProxy *pool_proxy = _pool_table[i];
+      GList     *current    = pool_proxy->_fencer_list;
 
       PRINT ("--- Pool #%d", i+1);
       while (current)
       {
-        Fencer *fencer = (Fencer *) current->data;
+        FencerProxy *fencer = (FencerProxy *) current->data;
 
         PRINT ("        %s", fencer->_player->GetName ());
         current = g_list_next (current);

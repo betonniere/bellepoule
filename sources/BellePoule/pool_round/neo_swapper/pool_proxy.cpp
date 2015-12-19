@@ -14,17 +14,17 @@
 //   You should have received a copy of the GNU General Public License
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "pool_fencer.hpp"
-#include "criteria_value.hpp"
-#include "pool_data.hpp"
+#include "fencer_proxy.hpp"
+#include "criteria.hpp"
+#include "pool_proxy.hpp"
 
 namespace NeoSwapper
 {
   // --------------------------------------------------------------------------------
-  PoolData::PoolData (Pool::Pool    *pool,
-                      guint          id,
-                      guint          criteria_count)
-    : Object ("SmartSwapper::PoolData")
+  PoolProxy::PoolProxy (Pool::Pool    *pool,
+                        guint          id,
+                        guint          criteria_count)
+    : Object ("SmartSwapper::PoolProxy")
   {
     _pool           = pool;
     _id             = id;
@@ -37,7 +37,7 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  PoolData::~PoolData ()
+  PoolProxy::~PoolProxy ()
   {
     g_list_foreach (_fencer_list,
                     (GFunc) Object::TryToRelease,
@@ -46,7 +46,7 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void PoolData::AddFencer (Fencer *fencer)
+  void PoolProxy::AddFencer (FencerProxy *fencer)
   {
     fencer->_new_pool = this;
 
@@ -57,7 +57,7 @@ namespace NeoSwapper
 
     for (guint i = 0; i < _criteria_count; i++)
     {
-      CriteriaValue *criteria = fencer->GetCriteria (i);
+      Criteria *criteria = fencer->GetCriteria (i);
 
       criteria->ChangeScore (1,
                              this);
@@ -65,7 +65,7 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void PoolData::InsertFencer (Fencer *fencer)
+  void PoolProxy::InsertFencer (FencerProxy *fencer)
   {
     AddFencer (fencer);
 
@@ -73,13 +73,13 @@ namespace NeoSwapper
       Player::AttributeId attr_id ("stage_start_rank", _pool->GetDataOwner ());
 
       _fencer_list = g_list_sort_with_data (_fencer_list,
-                                            (GCompareDataFunc) Fencer::CompareRank,
+                                            (GCompareDataFunc) FencerProxy::CompareRank,
                                             &attr_id);
     }
   }
 
   // --------------------------------------------------------------------------------
-  void PoolData::RemoveFencer (Fencer *fencer)
+  void PoolProxy::RemoveFencer (FencerProxy *fencer)
   {
     fencer->_new_pool = NULL;
 
@@ -89,7 +89,7 @@ namespace NeoSwapper
 
     for (guint i = 0; i < _criteria_count; i++)
     {
-      CriteriaValue *criteria = fencer->GetCriteria (i);
+      Criteria *criteria = fencer->GetCriteria (i);
 
       criteria->ChangeScore (-1,
                              this);
@@ -97,9 +97,9 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  GList *PoolData::GetFencers (guint  from,
-                               guint  criteria_depth,
-                               GQuark criteria_quark)
+  GList *PoolProxy::GetFencers (guint  from,
+                                guint  criteria_depth,
+                                GQuark criteria_quark)
   {
     GList *errors  = NULL;
     guint  found   = 0;
@@ -107,14 +107,13 @@ namespace NeoSwapper
 
     while (current)
     {
-      Fencer *fencer = (Fencer *) current->data;
+      FencerProxy *fencer = (FencerProxy *) current->data;
 
       if (fencer->HasQuark (criteria_depth,
                             criteria_quark))
       {
         if (found >= from)
         {
-          printf (RED "  %02d  %s\n", _id, fencer->_player->GetName ());
           errors = g_list_prepend (errors,
                                    fencer);
         }
@@ -128,16 +127,16 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  Fencer *PoolData::GetFencer (guint  at,
-                               guint  criteria_depth,
-                               GQuark criteria_quark)
+  FencerProxy *PoolProxy::GetFencer (guint  at,
+                                     guint  criteria_depth,
+                                     GQuark criteria_quark)
   {
     guint  found   = 0;
     GList *current = _fencer_list;
 
     while (current)
     {
-      Fencer *fencer = (Fencer *) current->data;
+      FencerProxy *fencer = (FencerProxy *) current->data;
 
       if (fencer->HasQuark (criteria_depth,
                             criteria_quark))
