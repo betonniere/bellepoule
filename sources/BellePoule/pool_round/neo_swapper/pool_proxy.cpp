@@ -79,6 +79,26 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
+  FencerProxy *PoolProxy::GetFencerProxy (Player *fencer)
+  {
+    GList *current = _fencer_list;
+
+    while (current)
+    {
+      FencerProxy *proxy = (FencerProxy *) current->data;
+
+      if (proxy->_player == fencer)
+      {
+        return proxy;
+      }
+
+      current = g_list_next (current);
+    }
+
+    return NULL;
+  }
+
+  // --------------------------------------------------------------------------------
   void PoolProxy::RemoveFencer (FencerProxy *fencer)
   {
     fencer->_new_pool = NULL;

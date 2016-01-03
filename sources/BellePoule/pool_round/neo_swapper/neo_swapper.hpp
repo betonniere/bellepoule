@@ -33,15 +33,23 @@ namespace NeoSwapper
     public:
       static Pool::Swapper *Create (Object *owner);
 
+    private:
       void Delete ();
 
-      void Init (GSList *zones,
-                 guint   fencer_count);
+      void Configure (GSList *zones,
+                      GSList *criteria_list);
 
-      void Swap (GSList *criteria_list,
-                 GSList *fencer_list);
+      void Swap (GSList *fencer_list);
+
+      void MoveFencer (Player         *player,
+                       Pool::PoolZone *from_pool_zone,
+                       Pool::PoolZone *to_pool_zone);
+
+      void CheckCurrentDistribution ();
 
       guint HasErrors ();
+
+      gboolean IsAnError (Player *fencer);
 
       guint GetMoved ();
 
@@ -62,8 +70,7 @@ namespace NeoSwapper
       void DeletePoolTable ();
 
       void ManageFencer (Player    *player,
-                         PoolProxy *pool_proxy,
-                         GSList    *criteria_list);
+                         PoolProxy *pool_proxy);
 
       void InsertCriteria (FencerProxy         *fencer,
                            GHashTable          *criteria_distribution,
@@ -71,11 +78,12 @@ namespace NeoSwapper
                            guint                depth);
 
     private:
-      void FindErrors ();
+      void FindErrors (guint deep);
 
-      void DispatchErrors ();
+      void DispatchErrors (guint deep);
 
-      GList *DispatchFencers (GList *list);
+      GList *DispatchFencers (GList *list,
+                              guint  deep);
 
       gboolean FencerCanGoTo (FencerProxy *fencer,
                               PoolProxy   *pool_proxy,
@@ -89,9 +97,8 @@ namespace NeoSwapper
       PoolProxy  **_pool_table;
       GHashTable **_distributions;
       GList       *_error_list;
-      guint        _moved;
+      GSList      *_criteria_list;
       guint        _criteria_count;
-      guint        _deep;
   };
 }
 

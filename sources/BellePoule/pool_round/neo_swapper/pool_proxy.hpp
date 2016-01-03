@@ -38,6 +38,8 @@ namespace NeoSwapper
                  guint       id,
                  guint       criteria_count);
 
+      FencerProxy *GetFencerProxy (Player *fencer);
+
       void AddFencer (FencerProxy *fencer);
 
       void InsertFencer (FencerProxy *fencer);
