@@ -65,6 +65,12 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
+  void Swapper::Delete ()
+  {
+    Release ();
+  }
+
+  // --------------------------------------------------------------------------------
   void Swapper::Clean ()
   {
     DeletePoolTable ();
@@ -80,12 +86,6 @@ namespace NeoSwapper
 
     g_free (_distributions);
     _distributions = NULL;
-  }
-
-  // --------------------------------------------------------------------------------
-  void Swapper::Delete ()
-  {
-    Release ();
   }
 
   // --------------------------------------------------------------------------------
@@ -135,7 +135,7 @@ namespace NeoSwapper
           Pool::Pool *to_pool = to_pool_zone->GetPool ();
           PoolProxy  *to      = _pool_table[to_pool->GetNumber () - 1];
 
-          to->AddFencer (fencer);
+          to->InsertFencer (fencer);
         }
       }
 
@@ -172,6 +172,9 @@ namespace NeoSwapper
 #endif
 
     FindErrors (_criteria_count);
+
+    g_list_free (_fencer_list);
+    _fencer_list = NULL;
   }
 
   // --------------------------------------------------------------------------------
@@ -522,7 +525,7 @@ namespace NeoSwapper
         FencerProxy *x_fencer = (FencerProxy *) next->data;
         PoolProxy   *x_pool   = x_fencer->_new_pool;
 
-        if (   (error_pool != x_pool)
+        if (   (error_pool      != x_pool)
             && (x_fencer->_rank != x_pool->_id)) // Prevent pool leader from being moved
         {
           x_pool->RemoveFencer (x_fencer);

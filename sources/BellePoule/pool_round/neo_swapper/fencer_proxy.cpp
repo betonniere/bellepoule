@@ -30,10 +30,10 @@ namespace NeoSwapper
                             guint      criteria_count)
     : Object ("SmartSwapper::FencerProxy")
   {
-    _new_pool      = NULL;
     _player        = player;
     _rank          = rank;
     _original_pool = original_pool;
+    _new_pool      = original_pool;
     _criterias     = g_new0 (Criteria *, criteria_count);
   }
 
