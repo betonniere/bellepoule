@@ -92,6 +92,9 @@ namespace Pool
         guint _nb_overloaded;
       } Configuration;
 
+      static GdkPixbuf *_warning_pixbuf;
+      static GdkPixbuf *_moved_pixbuf;
+
       GSList             *_config_list;
       Configuration      *_best_config;
       Configuration      *_selected_config;
@@ -137,6 +140,8 @@ namespace Pool
       void OnPlugged ();
 
       void OnUnPlugged ();
+
+      void DisplaySwapperError ();
 
       static Stage *CreateInstance (StageClass *stage_class);
 
