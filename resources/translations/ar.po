@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-07-13 17:22+0200\n"
+"POT-Creation-Date: 2016-01-14 22:54+0100\n"
 "PO-Revision-Date: 2010-12-30 00:22+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,6 +77,27 @@ msgid "Veteran 3"
 msgstr ""
 
 msgid "Veteran 4"
+msgstr ""
+
+msgid "Ligue"
+msgstr ""
+
+msgid "Zone"
+msgstr ""
+
+msgid "Circuit national"
+msgstr ""
+
+msgid "Coupe du monde"
+msgstr ""
+
+msgid "Championnats de France"
+msgstr ""
+
+msgid "Championnats du monde"
+msgstr ""
+
+msgid "Autre"
 msgstr ""
 
 msgid "Choose a file..."
@@ -335,9 +356,6 @@ msgstr ""
 msgid "Untick the absent players of the team."
 msgstr ""
 
-msgid "when unknown"
-msgstr ""
-
 msgid "<b>Smartpoule</b> configuration code"
 msgstr ""
 
@@ -385,9 +403,6 @@ msgid "Pools arrangement"
 msgstr "تكوين المجموعات"
 
 msgid "or"
-msgstr ""
-
-msgid "Swapping failed"
 msgstr ""
 
 msgid "Wrong fencers count!"
@@ -568,6 +583,9 @@ msgstr ""
 msgid "Derived from fencer classification"
 msgstr ""
 
+msgid "when unknown"
+msgstr ""
+
 msgid "Date of competition"
 msgstr "تاريخ البطولة"
 
@@ -582,6 +600,9 @@ msgstr "الجنس"
 
 msgid "Category"
 msgstr "فئة"
+
+msgid "Level"
+msgstr ""
 
 msgid "Individual"
 msgstr ""

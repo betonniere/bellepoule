@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-07-13 17:22+0200\n"
+"POT-Creation-Date: 2016-01-14 22:54+0100\n"
 "PO-Revision-Date: 2015-03-04 06:48+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,6 +76,27 @@ msgstr "Over 50"
 
 msgid "Veteran 4"
 msgstr "Over 60"
+
+msgid "Ligue"
+msgstr ""
+
+msgid "Zone"
+msgstr ""
+
+msgid "Circuit national"
+msgstr ""
+
+msgid "Coupe du monde"
+msgstr ""
+
+msgid "Championnats de France"
+msgstr ""
+
+msgid "Championnats du monde"
+msgstr ""
+
+msgid "Autre"
+msgstr ""
 
 msgid "Choose a file..."
 msgstr "Scegli un file..."
@@ -335,9 +356,6 @@ msgstr ""
 msgid "Untick the absent players of the team."
 msgstr ""
 
-msgid "when unknown"
-msgstr "quando sconosciuto"
-
 msgid "<b>Smartpoule</b> configuration code"
 msgstr "Codice di configurazione per <b>Smartpoule</b>"
 
@@ -386,9 +404,6 @@ msgstr "Composizione dei gironi"
 
 msgid "or"
 msgstr "oppure"
-
-msgid "Swapping failed"
-msgstr "Modifica non riuscita"
 
 msgid "Wrong fencers count!"
 msgstr "Numero incorretto di atleti!"
@@ -568,6 +583,9 @@ msgstr "Assegnazione manuale"
 msgid "Derived from fencer classification"
 msgstr "Riporta dalla classifica degli atleti"
 
+msgid "when unknown"
+msgstr "quando sconosciuto"
+
 msgid "Date of competition"
 msgstr "Data della gara"
 
@@ -582,6 +600,9 @@ msgstr "Genere"
 
 msgid "Category"
 msgstr "Categoria"
+
+msgid "Level"
+msgstr ""
 
 msgid "Individual"
 msgstr "Individuale"
@@ -899,6 +920,9 @@ msgstr ""
 
 msgid "<b>Score sheet scanner</b>"
 msgstr "<b>Scanner codici QR</b>"
+
+#~ msgid "Swapping failed"
+#~ msgstr "Modifica non riuscita"
 
 #~ msgid "9999"
 #~ msgstr "9999"
