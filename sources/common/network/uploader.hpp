@@ -41,10 +41,14 @@ namespace Net
                 const gchar  *user,
                 const gchar  *passwd);
 
-      void UploadFile (const gchar *filename);
+      void UploadFile (const gchar *filename,
+                       const gchar *remote_dir,
+                       const gchar *remote_file);
 
       void UploadString (const gchar *string,
                          guchar      *iv);
+
+      const gchar *GetUrl ();
 
     private:
       gchar        *_user;

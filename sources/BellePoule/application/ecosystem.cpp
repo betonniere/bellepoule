@@ -57,9 +57,9 @@ EcoSystem::EcoSystem (Glade *glade)
     gtk_list_store_set (model, &iter,
                         FTP_NAME_str,   "<b><big>Escrime Info  </big></b>",
                         FTP_PIXBUF_pix, pixbuf,
-                        FTP_URL_str,    "ftp://www.escrime-info.com/web",
-                        FTP_USER_str,   "belle_poule",
-                        FTP_PASSWD_str, "tH3MF8huHX",
+                        FTP_URL_str,    "ftp://www.escrime-info.com/web/Greg/resultats",
+                        FTP_USER_str,   "resultxml",
+                        FTP_PASSWD_str, "xmlpower",
                         -1);
     g_object_unref (pixbuf);
   }

@@ -2,7 +2,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/PPA/$(EXEC)
-VERSION = 4.12
+VERSION = 4.13
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -29,7 +29,7 @@ MODULE  = common/network
 MODULE += common/util
 MODULE += BellePoule/people_management
 MODULE += BellePoule/pool_round
-MODULE += BellePoule/pool_round/smart_swapper
+MODULE += BellePoule/pool_round/neo_swapper
 MODULE += BellePoule/table_round
 
 CFLAGS  =
@@ -133,7 +133,8 @@ LDFLAGS += -s
 endif
 
 SRC   = $(wildcard sources/*/*/*.cpp)
-SRC  += $(wildcard sources/*/*/*/*.cpp)
+SRC  += $(wildcard sources/*/*/neo_swapper/*.cpp)
+SRC  += $(wildcard sources/*/*/dispatcher/*.cpp)
 ifeq ($(UBUNTU), windows)
 OBJ = sources/BellePoule/windows.o
 else
