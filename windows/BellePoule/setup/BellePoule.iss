@@ -100,6 +100,7 @@ Source: "..\..\..\resources\translations\index.txt"; DestDir: "{app}\share\belle
 Source: "..\..\..\resources\translations\fr\*"; DestDir: "{app}\share\bellepoule\resources\translations\fr"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\de\*"; DestDir: "{app}\share\bellepoule\resources\translations\de"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\nl\*"; DestDir: "{app}\share\bellepoule\resources\translations\nl"; Flags: ignoreversion recursesubdirs
+Source: "..\..\..\resources\translations\ca\*"; DestDir: "{app}\share\bellepoule\resources\translations\ca"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\ru\*"; DestDir: "{app}\share\bellepoule\resources\translations\ru"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\ar\*"; DestDir: "{app}\share\bellepoule\resources\translations\ar"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\es\*"; DestDir: "{app}\share\bellepoule\resources\translations\es"; Flags: ignoreversion recursesubdirs
@@ -130,6 +131,11 @@ Source: "{#MINGW}\share\locale\nl\LC_MESSAGES\atk10.mo"; DestDir: "{app}\share\l
 Source: "{#MINGW}\share\locale\nl\LC_MESSAGES\glib20.mo"; DestDir: "{app}\share\locale\nl\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\nl\LC_MESSAGES\gtk20.mo"; DestDir: "{app}\share\locale\nl\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\nl\LC_MESSAGES\gtk20-properties.mo"; DestDir: "{app}\share\locale\nl\LC_MESSAGES"; Flags: ignoreversion
+
+Source: "{#MINGW}\share\locale\ca\LC_MESSAGES\atk10.mo"; DestDir: "{app}\share\locale\ca\LC_MESSAGES"; Flags: ignoreversion
+Source: "{#MINGW}\share\locale\ca\LC_MESSAGES\glib20.mo"; DestDir: "{app}\share\locale\ca\LC_MESSAGES"; Flags: ignoreversion
+Source: "{#MINGW}\share\locale\ca\LC_MESSAGES\gtk20.mo"; DestDir: "{app}\share\locale\ca\LC_MESSAGES"; Flags: ignoreversion
+Source: "{#MINGW}\share\locale\ca\LC_MESSAGES\gtk20-properties.mo"; DestDir: "{app}\share\locale\ca\LC_MESSAGES"; Flags: ignoreversion
 
 Source: "{#MINGW}\share\locale\de\LC_MESSAGES\atk10.mo"; DestDir: "{app}\share\locale\de\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\de\LC_MESSAGES\glib20.mo"; DestDir: "{app}\share\locale\de\LC_MESSAGES"; Flags: ignoreversion

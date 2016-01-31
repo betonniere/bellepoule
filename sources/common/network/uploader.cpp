@@ -225,12 +225,13 @@ namespace Net
           g_free (iv_header);
         }
 
-        curl_easy_setopt (curl, CURLOPT_READFUNCTION,     ReadCallback);
-        curl_easy_setopt (curl, CURLOPT_READDATA,         uploader);
-        curl_easy_setopt (curl, CURLOPT_UPLOAD,           1L);
-        curl_easy_setopt (curl, CURLOPT_INFILESIZE_LARGE, (curl_off_t) uploader->_data_length);
-        curl_easy_setopt (curl, CURLOPT_URL,              uploader->_full_url);
-        curl_easy_setopt (curl, CURLOPT_HTTPHEADER,       header);
+        curl_easy_setopt (curl, CURLOPT_READFUNCTION,            ReadCallback);
+        curl_easy_setopt (curl, CURLOPT_READDATA,                uploader);
+        curl_easy_setopt (curl, CURLOPT_UPLOAD,                  1L);
+        curl_easy_setopt (curl, CURLOPT_INFILESIZE_LARGE,        (curl_off_t) uploader->_data_length);
+        curl_easy_setopt (curl, CURLOPT_URL,                     uploader->_full_url);
+        curl_easy_setopt (curl, CURLOPT_HTTPHEADER,              header);
+        curl_easy_setopt (curl, CURLOPT_FTP_CREATE_MISSING_DIRS, CURLFTP_CREATE_DIR_RETRY);
 #ifdef DEBUG
         curl_easy_setopt (curl, CURLOPT_DEBUGFUNCTION,    OnUpLoadTrace);
         curl_easy_setopt (curl, CURLOPT_DEBUGDATA,        uploader);
