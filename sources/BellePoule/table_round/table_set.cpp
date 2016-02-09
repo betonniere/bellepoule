@@ -683,7 +683,7 @@ namespace Table
       TableZone *zone = (TableZone *) match->GetPtrData (table_set,
                                                          "drop_zone");
 
-      if (match->IsOver ())
+      if ((score_collector == NULL) || match->IsOver ())
       {
         zone->FreeReferees ();
         table_set->SpreadWinners ();
