@@ -324,6 +324,7 @@ help:
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo "make -s UBUNTU=windows V=$(V)"
 	@echo "cp Release/bellepoule /home/yannick/Project/BellePoule/4.0/windows/BellePoule/Release/BellePoule.exe"
+	@echo 'cp Release/bellepoule "/home/yannick/.wine/drive_c/Program Files (x86)/bellepoule/bin/BellePoule.exe"'
 	@echo ""
 	@echo "\033[1;34m****************\033[0m"
 	@echo "\033[1;34m**** Ubuntu ****\033[0m"
