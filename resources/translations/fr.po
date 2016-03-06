@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-01-31 18:18+0100\n"
+"POT-Creation-Date: 2015-07-13 17:22+0200\n"
 "PO-Revision-Date: 2016-01-01 22:04+0000\n"
 "Last-Translator: Jean-Marc <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,8 +14,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2016-01-21 05:21+0000\n"
-"X-Generator: Launchpad (build 17886)\n"
+"X-Launchpad-Export-Date: 2016-02-17 05:13+0000\n"
+"X-Generator: Launchpad (build 17925)\n"
 "X-Poedit-Language: French\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
@@ -78,27 +78,6 @@ msgstr "Vétéran 3"
 
 msgid "Veteran 4"
 msgstr "Vétéran 4"
-
-msgid "Ligue"
-msgstr ""
-
-msgid "Zone"
-msgstr ""
-
-msgid "Circuit national"
-msgstr ""
-
-msgid "Coupe du monde"
-msgstr ""
-
-msgid "Championnats de France"
-msgstr ""
-
-msgid "Championnats du monde"
-msgstr ""
-
-msgid "Autre"
-msgstr ""
 
 msgid "Choose a file..."
 msgstr "Choisissez un fichier de sauvegarde..."
@@ -359,6 +338,9 @@ msgstr "Cochez les tireurs présents de l'équipe."
 msgid "Untick the absent players of the team."
 msgstr "Décochez les tireurs absents de l'équipe."
 
+msgid "when unknown"
+msgstr "si inconnu"
+
 msgid "<b>Smartpoule</b> configuration code"
 msgstr "Code de configuration de <b>SmartPoule</b>"
 
@@ -407,6 +389,9 @@ msgstr "Composition poules"
 
 msgid "or"
 msgstr "ou"
+
+msgid "Swapping failed"
+msgstr "Erreur de décalage"
 
 msgid "Wrong fencers count!"
 msgstr "Mauvais nombre de tireurs !"
@@ -586,9 +571,6 @@ msgstr "Assigné manuellement"
 msgid "Derived from fencer classification"
 msgstr "Dérivé des classements individuels"
 
-msgid "when unknown"
-msgstr "si inconnu"
-
 msgid "Date of competition"
 msgstr "Date de la compétition"
 
@@ -603,9 +585,6 @@ msgstr "Sexe"
 
 msgid "Category"
 msgstr "Categorie"
-
-msgid "Level"
-msgstr ""
 
 msgid "Individual"
 msgstr "Individuelle"
@@ -925,9 +904,6 @@ msgstr ""
 
 msgid "<b>Score sheet scanner</b>"
 msgstr "<b>Scanner de feuilles de match</b>"
-
-#~ msgid "Swapping failed"
-#~ msgstr "Erreur de décalage"
 
 #~ msgid "Décallage"
 #~ msgstr "Décalage"
