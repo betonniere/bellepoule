@@ -2,7 +2,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/PPA/$(EXEC)
-VERSION = 4.15
+VERSION = 4.16
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise

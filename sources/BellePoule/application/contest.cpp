@@ -163,13 +163,13 @@ const gchar *Contest::category_greg[_nb_category] =
 
 const gchar *Contest::level_image[_nb_level] =
 {
-  N_ ("Ligue"),
-  N_ ("Zone"),
-  N_ ("Circuit national"),
-  N_ ("Coupe du monde"),
-  N_ ("Championnats de France"),
-  N_ ("Championnats du monde"),
-  N_ ("Autre")
+  N_ ("League"),
+  N_ ("Regional"),
+  N_ ("Open"),
+  N_ ("World cup"),
+  N_ ("National championships"),
+  N_ ("World championships"),
+  N_ ("Other")
 };
 
 const gchar *Contest::level_xml_image[_nb_level] =
