@@ -142,6 +142,7 @@ Tournament::Tournament (gchar *filename)
                                               "Alexis Pigeon         (Spanish)\n"
                                               "Paulo Morales         (Spanish)\n"
                                               "Ignacio Gil           (Spanish)\n"
+                                              "Dominik Denkiewicz    (Polish)\n"
                                               "Eduardo Alberto Calvo (Spanish, Portuguese)\n"
                                               "Ricardo Catanho       (Portuguese)\n"
                                               "Rui Pedro Vieira      (Portuguese)\n"

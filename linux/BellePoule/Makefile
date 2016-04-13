@@ -2,7 +2,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/PPA/$(EXEC)
-VERSION = 4.17
+VERSION = 4.18
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -217,6 +217,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/fr    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/de    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/nl    $(PACKAGE)/$(RELEASE)/resources/translations
+	cp -rf ../../resources/translations/pl    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ru    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ar    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/es    $(PACKAGE)/$(RELEASE)/resources/translations
