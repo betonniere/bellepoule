@@ -2,7 +2,7 @@
 Version=4.0
 Type=Application
 Terminal=false
-Exec=env UBUNTU_MENUPROXY=0 /usr/bin/__EXEC__
+Exec=/usr/bin/__EXEC__
 Icon=/usr/share/__EXEC__/resources/glade/exe.png
 Name=__EXEC__
 Comment=Fencing Management Software
