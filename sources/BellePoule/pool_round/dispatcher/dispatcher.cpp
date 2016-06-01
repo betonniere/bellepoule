@@ -159,9 +159,9 @@ namespace Pool
       Object::TryToRelease (affinity);
     }
 
-    if (biggest_team_size > _pool_size/2)
+    if ((biggest_team_size < 2) || (biggest_team_size > _pool_size/2))
     {
-      if ((_pool_size >= 2) &&  (_pool_size <= _MAX_POOL_SIZE))
+      if ((_pool_size >= 2) && (_pool_size <= _MAX_POOL_SIZE))
       {
         guint       pair_count = GetPairCount ();
         PlayerPair *pair_table = fencing_pairs[_pool_size];
