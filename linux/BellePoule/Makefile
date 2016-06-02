@@ -2,7 +2,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/PPA/$(EXEC)
-VERSION = 4.15
+VERSION = 4.19
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -217,6 +217,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/fr    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/de    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/nl    $(PACKAGE)/$(RELEASE)/resources/translations
+	cp -rf ../../resources/translations/pl    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ru    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ar    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/es    $(PACKAGE)/$(RELEASE)/resources/translations
@@ -332,6 +333,7 @@ help:
 	@echo "make -s UBUNTU=trusty  V=$(V) package"
 	@echo "make -s UBUNTU=vivid   V=$(V) package"
 	@echo "make -s UBUNTU=wily    V=$(V) package"
+	@echo "make -s UBUNTU=xenial  V=$(V) package"
 	@echo ""
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo ""

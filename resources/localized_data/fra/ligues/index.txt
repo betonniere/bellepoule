@@ -14,6 +14,7 @@ Franche-Comte;;;3
 Guadeloupe;;;10
 Guyane;;;12
 Haute-Normandie;;;11
+Ile De France Ouest;;;28
 La reunion;;;29
 Languedoc-Roussillon;;;16
 Limousin;;;30
@@ -29,4 +30,3 @@ Pays De la Loire;;;18
 Picardie;;;2
 Poitou-Charentes;;;21
 Provence;;;1
-Versailles;;;28

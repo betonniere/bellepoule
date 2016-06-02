@@ -164,6 +164,10 @@ int main (int argc, char **argv)
 {
   // g_mem_set_vtable (glib_mem_profiler_table);
 
+  g_setenv ("UBUNTU_MENUPROXY",
+            "0",
+            TRUE);
+
   // Init
   {
     gchar *root_dir;

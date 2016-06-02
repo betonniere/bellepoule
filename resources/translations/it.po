@@ -6,16 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-07-13 17:22+0200\n"
-"PO-Revision-Date: 2016-03-03 15:42+0000\n"
-"Last-Translator: Fiore dei Liberi <areobocia@gmail.com>\n"
+"POT-Creation-Date: 2016-03-26 21:57+0100\n"
+"PO-Revision-Date: 2016-03-30 07:27+0000\n"
+"Last-Translator: Aureliano Martini <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2016-03-04 05:21+0000\n"
-"X-Generator: Launchpad (build 17936)\n"
+"X-Launchpad-Export-Date: 2016-03-31 05:26+0000\n"
+"X-Generator: Launchpad (build 17967)\n"
 
 msgid "Classification"
 msgstr "Classifica"
@@ -76,6 +76,27 @@ msgstr "Over 50"
 
 msgid "Veteran 4"
 msgstr "Over 60"
+
+msgid "League"
+msgstr "Zona"
+
+msgid "Regional"
+msgstr "Regionale"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "World cup"
+msgstr "Coppa del Mondo"
+
+msgid "National championships"
+msgstr "Campionato nazionale"
+
+msgid "World championships"
+msgstr "Campionato del Mondo"
+
+msgid "Other"
+msgstr "Altro"
 
 msgid "Choose a file..."
 msgstr "Scegli un file..."
@@ -336,9 +357,6 @@ msgstr "Seleziona gli atleti della squadra presenti"
 msgid "Untick the absent players of the team."
 msgstr "Deseleziona gli atleti della squadra assenti"
 
-msgid "when unknown"
-msgstr "quando sconosciuto"
-
 msgid "<b>Smartpoule</b> configuration code"
 msgstr "Codice di configurazione per <b>Smartpoule</b>"
 
@@ -387,9 +405,6 @@ msgstr "Composizione dei gironi"
 
 msgid "or"
 msgstr "oppure"
-
-msgid "Swapping failed"
-msgstr "Modifica non riuscita"
 
 msgid "Wrong fencers count!"
 msgstr "Numero atleti sbagliato!"
@@ -569,6 +584,9 @@ msgstr "Assegnazione manuale"
 msgid "Derived from fencer classification"
 msgstr "Riporta dalla classifica degli atleti"
 
+msgid "when unknown"
+msgstr "quando sconosciuto"
+
 msgid "Date of competition"
 msgstr "Data della gara"
 
@@ -583,6 +601,9 @@ msgstr "Genere"
 
 msgid "Category"
 msgstr "Categoria"
+
+msgid "Level"
+msgstr "Livello"
 
 msgid "Individual"
 msgstr "Individuale"
