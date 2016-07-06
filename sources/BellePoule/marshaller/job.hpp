@@ -19,43 +19,46 @@
 
 #include "util/object.hpp"
 
-class Batch;
-class TimeSlot;
-
-class Job : public Object
+namespace Marshaller
 {
-  public:
-    Job (Batch    *batch,
-         guint     uuid,
-         GdkColor *gdk_color);
+  class Batch;
+  class TimeSlot;
 
-    void SetName (const gchar *name);
+  class Job : public Object
+  {
+    public:
+      Job (Batch    *batch,
+           guint     uuid,
+           GdkColor *gdk_color);
 
-    void SetTimeSlot (TimeSlot *timeslot);
+      void SetName (const gchar *name);
 
-    TimeSlot *GetTimslot ();
+      void SetTimeSlot (TimeSlot *timeslot);
 
-    const gchar *GetName ();
+      TimeSlot *GetTimslot ();
 
-    Batch *GetBatch ();
+      const gchar *GetName ();
 
-    GdkColor *GetGdkColor ();
+      Batch *GetBatch ();
 
-    guint GetUUID ();
+      GdkColor *GetGdkColor ();
 
-    Net::Message *GetRoadMap ();
+      guint GetUUID ();
 
-    static gint CompareStartTime (Job *a,
-                                  Job *b);
+      Net::Message *GetRoadMap ();
 
-  private:
-    gchar    *_name;
-    guint     _uuid;
-    GdkColor *_gdk_color;
-    Batch    *_batch;
-    TimeSlot *_timeslot;
+      static gint CompareStartTime (Job *a,
+                                    Job *b);
 
-    ~Job ();
-};
+    private:
+      gchar    *_name;
+      guint     _uuid;
+      GdkColor *_gdk_color;
+      Batch    *_batch;
+      TimeSlot *_timeslot;
+
+      ~Job ();
+  };
+}
 
 #endif
