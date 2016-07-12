@@ -1,6 +1,6 @@
 EXEC    = bellepoule
 TARGET  = Release
-PACKAGE = $(HOME)/PPA/$(EXEC)
+PACKAGE = $(HOME)/Project/PPA/$(EXEC)
 VERSION = 4.21
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
@@ -8,7 +8,10 @@ UBUNTU  = precise
 V       = 1
 
 ifeq ($(UBUNTU), windows)
-CC = i586-mingw32msvc-g++
+MINGW   = $(HOME)/.wine/drive_c/MinGW
+CC      = $(MINGW)/bin/g++.exe
+AR      = $(MINGW)/bin/ar.exe
+WINDRES = $(MINGW)/bin/windres.exe
 prepare_resources = prepare_windows_resources
 else
 CC                = gcc
@@ -48,7 +51,6 @@ CFLAGS += -Wno-variadic-macros
 CFLAGS += -Wshadow
 CFLAGS += -Wswitch-default
 CFLAGS += -Wswitch-enum
-CFLAGS += -Wundef
 ifeq ($(TARGET), Debug)
 CFLAGS += -DDEBUG=1
 endif
@@ -66,11 +68,11 @@ CFLAGS += -Wno-vla
 CFLAGS += -Wno-deprecated-declarations
 CFLAGS += -Wredundant-decls
 CFLAGS += -Wunreachable-code
+CFLAGS += -Wundef
 CFLAGS += $(shell pkg-config --cflags gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode)
 endif
 
 ifeq ($(UBUNTU), windows)
-CFLAGS += -I/usr/i586-mingw32msvc/include
 CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/msys/1.0/include
 CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include
 CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/gtk-2.0
@@ -93,7 +95,6 @@ LDFLAGS += -lssl
 LDFLAGS += -lcrypto
 
 ifeq ($(UBUNTU), windows)
-LDFLAGS += -mwindows
 LDFLAGS += -lgtk-win32-2.0
 LDFLAGS += -lgobject-2.0
 LDFLAGS += -lglib-2.0
@@ -120,9 +121,11 @@ LDFLAGS += -lqrencode
 LDFLAGS += -liphlpapi
 LDFLAGS += -lpthreadGC2
 LDFLAGS += -lxml2
-LDFLAGS += -L/usr/i586-mingw32msvc/lib
 LDFLAGS += -L/home/yannick/.wine/drive_c/MinGW/lib
 LDFLAGS += -L/home/yannick/.wine/drive_c/MinGW/msys/1.0/lib
+ifeq ($(OUTPUT), Release)
+#LDFLAGS += -mwindows
+endif
 else
 LDFLAGS += $(shell pkg-config --libs gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode)
 endif
@@ -160,7 +163,7 @@ $(TARGET)/$(EXEC): $(OBJ)
 
 %.o: %.rc
 	@echo "\033[1;33m" $@ "\033[0m"
-	i586-mingw32msvc-windres --output=$@ --input=$<
+	$(WINDRES) --output=$@ --input=$<
 
 cflags:
 	@echo $(CFLAGS)
@@ -208,6 +211,7 @@ prepare_www:
 prepare_windows_resources:
 	mkdir -p $(PACKAGE)/$(RELEASE)/resources
 	cp -f ../../resources/exe.ico $(PACKAGE)/$(RELEASE)/resources
+	ln -s $(MINGW)/libexec/gcc/mingw32/4.8.1/zlib1.dll $(PACKAGE)/$(RELEASE)/zlib1.dll
 
 prepare_resources:
 	mkdir -p $(PACKAGE)/$(RELEASE)/resources/translations
@@ -323,7 +327,8 @@ help:
 	@echo "make -s UBUNTU=windows V=$(V) package"
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo "make -s UBUNTU=windows V=$(V)"
-	@echo "cp Release/bellepoule /home/yannick/Project/BellePoule/4.0/windows/BellePoule/Release/BellePoule.exe"
+	@echo "cp Debug/bellepoule.exe /home/yannick/Project/Gtk/4.0/windows/BellePoule/Release/BellePoule.exe"
+	@echo "cp Release/bellepoule.exe /home/yannick/Project/Gtk/4.0/windows/BellePoule/Release/BellePoule.exe"
 	@echo 'cp Release/bellepoule "/home/yannick/.wine/drive_c/Program Files (x86)/bellepoule/bin/BellePoule.exe"'
 	@echo ""
 	@echo "\033[1;34m****************\033[0m"
