@@ -102,6 +102,9 @@ class Tournament : public Module, Net::HttpServer::Client
 
     void SetBackupLocation (gchar *location);
 
+    static gboolean RecentFileExists (const GtkRecentFilterInfo *filter_info,
+                                      Tournament                *tournament);
+    
     void EnumerateLanguages ();
 
     void RefreshMatchRate (gint delta);

@@ -2,7 +2,7 @@ EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/Project/PPA/$(EXEC)
 VERSION = 4.21
-STEP    = ubuntu1
+STEP    = ubuntu2
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
 V       = 1
@@ -73,17 +73,17 @@ CFLAGS += $(shell pkg-config --cflags gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.
 endif
 
 ifeq ($(UBUNTU), windows)
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/msys/1.0/include
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/gtk-2.0
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/cairo
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/gdk-pixbuf-2.0
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/glib-2.0
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/lib/glib-2.0/include
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/pango-1.0
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/lib/gtk-2.0/include
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/atk-1.0
-CFLAGS += -I/home/yannick/.wine/drive_c/MinGW/include/goocanvas-1.0.0/goocanvas
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/msys/1.0/include
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/gtk-2.0
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/cairo
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/gdk-pixbuf-2.0
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/glib-2.0
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/lib/glib-2.0/include
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/pango-1.0
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/lib/gtk-2.0/include
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/atk-1.0
+CFLAGS += -I$(HOME)/.wine/drive_c/MinGW/include/goocanvas-1.0.0/goocanvas
 endif
 
 CFLAGS += -Isources/common
@@ -121,10 +121,10 @@ LDFLAGS += -lqrencode
 LDFLAGS += -liphlpapi
 LDFLAGS += -lpthreadGC2
 LDFLAGS += -lxml2
-LDFLAGS += -L/home/yannick/.wine/drive_c/MinGW/lib
-LDFLAGS += -L/home/yannick/.wine/drive_c/MinGW/msys/1.0/lib
+LDFLAGS += -L$(HOME)/.wine/drive_c/MinGW/lib
+LDFLAGS += -L$(HOME)/.wine/drive_c/MinGW/msys/1.0/lib
 ifeq ($(OUTPUT), Release)
-#LDFLAGS += -mwindows
+LDFLAGS += -mwindows
 endif
 else
 LDFLAGS += $(shell pkg-config --libs gtk+-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas libcurl libmicrohttpd libqrencode)
@@ -327,9 +327,8 @@ help:
 	@echo "make -s UBUNTU=windows V=$(V) package"
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo "make -s UBUNTU=windows V=$(V)"
-	@echo "cp Debug/bellepoule.exe /home/yannick/Project/Gtk/4.0/windows/BellePoule/Release/BellePoule.exe"
-	@echo "cp Release/bellepoule.exe /home/yannick/Project/Gtk/4.0/windows/BellePoule/Release/BellePoule.exe"
-	@echo 'cp Release/bellepoule "/home/yannick/.wine/drive_c/Program Files (x86)/bellepoule/bin/BellePoule.exe"'
+	@echo "cp Release/bellepoule.exe $(HOME)/Project/Gtk/4.0/windows/BellePoule/Release/BellePoule.exe"
+	@echo 'cp Release/bellepoule.exe "$(HOME)/.wine/drive_c/Program Files (x86)/bellepoule/bin/BellePoule.exe"'
 	@echo ""
 	@echo "\033[1;34m****************\033[0m"
 	@echo "\033[1;34m**** Ubuntu ****\033[0m"
