@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-03-26 21:57+0100\n"
+"POT-Creation-Date: 2016-08-22 22:04+0200\n"
 "PO-Revision-Date: 2015-07-13 15:51+0000\n"
 "Last-Translator: M. Weber <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,10 +14,129 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2016-03-27 05:20+0000\n"
-"X-Generator: Launchpad (build 17967)\n"
+"X-Launchpad-Export-Date: 2016-08-15 05:22+0000\n"
+"X-Generator: Launchpad (build 18169)\n"
 "X-Poedit-Language: German\n"
 "X-Poedit-SourceCharset: utf-8\n"
+
+msgid "Long text"
+msgstr "Langer Text"
+
+msgid "Short text"
+msgstr "Kurzer Text"
+
+msgid "Graphic"
+msgstr "Grafik"
+
+msgid "Data to display"
+msgstr "Anzuzeigende Daten"
+
+msgid "Visibility"
+msgstr "Sichtbarkeit"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Look"
+msgstr "Aussehen"
+
+msgid "Split"
+msgstr "Teilung"
+
+msgid "List of fencers to extract"
+msgstr ""
+
+msgid "Choose a rank file to apply..."
+msgstr ""
+
+msgid "Rank files: cotcot, xml, txt (France)"
+msgstr ""
+
+msgid "All files"
+msgstr "Alle Dateien"
+
+msgid "<b>Smartpoule</b> configuration code"
+msgstr ""
+
+msgid ""
+"Uncheck this box to quicken the data input. The corresponding field will be "
+"ignored on TAB key pressed."
+msgstr ""
+"Um die Dateneingabe zu beschleunigen deaktiveren Sie diese Checkbox. Das "
+"entsprechende Feld wird bei der TAB-Navigation ignoriert."
+
+msgid "Choose a fencer file to import..."
+msgstr "Wählen Sie die zu importierende Datei..."
+
+msgid "Fencer files"
+msgstr "Teilnehmerdateien"
+
+msgid "Referee files"
+msgstr "Kampfrichterdateien"
+
+msgid "List of registered"
+msgstr "Anmeldeliste"
+
+msgid "List of presents"
+msgstr "Anwesenheitsliste"
+
+msgid "List of absents"
+msgstr "Abwesenheitsliste"
+
+msgid "Fencer list"
+msgstr "Teilnehmerliste"
+
+msgid "Barrage"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Paste"
+msgstr ""
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Check-in"
+msgstr "Aufruf"
+
+msgid "** Without team **"
+msgstr ""
+
+msgid "Expected fencers"
+msgstr ""
+
+msgid "Expected teams"
+msgstr ""
+
+msgid "Team size"
+msgstr ""
+
+#, c-format
+msgid "You have configured the minimum team size to <b>%d</b> fencers."
+msgstr ""
+
+msgid "Tick the present players of the team."
+msgstr ""
+
+msgid "Untick the absent players of the team."
+msgstr ""
+
+msgid "General classification"
+msgstr "Ergebnisliste"
+
+msgid "Choose a target file..."
+msgstr "Wählen Sie die Zieldatei..."
+
+msgid "All FFF files (.FFF)"
+msgstr "Alle FFF-Dateien (.FFF)"
+
+msgid "All PDF files (.PDF)"
+msgstr "Alle PDF Dateien (.pdf)"
+
+msgid "All HTML files (.HTML)"
+msgstr ""
 
 msgid "Classification"
 msgstr "Rangliste"
@@ -42,42 +161,6 @@ msgstr "Damen"
 
 msgid "Mixed"
 msgstr "Gemischt"
-
-msgid "U8"
-msgstr "U8"
-
-msgid "U10"
-msgstr "Minis"
-
-msgid "U12"
-msgstr "Schüler"
-
-msgid "U14"
-msgstr "B-Jugend"
-
-msgid "U16"
-msgstr "A-Jugend"
-
-msgid "U18"
-msgstr "Junioren"
-
-msgid "Senior"
-msgstr "Aktive"
-
-msgid "Veteran"
-msgstr "Senioren"
-
-msgid "Veteran 1"
-msgstr ""
-
-msgid "Veteran 2"
-msgstr ""
-
-msgid "Veteran 3"
-msgstr ""
-
-msgid "Veteran 4"
-msgstr ""
 
 msgid "League"
 msgstr ""
@@ -106,10 +189,121 @@ msgstr "Datei auswählen …"
 msgid "BellePoule files (.cotcot)"
 msgstr "BellePoule-Dateien (.cotcot)"
 
-msgid "All files"
-msgstr "Alle Dateien"
-
 msgid "Close without saving"
+msgstr ""
+
+msgid "U5"
+msgstr ""
+
+msgid "U7"
+msgstr ""
+
+msgid "U9"
+msgstr ""
+
+msgid "U11"
+msgstr ""
+
+msgid "U14"
+msgstr "B-Jugend"
+
+msgid "U17"
+msgstr ""
+
+msgid "U20"
+msgstr ""
+
+msgid "U23"
+msgstr ""
+
+msgid "Senior"
+msgstr "Aktive"
+
+msgid "Veteran"
+msgstr "Senioren"
+
+msgid "Veteran 1"
+msgstr ""
+
+msgid "Veteran 2"
+msgstr ""
+
+msgid "Veteran 3"
+msgstr ""
+
+msgid "Veteran 4"
+msgstr ""
+
+msgid "Veteran 3+4"
+msgstr ""
+
+msgid "Meal"
+msgstr ""
+
+msgid "Drink"
+msgstr ""
+
+msgid "Dessert"
+msgstr ""
+
+msgid "Coffee"
+msgstr ""
+
+msgid "Payment book"
+msgstr "Kassenbuch"
+
+msgid "Signature"
+msgstr "Unterschrift"
+
+msgid "Restart BellePoule for this change to take effect"
+msgstr "Starten Sie BellePoule neu, damit die Änderungen wirksam werden"
+
+msgid "Choose a competion file to open... "
+msgstr "Wählen Sie die zu öffnende Datei... "
+
+msgid "Competition files (.cotcot / .xml)"
+msgstr "Wettkampfdateien"
+
+msgid "Recently opened files"
+msgstr "Zuletzt geöffnete Dateien"
+
+msgid "BellePoule files"
+msgstr "Bellepoule-Dateien"
+
+msgid "Meal tickets"
+msgstr "Essengutscheine"
+
+msgid "Choose a backup files location..."
+msgstr "Wählen Sie eine Backup-Datei"
+
+msgid "<b><big>Do you really want to quit BellePoule</big></b>"
+msgstr "<b><big>Wollen Sie wirklich BellePoule schließen?</big></b>"
+
+msgid "Quit BellePoule?"
+msgstr "BellePoule schließen?"
+
+msgid "All the unsaved competions will be lost."
+msgstr "Alle nicht gespeicherten Änderungen werden verworfen."
+
+#, c-format
+msgid "Round #%d"
+msgstr "Runde #%d"
+
+msgid "Formula"
+msgstr "Austragungsmodus"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Wollen Sie wirklich die laufende Phase annullieren?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Zur vorrangegangener Runde zurückkehren?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "Alle Eingaben dieser Runde werden verworfen."
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
 msgstr ""
 
 msgid "ref"
@@ -235,170 +429,6 @@ msgstr ""
 msgid "Manual"
 msgstr ""
 
-#, c-format
-msgid "Round #%d"
-msgstr "Runde #%d"
-
-msgid "Formula"
-msgstr "Austragungsmodus"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Wollen Sie wirklich die laufende Phase annullieren?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Zur vorrangegangener Runde zurückkehren?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "Alle Eingaben dieser Runde werden verworfen."
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-
-msgid "Barrage"
-msgstr ""
-
-msgid "Meal"
-msgstr ""
-
-msgid "Drink"
-msgstr ""
-
-msgid "Dessert"
-msgstr ""
-
-msgid "Coffee"
-msgstr ""
-
-msgid "Payment book"
-msgstr "Kassenbuch"
-
-msgid "Page"
-msgstr "Seite"
-
-msgid "Signature"
-msgstr "Unterschrift"
-
-msgid "Restart BellePoule for this change to take effect"
-msgstr "Starten Sie BellePoule neu, damit die Änderungen wirksam werden"
-
-msgid "Choose a competion file to open... "
-msgstr "Wählen Sie die zu öffnende Datei... "
-
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Wettkampfdateien"
-
-msgid "Recently opened files"
-msgstr "Zuletzt geöffnete Dateien"
-
-msgid "BellePoule files"
-msgstr "Bellepoule-Dateien"
-
-msgid "Meal tickets"
-msgstr "Essengutscheine"
-
-msgid "Choose a backup files location..."
-msgstr "Wählen Sie eine Backup-Datei"
-
-msgid "<b><big>Do you really want to quit BellePoule</big></b>"
-msgstr "<b><big>Wollen Sie wirklich BellePoule schließen?</big></b>"
-
-msgid "Quit BellePoule?"
-msgstr "BellePoule schließen?"
-
-msgid "All the unsaved competions will be lost."
-msgstr "Alle nicht gespeicherten Änderungen werden verworfen."
-
-msgid "Choose a fencer file to import..."
-msgstr "Wählen Sie die zu importierende Datei..."
-
-msgid "Fencer files"
-msgstr "Teilnehmerdateien"
-
-msgid "Referee files"
-msgstr "Kampfrichterdateien"
-
-msgid "List of registered"
-msgstr "Anmeldeliste"
-
-msgid "List of presents"
-msgstr "Anwesenheitsliste"
-
-msgid "List of absents"
-msgstr "Abwesenheitsliste"
-
-msgid "Fencer list"
-msgstr "Teilnehmerliste"
-
-msgid "Check-in"
-msgstr "Aufruf"
-
-msgid "** Without team **"
-msgstr ""
-
-msgid "Expected fencers"
-msgstr ""
-
-msgid "Expected teams"
-msgstr ""
-
-msgid "Team size"
-msgstr ""
-
-#, c-format
-msgid "You have configured the minimum team size to <b>%d</b> fencers."
-msgstr ""
-
-msgid "Tick the present players of the team."
-msgstr ""
-
-msgid "Untick the absent players of the team."
-msgstr ""
-
-msgid "<b>Smartpoule</b> configuration code"
-msgstr ""
-
-msgid ""
-"Uncheck this box to quicken the data input. The corresponding field will be "
-"ignored on TAB key pressed."
-msgstr ""
-"Um die Dateneingabe zu beschleunigen deaktiveren Sie diese Checkbox. Das "
-"entsprechende Feld wird bei der TAB-Navigation ignoriert."
-
-msgid "General classification"
-msgstr "Ergebnisliste"
-
-msgid "Choose a target file..."
-msgstr "Wählen Sie die Zieldatei..."
-
-msgid "All FFF files (.FFF)"
-msgstr "Alle FFF-Dateien (.FFF)"
-
-msgid "All PDF files (.PDF)"
-msgstr "Alle PDF Dateien (.pdf)"
-
-msgid "All HTML files (.HTML)"
-msgstr ""
-
-msgid "Copy"
-msgstr ""
-
-msgid "Paste"
-msgstr ""
-
-msgid "Choose a rank file to apply..."
-msgstr ""
-
-msgid "Rank files: cotcot, xml, txt (France)"
-msgstr ""
-
-msgid "Split"
-msgstr "Teilung"
-
-msgid "List of fencers to extract"
-msgstr ""
-
 msgid "Pools arrangement"
 msgstr "Zusammensetzung der Runden"
 
@@ -457,19 +487,6 @@ msgstr "Runden"
 msgid "Bout without winner!"
 msgstr "Gefecht ohne Sieger!"
 
-msgid "Winner"
-msgstr "Sieger"
-
-msgid "Final"
-msgstr "Finale"
-
-msgid "Semi-final"
-msgstr "Halbfinale"
-
-#, c-format
-msgid "Table of %d"
-msgstr "Letzte %d"
-
 msgid "Place #"
 msgstr "Platz #"
 
@@ -482,6 +499,19 @@ msgstr "Direktausscheid"
 #, c-format
 msgid "%s: score sheets printing"
 msgstr "%s : Druck der Gefechte"
+
+msgid "Winner"
+msgstr "Sieger"
+
+msgid "Final"
+msgstr "Finale"
+
+msgid "Semi-final"
+msgstr "Halbfinale"
+
+#, c-format
+msgid "Table of %d"
+msgstr "Letzte %d"
 
 #, c-format
 msgid "Match %s"
@@ -505,415 +535,20 @@ msgstr "Dritter Platz"
 msgid "None"
 msgstr "Kein(e)"
 
-msgid "Long text"
-msgstr "Langer Text"
+#~ msgid "U8"
+#~ msgstr "U8"
 
-msgid "Short text"
-msgstr "Kurzer Text"
+#~ msgid "U10"
+#~ msgstr "Minis"
 
-msgid "Graphic"
-msgstr "Grafik"
+#~ msgid "U12"
+#~ msgstr "Schüler"
 
-msgid "Data to display"
-msgstr "Anzuzeigende Daten"
+#~ msgid "U16"
+#~ msgstr "A-Jugend"
 
-msgid "Visibility"
-msgstr "Sichtbarkeit"
-
-msgid "Data"
-msgstr "Daten"
-
-msgid "Look"
-msgstr "Aussehen"
-
-msgid "For arbitration"
-msgstr "Für das Kampfgericht"
-
-msgid "Content designed for the referees."
-msgstr "Rundenzettel für die Kampfrichter"
-
-msgid "For the bulletin board"
-msgstr "Aushang zur Teilnehmerinformation"
-
-msgid "<b>For what?</b>"
-msgstr "<b>Wofür?</b>"
-
-msgid "Promoted"
-msgstr ""
-
-msgid "Eliminated"
-msgstr ""
-
-msgid "Fencer list printing"
-msgstr "Ausdruck der Teilnehmerliste"
-
-msgid "<b><big>What do you want to print?</big></b>"
-msgstr "<b><big>Was wollen Sie drucken ?</big></b>"
-
-msgid "All the presents"
-msgstr "Alle Anwesenden"
-
-msgid "All the absents"
-msgstr "Alle Abwesenden"
-
-msgid "Presents"
-msgstr "Anwesende"
-
-msgid "Absents"
-msgstr "Abwesende"
-
-msgid "all"
-msgstr "Alle"
-
-msgid "Import fencers"
-msgstr ""
-
-msgid "Import ranking"
-msgstr ""
-
-msgid "Minimum team size"
-msgstr ""
-
-msgid "Team classification"
-msgstr ""
-
-msgid "Manually assigned"
-msgstr ""
-
-msgid "Derived from fencer classification"
-msgstr ""
-
-msgid "when unknown"
-msgstr ""
-
-msgid "Date of competition"
-msgstr "Datum des Turniers"
-
-msgid "Competition properties"
-msgstr "Eigenschaften des Turniers"
-
-msgid "Weapon"
-msgstr "Waffe"
-
-msgid "Gender"
-msgstr "Geschlecht"
-
-msgid "Category"
-msgstr "Kategorie"
-
-msgid "Level"
-msgstr ""
-
-msgid "Individual"
-msgstr ""
-
-msgid "Team"
-msgstr ""
-
-msgid "<b>Type</b>"
-msgstr "<b>Typ</b>"
-
-msgid "Title"
-msgstr "Titel"
-
-msgid "Organizer"
-msgstr "Organisator"
-
-msgid "Web site"
-msgstr "Webseite"
-
-msgid "Location"
-msgstr "Ort"
-
-msgid "<b>Overviews</b>"
-msgstr "<b>Allgemeine Anmerkungen</b>"
-
-msgid "Date"
-msgstr "Datum"
-
-msgid "Scratch"
-msgstr "Streichtermin"
-
-msgid "Start"
-msgstr "Beginn"
-
-msgid "<b>Date / Time</b>"
-msgstr "<b>Datum / Zeitplan</b>"
-
-msgid "Allow"
-msgstr "Zulassen"
-
-msgid "Forbid"
-msgstr "Verboten"
-
-msgid ""
-"Automatic\n"
-"score\n"
-"stuffing"
-msgstr ""
-"Automatisches\n"
-"Ausfüllen\n"
-"der Tabelle"
-
-msgid "<b>Scores</b>"
-msgstr "<b>Punkte</b>"
-
-msgid "Event"
-msgstr "Veranstaltung"
-
-msgid "Save the current state of the competition."
-msgstr "Speichert den aktuellen Stand des Wettkampfs."
-
-msgid "To specify the features of the competition."
-msgstr "Eigenschaften des Turniers festlegen."
-
-msgid "Referees"
-msgstr "Kampfrichter"
-
-msgid "Man"
-msgstr "Herren"
-
-msgid "Form"
-msgstr ""
-
-msgid "Export to <b>HTML</b>"
-msgstr ""
-
-msgid "Export to <b>FFF</b>"
-msgstr ""
-
-msgid "Export to <b>PDF</b>"
-msgstr ""
-
-msgid "Mask or unmask some data type as well as define their display order."
-msgstr "Auswahl der angezeigten Personendaten."
-
-msgid "Print"
-msgstr "Drucken"
-
-msgid "Number of pools"
-msgstr "Zahl der Runden"
-
-msgid "Fencers / pools"
-msgstr "Fechter pro Runde"
-
-msgid "Swapping"
-msgstr "Verschiebung"
-
-msgid "Name"
-msgstr "Name"
-
-msgid "Number"
-msgstr "Nummer"
-
-msgid "Pool sheets printing"
-msgstr "Drucken der Rundenzettel"
-
-msgid "<b><big>Print...</big></b>"
-msgstr "<b><big>Drucken ...</big></b>"
-
-msgid "All the pools"
-msgstr "Alle Runden"
-
-msgid "Only the selected pool"
-msgstr "Nur die ausgewählte Runde"
-
-msgid "<b>What?</b>"
-msgstr "<b>Was?</b>"
-
-msgid "Matches watermarked"
-msgstr ""
-
-msgid "Automatic stuffing"
-msgstr "automatisches Ausfüllen"
-
-msgid "Combined classification"
-msgstr "Platzierung insgesamt"
-
-msgid "Single classification"
-msgstr "Platzierung Runde"
-
-msgid "Import referee file"
-msgstr "Imprtiere Kampfrichter-Datei"
-
-msgid "Add"
-msgstr "Hinzufügen"
-
-msgid "Remove"
-msgstr "Entfernen"
-
-msgid "<b>Schedule</b>"
-msgstr "<b>Zeitplan</b>"
-
-msgid "<b>Parameters</b>"
-msgstr "<b>Parameter</b>"
-
-msgid "Previous round"
-msgstr "Letzte Phase"
-
-msgid "Next round"
-msgstr "Nächste Phase"
-
-msgid "Table printing"
-msgstr "Druck der Tabelle"
-
-msgid "<b><big>How to print?</big></b>"
-msgstr ""
-
-msgid "The table"
-msgstr "Die Tabelle"
-
-msgid "Score sheets"
-msgstr "Gefechtstableau"
-
-msgid "Pending"
-msgstr "Offene"
-
-msgid ""
-"<b><big>Which score sheets of the selected table do you want to print?</"
-"big></b>"
-msgstr ""
-"<b><big>Welche Gefechte der ausgewählten Tabelle wollen Sie drucken?</big></"
-"b>"
-
-msgid "All the score sheets"
-msgstr "Alle Gefechtstableaus"
-
-msgid "The pending score sheets"
-msgstr "Offene Gefechtstableaus"
-
-msgid "<b>Match</b>"
-msgstr "<b>Gefecht</b>"
-
-msgid "A fencer"
-msgstr "Fechter A"
-
-msgid "B fencer"
-msgstr "Fechter B"
-
-msgid "<b>Score</b>"
-msgstr "<b>Punktestand</b>"
-
-msgid "Fill in a match"
-msgstr "Ein Gefecht auswählen"
-
-msgid ""
-"Fill in all the scores randomly.\n"
-"To activate/deactivate this button, go to the properties of the competition."
-msgstr ""
-"Ausfüllen der Tabelle durch Zufallsergebnisse.\n"
-"Aktivieren/Deaktivieren der Funktion in den Turniereigenschaften."
-
-msgid "From"
-msgstr "Von"
-
-msgid "To"
-msgstr "An"
-
-msgid "For place"
-msgstr "Dritte Platz"
-
-msgid "Zoom"
-msgstr "Vergrößerung"
-
-msgid ""
-"Fencing tournament management software.\n"
-"\n"
-"\n"
-msgstr ""
-"Fechtturnier Verwaltungs-Software.\n"
-"\n"
-"\n"
-
-msgid "WPA"
-msgstr ""
-
-msgid "Security"
-msgstr ""
-
-msgid "Passphrase"
-msgstr ""
-
-msgid ""
-"Enter your WIFI network settings here.\n"
-"They will be used to automatically configure\n"
-"the smarthphones running <b>SmartPoule</b>"
-msgstr ""
-
-msgid "User"
-msgstr "Benutzer"
-
-msgid "Password"
-msgstr "Passwort:"
-
-msgid "FTP server"
-msgstr "FTP-Server"
-
-msgid "<b>Web site</b>"
-msgstr ""
-
-msgid "<b>Video server</b>"
-msgstr ""
-
-msgid "BellePoule - Fencing tournament"
-msgstr "BellePoule - Fechtturnier"
-
-msgid "File"
-msgstr "Datei"
-
-msgid "Recently opened"
-msgstr "Zuletzt verwendete"
-
-msgid "Backup"
-msgstr "Sichern"
-
-msgid "Backup files location..."
-msgstr "Speicherort"
-
-msgid "Activate"
-msgstr "Aktivieren"
-
-msgid "Deactivate"
-msgstr "Deaktivieren"
-
-msgid "Print meal tickets"
-msgstr "Essensgutscheine drucken"
-
-msgid "Print payment book"
-msgstr "Zahlungsliste drucken"
-
-msgid "Ecosystem"
-msgstr ""
-
-msgid "WIFI"
-msgstr ""
-
-msgid "Score sheet scanner"
-msgstr ""
-
-msgid "Publication"
-msgstr ""
-
-msgid "New version!"
-msgstr "Neue Version!"
-
-msgid "Open an example..."
-msgstr "Beispiel öffnen"
-
-msgid "User manual"
-msgstr "Benutzerhandbuch"
-
-msgid "Fencer file template (.csv)"
-msgstr "Vorlage Fechterdatei (.csv)"
-
-msgid ""
-"Scan this code with <b>SmartPoule</b>\n"
-"to make your smarphone\n"
-"a score sheet scanner."
-msgstr ""
-
-msgid "<b>Score sheet scanner</b>"
-msgstr ""
+#~ msgid "U18"
+#~ msgstr "Junioren"
 
 #~ msgid "<b><big>Quels tireurs voulez-vous imprimer ?</big></b>"
 #~ msgstr "<b><big>Welche Fechter wollen Sie drucken?</big></b>"
@@ -1002,6 +637,9 @@ msgstr ""
 #~ msgid "Présents"
 #~ msgstr "Anwesende"
 
+#~ msgid "Absents"
+#~ msgstr "Abwesende"
+
 #~ msgid "9999"
 #~ msgstr "9999"
 
@@ -1026,6 +664,9 @@ msgstr ""
 #~ msgid "31/03/2009"
 #~ msgstr "31/03/2009"
 
+#~ msgid "Date"
+#~ msgstr "Datum"
+
 #~ msgid "Titre"
 #~ msgstr "Titel"
 
@@ -1038,6 +679,9 @@ msgstr ""
 #~ msgid "Imprimer"
 #~ msgstr "Drucken"
 
+#~ msgid "Name"
+#~ msgstr "Name"
+
 #~ msgid "<b>Quoi ?</b>"
 #~ msgstr "<b>Was ?</b>"
 
@@ -1046,6 +690,12 @@ msgstr ""
 
 #~ msgid "A partir de"
 #~ msgstr "Von"
+
+#~ msgid "Print"
+#~ msgstr "Drucken"
+
+#~ msgid "<b>Match</b>"
+#~ msgstr "<b>Gefecht</b>"
 
 #~ msgid "Tireur A"
 #~ msgstr "Fechter A"
@@ -1212,6 +862,9 @@ msgstr ""
 #~ msgid "Ajouter un tireur"
 #~ msgstr "Einen Fechter hinzufügen"
 
+#~ msgid "<b>Type</b>"
+#~ msgstr "<b>Typ</b>"
+
 #~ msgid "Caractéristiques de la compétition"
 #~ msgstr "Eigenschaften der Turnier"
 
@@ -1235,6 +888,9 @@ msgstr ""
 
 #~ msgid "Toutes les poules"
 #~ msgstr "Alle Runde"
+
+#~ msgid "Add"
+#~ msgstr "Hinzufügen"
 
 #~ msgid "Toutes les feuilles de match"
 #~ msgstr "Alle Gefechtblätter"
@@ -1350,6 +1006,9 @@ msgstr ""
 #~ msgid "Classement du tour de poule"
 #~ msgstr "Rangfolge nach dem Vorrunde"
 
+#~ msgid "<b>Score</b>"
+#~ msgstr "<b>Punktestand</b>"
+
 #~ msgid "Nombre d'éliminés (%)"
 #~ msgstr "Anzahl von eliminiert (%)"
 
@@ -1430,6 +1089,9 @@ msgstr ""
 #~ "\n"
 #~ "\n"
 
+#~ msgid "Scratch"
+#~ msgstr "Streichtermin"
+
 #~ msgid "Demi-finale"
 #~ msgstr "Halbfinale"
 
@@ -1438,6 +1100,9 @@ msgstr ""
 
 #~ msgid "Saisir un match ..."
 #~ msgstr "Ein Gefecht auswählen"
+
+#~ msgid "Remove"
+#~ msgstr "Entfernen"
 
 #~ msgid ""
 #~ "                GNU GENERAL PUBLIC LICENSE\n"
@@ -2849,3 +2514,6 @@ msgstr ""
 #~ "the library.  If this is what you want to do, use the GNU Lesser General\n"
 #~ "Public License instead of this License.  But first, please read\n"
 #~ "<http://www.gnu.org/philosophy/why-not-lgpl.html>. "
+
+#~ msgid "<b>Scores</b>"
+#~ msgstr "<b>Punkte</b>"

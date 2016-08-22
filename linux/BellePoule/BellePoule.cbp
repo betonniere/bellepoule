@@ -91,6 +91,8 @@
 		<Unit filename="../../sources/BellePoule/application/attendees.hpp" />
 		<Unit filename="../../sources/BellePoule/application/book.cpp" />
 		<Unit filename="../../sources/BellePoule/application/book.hpp" />
+		<Unit filename="../../sources/BellePoule/application/category.cpp" />
+		<Unit filename="../../sources/BellePoule/application/category.hpp" />
 		<Unit filename="../../sources/BellePoule/application/chapter.cpp" />
 		<Unit filename="../../sources/BellePoule/application/chapter.hpp" />
 		<Unit filename="../../sources/BellePoule/application/classification.cpp" />
