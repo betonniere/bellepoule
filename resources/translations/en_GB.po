@@ -6,15 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-14 22:37+0200\n"
-"PO-Revision-Date: 2016-08-15 21:06+0000\n"
+"POT-Creation-Date: 2016-08-23 17:21+0200\n"
+"PO-Revision-Date: 2016-08-23 17:31+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2016-08-16 05:23+0000\n"
-"X-Generator: Launchpad (build 18169)\n"
+"X-Launchpad-Export-Date: 2016-08-24 05:21+0000\n"
+"X-Generator: Launchpad (build 18179)\n"
 
 msgid "Long text"
 msgstr "Long text"
@@ -159,78 +159,6 @@ msgstr "Female"
 msgid "Mixed"
 msgstr "Mixed"
 
-msgid "U5"
-msgstr "U5"
-
-msgid "U6"
-msgstr "U6"
-
-msgid "U7"
-msgstr "U7"
-
-msgid "U8"
-msgstr "U8"
-
-msgid "U9"
-msgstr "U9"
-
-msgid "U10"
-msgstr "U10"
-
-msgid "U11"
-msgstr "U11"
-
-msgid "U12"
-msgstr "U12"
-
-msgid "U13"
-msgstr "U13"
-
-msgid "U14"
-msgstr "U14"
-
-msgid "U15"
-msgstr "U15"
-
-msgid "U16"
-msgstr "U16"
-
-msgid "U17"
-msgstr "U17"
-
-msgid "U18"
-msgstr "U18"
-
-msgid "U19"
-msgstr "U19"
-
-msgid "U20"
-msgstr "U20"
-
-msgid "U23"
-msgstr "U23"
-
-msgid "Senior"
-msgstr "Senior"
-
-msgid "Veteran"
-msgstr "Veteran"
-
-msgid "Veteran 1"
-msgstr "Veteran Cat 1"
-
-msgid "Veteran 2"
-msgstr "Veteran Cat 2"
-
-msgid "Veteran 3"
-msgstr "Veteran Cat 3"
-
-msgid "Veteran 4"
-msgstr "Veteran Cat 4"
-
-msgid "Veteran 3+4"
-msgstr "Veteran 3+4"
-
 msgid "League"
 msgstr "League"
 
@@ -260,6 +188,51 @@ msgstr "BellePoule files (.cotcot)"
 
 msgid "Close without saving"
 msgstr "Close without saving"
+
+msgid "U5"
+msgstr "U5"
+
+msgid "U7"
+msgstr "U7"
+
+msgid "U9"
+msgstr "U9"
+
+msgid "U11"
+msgstr "U11"
+
+msgid "U14"
+msgstr "U14"
+
+msgid "U17"
+msgstr "U17"
+
+msgid "U20"
+msgstr "U20"
+
+msgid "U23"
+msgstr "U23"
+
+msgid "Senior"
+msgstr "Senior"
+
+msgid "Veteran"
+msgstr "Veteran"
+
+msgid "Veteran 1"
+msgstr "Veteran Cat 1"
+
+msgid "Veteran 2"
+msgstr "Veteran Cat 2"
+
+msgid "Veteran 3"
+msgstr "Veteran Cat 3"
+
+msgid "Veteran 4"
+msgstr "Veteran Cat 4"
+
+msgid "Veteran 3+4"
+msgstr "Veteran 3+4"
 
 msgid "Meal"
 msgstr "Meal"
@@ -561,6 +534,404 @@ msgstr "Third place"
 msgid "None"
 msgstr "None"
 
+msgid "Fencer list printing"
+msgstr "Fencer list printing"
+
+msgid "<b><big>What do you want to print?</big></b>"
+msgstr "<b><big>What do you want to print?</big></b>"
+
+msgid "All the presents"
+msgstr "All the presents"
+
+msgid "All the absents"
+msgstr "All the absents"
+
+msgid "Presents"
+msgstr "Presents"
+
+msgid "Absents"
+msgstr "Absents"
+
+msgid "all"
+msgstr "all"
+
+msgid "Import fencers"
+msgstr "Import fencers"
+
+msgid "Import ranking"
+msgstr "Import ranking"
+
+msgid "Minimum team size"
+msgstr "Minimum team size"
+
+msgid "Team classification"
+msgstr "Team classification"
+
+msgid "Manually assigned"
+msgstr "Manually assigned"
+
+msgid "Derived from fencer classification"
+msgstr "Derived from fencer classification"
+
+msgid "when unknown"
+msgstr "when unknown"
+
+msgid "Table printing"
+msgstr "Table printing"
+
+msgid "<b><big>How to print?</big></b>"
+msgstr "<b><big>How to print?</big></b>"
+
+msgid "The table"
+msgstr "The table"
+
+msgid "Score sheets"
+msgstr "Score sheets"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid ""
+"<b><big>Which score sheets of the selected table do you want to "
+"print?</big></b>"
+msgstr ""
+"<b><big>Which score sheets of the selected table do you want to "
+"print?</big></b>"
+
+msgid "All the score sheets"
+msgstr "All the score sheets"
+
+msgid "The pending score sheets"
+msgstr "The pending score sheets"
+
+msgid "<b>Match</b>"
+msgstr "<b>Match</b>"
+
+msgid "A fencer"
+msgstr "A fencer"
+
+msgid "B fencer"
+msgstr "B fencer"
+
+msgid "<b>Score</b>"
+msgstr "<b>Score</b>"
+
+msgid "Add"
+msgstr "Add"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "<b>Schedule</b>"
+msgstr "<b>Schedule</b>"
+
+msgid "<b>Parameters</b>"
+msgstr "<b>Parameters</b>"
+
+msgid "Previous round"
+msgstr "Previous round"
+
+msgid "Next round"
+msgstr "Next round"
+
+msgid "Export to <b>HTML</b>"
+msgstr "Export to <b>HTML</b>"
+
+msgid "Export to <b>FFF</b>"
+msgstr "Export to <b>FFF</b>"
+
+msgid "Export to <b>PDF</b>"
+msgstr "Export to <b>PDF</b>"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Number"
+msgstr "Number"
+
+msgid "Pool sheets printing"
+msgstr "Pool sheets printing"
+
+msgid "<b><big>Print...</big></b>"
+msgstr "<b><big>Print...</big></b>"
+
+msgid "All the pools"
+msgstr "All the pools"
+
+msgid "Only the selected pool"
+msgstr "Only the selected pool"
+
+msgid "<b>What?</b>"
+msgstr "<b>What?</b>"
+
+msgid "For arbitration"
+msgstr "For arbitration"
+
+msgid "Matches watermarked"
+msgstr "Matches watermarked"
+
+msgid "For the bulletin board"
+msgstr "For the bulletin board"
+
+msgid "<b>For what?</b>"
+msgstr "<b>For what?</b>"
+
+msgid "Automatic stuffing"
+msgstr "Automatic stuffing"
+
+msgid "Combined classification"
+msgstr "Combined classification"
+
+msgid "Single classification"
+msgstr "Single classification"
+
+msgid "Content designed for the referees."
+msgstr "Content designed for the referees."
+
+msgid "Promoted"
+msgstr "Promoted"
+
+msgid "Eliminated"
+msgstr "Eliminated"
+
+msgid "Fill in a match"
+msgstr "Fill in a match"
+
+msgid ""
+"Fill in all the scores randomly.\n"
+"To activate/deactivate this button, go to the properties of the competition."
+msgstr ""
+"Fill in all the scores randomly.\n"
+"To activate/deactivate this button, go to the properties of the competition."
+
+msgid "From"
+msgstr "From"
+
+msgid "To"
+msgstr "To"
+
+msgid "For place"
+msgstr "For place"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr "Mask or unmask some data type as well as define their display order."
+
+msgid "Print"
+msgstr "Print"
+
+msgid "Number of pools"
+msgstr "Number of pools"
+
+msgid "Fencers / pools"
+msgstr "Fencers / pools"
+
+msgid "Swapping"
+msgstr "Swapping"
+
+msgid ""
+"Fencing tournament management software.\n"
+"\n"
+"\n"
+msgstr ""
+"Fencing tournament management software.\n"
+"\n"
+"\n"
+
+msgid "WPA"
+msgstr "WPA"
+
+msgid "Security"
+msgstr "Security"
+
+msgid "Passphrase"
+msgstr "Passphrase"
+
+msgid ""
+"Enter your WIFI network settings here.\n"
+"They will be used to automatically configure\n"
+"the smarthphones running <b>SmartPoule</b>"
+msgstr ""
+"Enter your WIFI network settings here.\n"
+"They will be used to automatically configure\n"
+"the smarthphones running <b>SmartPoule</b>"
+
+msgid "User"
+msgstr "User"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "FTP server"
+msgstr "FTP server"
+
+msgid "<b>Web site</b>"
+msgstr "<b>Web site</b>"
+
+msgid "<b>Video server</b>"
+msgstr "<b>Video server</b>"
+
+msgid "BellePoule - Fencing tournament"
+msgstr "BellePoule - Fencing tournament"
+
+msgid "File"
+msgstr "File"
+
+msgid "Recently opened"
+msgstr "Recently opened"
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Backup files location..."
+msgstr "Backup files location..."
+
+msgid "Activate"
+msgstr "Activate"
+
+msgid "Deactivate"
+msgstr "Deactivate"
+
+msgid "Referees"
+msgstr "Referees"
+
+msgid "Print meal tickets"
+msgstr "Print meal tickets"
+
+msgid "Print payment book"
+msgstr "Print payment book"
+
+msgid "Ecosystem"
+msgstr "Ecosystem"
+
+msgid "WIFI"
+msgstr "WIFI"
+
+msgid "Score sheet scanner"
+msgstr "Score sheet scanner"
+
+msgid "Publication"
+msgstr "Publication"
+
+msgid "New version!"
+msgstr "New version!"
+
+msgid "Open an example..."
+msgstr "Open an example..."
+
+msgid "User manual"
+msgstr "User manual"
+
+msgid "Fencer file template (.csv)"
+msgstr "Fencer file template (.csv)"
+
+msgid ""
+"Scan this code with <b>SmartPoule</b>\n"
+"to make your smarphone\n"
+"a score sheet scanner."
+msgstr ""
+"Scan this code with <b>SmartPoule</b>\n"
+"to make your smarphone\n"
+"a score sheet scanner."
+
+msgid "<b>Score sheet scanner</b>"
+msgstr "<b>Score sheet scanner</b>"
+
+msgid "Form"
+msgstr "Form"
+
+msgid "Date of competition"
+msgstr "Date of competition"
+
+msgid "Competition properties"
+msgstr "Competition properties"
+
+msgid "Weapon"
+msgstr "Weapon"
+
+msgid "Gender"
+msgstr "Gender"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "Level"
+msgstr "Level"
+
+msgid "Individual"
+msgstr "Individual"
+
+msgid "Team"
+msgstr "Team"
+
+msgid "<b>Type</b>"
+msgstr "<b>Type</b>"
+
+msgid "Title"
+msgstr "Title"
+
+msgid "Organizer"
+msgstr "Organizer"
+
+msgid "Web site"
+msgstr "Web site"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "<b>Overviews</b>"
+msgstr "<b>Overviews</b>"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Scratch"
+msgstr "Scratch"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "<b>Date / Time</b>"
+msgstr "<b>Date / Time</b>"
+
+msgid "Allow"
+msgstr "Allow"
+
+msgid "Forbid"
+msgstr "Forbid"
+
+msgid ""
+"Automatic\n"
+"score\n"
+"stuffing"
+msgstr ""
+"Automatic\n"
+"score\n"
+"stuffing"
+
+msgid "<b>Scores</b>"
+msgstr "<b>Scores</b>"
+
+msgid "Event"
+msgstr "Event"
+
+msgid "Save the current state of the competition."
+msgstr "Save the current state of the competition."
+
+msgid "To specify the features of the competition."
+msgstr "To specify the features of the competition."
+
+msgid "Man"
+msgstr "Man"
+
+msgid "U16"
+msgstr "U16"
+
+msgid "Import referee file"
+msgstr "Import referee file"
+
 #~ msgid "Masculin"
 #~ msgstr "Male"
 
@@ -837,9 +1208,6 @@ msgstr "None"
 #~ msgid "Categorie"
 #~ msgstr "Category"
 
-#~ msgid "<b>Type</b>"
-#~ msgstr "<b>Type</b>"
-
 #~ msgid "Texte libre purement informatif."
 #~ msgstr "Free text for information purposes."
 
@@ -848,9 +1216,6 @@ msgstr "None"
 
 #~ msgid "Site web"
 #~ msgstr "Web site"
-
-#~ msgid "Date"
-#~ msgstr "Date"
 
 #~ msgid "Début"
 #~ msgstr "Start"
@@ -897,9 +1262,6 @@ msgstr "None"
 #~ msgid "Rend inactif le bouton de remplissage automatique des scores."
 #~ msgstr "Inhibit the automatic score stuffing button."
 
-#~ msgid "<b>Scores</b>"
-#~ msgstr "<b>Scores</b>"
-
 #~ msgid ""
 #~ "Exporte le classement dans un fichier au format \".csv\" pour des tableurs "
 #~ "du type Excel ou OpenOffice"
@@ -941,9 +1303,6 @@ msgstr "None"
 #~ msgid "Remplissage auto"
 #~ msgstr "Automatic stuffing"
 
-#~ msgid "Name"
-#~ msgstr "Name"
-
 #~ msgid "Nombre d'éliminés (%)"
 #~ msgstr "Number of eliminated"
 
@@ -977,15 +1336,6 @@ msgstr "None"
 #~ msgid "Next stage"
 #~ msgstr "Next round"
 
-#~ msgid "Add"
-#~ msgstr "Add"
-
-#~ msgid "Remove"
-#~ msgstr "Remove"
-
-#~ msgid "Print"
-#~ msgstr "Print"
-
 #~ msgid ""
 #~ "Select the fencers to move to a new competition.\n"
 #~ "          Not yet implemented :-("
@@ -1005,17 +1355,11 @@ msgstr "None"
 #~ "Fill in all the scores randomly\n"
 #~ "To activate/deactivate this button, go to the properties of the competition."
 
-#~ msgid "<b>Match</b>"
-#~ msgstr "<b>Match</b>"
-
 #~ msgid "Tireur A"
 #~ msgstr "A fencer"
 
 #~ msgid "Tireur B"
 #~ msgstr "B fencer"
-
-#~ msgid "<b>Score</b>"
-#~ msgstr "<b>Score</b>"
 
 #~ msgid "Le tableau"
 #~ msgstr "The table"
@@ -1055,9 +1399,3 @@ msgstr "None"
 #~ "Fencing tournament management software.\n"
 #~ "\n"
 #~ "\n"
-
-#~ msgid "Absents"
-#~ msgstr "Absents"
-
-#~ msgid "Scratch"
-#~ msgstr "Scratch"
