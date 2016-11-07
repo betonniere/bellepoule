@@ -41,39 +41,48 @@ namespace Net
                 const gchar  *user,
                 const gchar  *passwd);
 
-      void UploadFile (const gchar *filename,
-                       const gchar *remote_dir,
-                       const gchar *remote_file);
+      virtual void UploadFile (const gchar *filename,
+                               const gchar *remote_file,
+                               const gchar *remote_dir = NULL);
 
       void UploadString (const gchar *string,
                          guchar      *iv);
 
       const gchar *GetUrl ();
 
-    private:
-      gchar        *_user;
-      gchar        *_passwd;
-      gchar        *_full_url;
-      gchar        *_iv;
-      gchar        *_url;
-      gchar        *_data;
-      gsize         _data_length;
-      guint         _bytes_uploaded;
-      UploadStatus  _status_cbk;
-      Object       *_status_cbk_object;
-      PeerStatus    _peer_status;
+    protected:
+      guint              _job_count;
+      gchar             *_full_url;
+      gchar             *_data;
+      struct curl_slist *_header;
 
       virtual ~Uploader ();
 
       void Start ();
 
-      static gpointer ThreadFunction (Uploader *uploader);
+      virtual void PrepareJob (guint  job,
+                               CURL  *curl);
+
+      virtual void CloseJob (guint job);
 
       static int OnUpLoadTrace (CURL          *handle,
                                 curl_infotype  type,
                                 char          *data,
                                 size_t         size,
                                 Uploader      *uploader);
+
+    private:
+      gchar        *_user;
+      gchar        *_passwd;
+      gchar        *_iv;
+      gchar        *_url;
+      gsize         _data_length;
+      guint         _bytes_uploaded;
+      UploadStatus  _status_cbk;
+      Object       *_status_cbk_object;
+      PeerStatus    _peer_status;
+
+      static gpointer Looper (Uploader *uploader);
 
       static size_t ReadCallback (void     *ptr,
                                   size_t    size,

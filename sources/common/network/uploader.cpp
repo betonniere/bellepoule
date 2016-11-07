@@ -28,6 +28,9 @@ namespace Net
                       const gchar  *passwd)
     : Object ("Uploader")
   {
+    _job_count = 1;
+    _header    = NULL;
+
     _url    = g_strdup (url);
     _user   = g_strdup (user);
     _passwd = g_strdup (passwd);
@@ -66,19 +69,23 @@ namespace Net
 
   // --------------------------------------------------------------------------------
   void Uploader::UploadFile (const gchar *filename,
-                             const gchar *remote_dir,
-                             const gchar *remote_file)
+                             const gchar *remote_file,
+                             const gchar *remote_dir)
   {
     if (filename && _url && *_url)
     {
+      gchar *basename = g_path_get_basename (filename);
+
       if (remote_dir == NULL)
       {
-        _full_url = g_strdup_printf ("%s/%s", _url, remote_file);
+        _full_url = g_strdup_printf ("%s/%s", _url, basename);
       }
       else
       {
-        _full_url = g_strdup_printf ("%s/%s/%s", _url, remote_dir, remote_file);
+        _full_url = g_strdup_printf ("%s/%s/%s", _url, remote_dir, basename);
       }
+
+      g_free (basename);
     }
 
     if (filename)
@@ -116,18 +123,21 @@ namespace Net
   // --------------------------------------------------------------------------------
   void Uploader::Start ()
   {
-    GError *error = NULL;
-
-    Retain ();
-
-    if (!g_thread_create ((GThreadFunc) ThreadFunction,
-                          this,
-                          FALSE,
-                          &error))
+    if (_data && _full_url)
     {
-      g_printerr ("Failed to create Uploader thread: %s\n", error->message);
-      g_error_free (error);
-      Release ();
+      GError *error = NULL;
+
+      Retain ();
+
+      if (!g_thread_create ((GThreadFunc) Looper,
+                            this,
+                            FALSE,
+                            &error))
+      {
+        g_printerr ("Failed to create Uploader thread: %s\n", error->message);
+        g_error_free (error);
+        Release ();
+      }
     }
   }
 
@@ -205,46 +215,61 @@ namespace Net
   }
 
   // --------------------------------------------------------------------------------
-  gpointer Uploader::ThreadFunction (Uploader *uploader)
+  void Uploader::PrepareJob (guint  job,
+                             CURL  *curl)
+  {
+    _header = NULL;
+
+    if (_iv)
+    {
+      gchar *iv_header = g_strdup_printf ("IV: %s", _iv);
+
+      _header = curl_slist_append (NULL, iv_header);
+      g_free (iv_header);
+
+      curl_easy_setopt (curl, CURLOPT_HTTPHEADER, _header);
+    }
+
+    curl_easy_setopt (curl, CURLOPT_READFUNCTION,            ReadCallback);
+    curl_easy_setopt (curl, CURLOPT_READDATA,                this);
+    curl_easy_setopt (curl, CURLOPT_UPLOAD,                  1L);
+    curl_easy_setopt (curl, CURLOPT_INFILESIZE_LARGE,        (curl_off_t) _data_length);
+    curl_easy_setopt (curl, CURLOPT_URL,                     _full_url);
+    //curl_easy_setopt (curl, CURLOPT_FTP_CREATE_MISSING_DIRS, CURLFTP_CREATE_DIR_RETRY);
+#ifdef DEBUG
+    curl_easy_setopt (curl, CURLOPT_DEBUGFUNCTION, OnUpLoadTrace);
+    curl_easy_setopt (curl, CURLOPT_DEBUGDATA,     this);
+    curl_easy_setopt (curl, CURLOPT_VERBOSE,       1L);
+#endif
+
+    if (_user && *_user && _passwd && *_passwd)
+    {
+      gchar *opt = g_strdup_printf ("%s:%s", _user, _passwd);
+
+      curl_easy_setopt (curl, CURLOPT_USERPWD, opt);
+      g_free (opt);
+    }
+  }
+
+  // --------------------------------------------------------------------------------
+  void Uploader::CloseJob (guint job)
+  {
+    curl_slist_free_all (_header);
+  }
+
+  // --------------------------------------------------------------------------------
+  gpointer Uploader::Looper (Uploader *uploader)
   {
     gboolean defered_operation = FALSE;
 
-    if (uploader->_data && uploader->_full_url)
+    for (guint j = 0; j < uploader->_job_count; j++)
     {
       CURL *curl = curl_easy_init ();
 
       if (curl)
       {
-        struct curl_slist *header = NULL;
-
-        if (uploader->_iv)
-        {
-          gchar *iv_header = g_strdup_printf ("IV: %s", uploader->_iv);
-
-          header = curl_slist_append (NULL, iv_header);
-          g_free (iv_header);
-        }
-
-        curl_easy_setopt (curl, CURLOPT_READFUNCTION,            ReadCallback);
-        curl_easy_setopt (curl, CURLOPT_READDATA,                uploader);
-        curl_easy_setopt (curl, CURLOPT_UPLOAD,                  1L);
-        curl_easy_setopt (curl, CURLOPT_INFILESIZE_LARGE,        (curl_off_t) uploader->_data_length);
-        curl_easy_setopt (curl, CURLOPT_URL,                     uploader->_full_url);
-        curl_easy_setopt (curl, CURLOPT_HTTPHEADER,              header);
-        curl_easy_setopt (curl, CURLOPT_FTP_CREATE_MISSING_DIRS, CURLFTP_CREATE_DIR_RETRY);
-#ifdef DEBUG
-        curl_easy_setopt (curl, CURLOPT_DEBUGFUNCTION,    OnUpLoadTrace);
-        curl_easy_setopt (curl, CURLOPT_DEBUGDATA,        uploader);
-        curl_easy_setopt (curl, CURLOPT_VERBOSE,          1L);
-#endif
-
-        if (uploader->_user && *uploader->_user && uploader->_passwd && *uploader->_passwd)
-        {
-          gchar *opt = g_strdup_printf ("%s:%s", uploader->_user, uploader->_passwd);
-
-          curl_easy_setopt (curl, CURLOPT_USERPWD, opt);
-          g_free (opt);
-        }
+        uploader->PrepareJob (j,
+                              curl);
 
         uploader->_bytes_uploaded = 0;
 
@@ -271,8 +296,8 @@ namespace Net
           }
         }
 
+        uploader->CloseJob (j);
         curl_easy_cleanup (curl);
-        curl_slist_free_all (header);
       }
     }
 

@@ -39,6 +39,7 @@
 #include "people_management/referees_list.hpp"
 #include "people_management/checkin_supervisor.hpp"
 #include "network/uploader.hpp"
+#include "network/greg_uploader.hpp"
 
 #include "version.h"
 #include "tournament.hpp"
@@ -62,14 +63,6 @@ const gchar *Contest::weapon_xml_image[_nb_weapon] =
   "EE"
 };
 
-const gchar *Contest::weapon_greg[_nb_weapon] =
-{
-  "S",
-  "E",
-  "F",
-  "S"
-};
-
 const gchar *Contest::gender_image[_nb_gender] =
 {
   N_ ("Male"),
@@ -89,13 +82,6 @@ const gchar *Contest::gender_xml_alias[_nb_gender] =
   "M",
   "D",
   "FM"
-};
-
-const gchar *Contest::gender_greg[_nb_gender] =
-{
-  "H",
-  "D",
-  "H"
 };
 
 const gchar *Contest::level_image[_nb_level] =
@@ -1455,57 +1441,27 @@ void Contest::Publish ()
   if (_tournament && (_schedule->ScoreStuffingIsAllowed () == FALSE))
   {
     Net::Uploader *uploader = _tournament->GetFtpUpLoader ();
-    const gchar   *url      = uploader->GetUrl ();
 
-    if (strstr (url, "www.escrime-info.com"))
+    if (uploader)
     {
-      gchar        time_stamp[] = "20001231";
-      const gchar *type;
+      Net::GregUploader *greg_uploader = dynamic_cast <Net::GregUploader *> (uploader);
 
-      if (_team_event)
+      if (greg_uploader)
       {
-        type = "equipes";
+        greg_uploader->SetTeamEvent    (_team_event);
+        greg_uploader->SetDate         (_day, _month, _year);
+        greg_uploader->SetLocation     (_location);
+        greg_uploader->SetLevel        (level_xml_image[_level]);
+        greg_uploader->SetDivision     ("");
+        greg_uploader->SetRunningState (_schedule->IsOver ());
+        greg_uploader->SetWeapon       (_weapon);
+        greg_uploader->SetGender       (_gender);
+        greg_uploader->SetCategory     (_category->GetXmlImage ());
       }
-      else
-      {
-        type = "indiv";
-      }
-
-      {
-        GDate *date = g_date_new_dmy (_day,
-                                      (GDateMonth) _month,
-                                      _year);
-
-        g_date_strftime (time_stamp,
-                         strlen (time_stamp)+1,
-                         "%Y%m%d",
-                         date);
-        g_date_free (date);
-      }
-
-      {
-        gchar *remote_file = g_strdup_printf ("%s%s-%s %s.xml", time_stamp, _location, _name, type);
-        gchar *remote_dir  = g_strdup_printf ("%s%s%s/%s",
-                                              weapon_greg[_weapon],
-                                              gender_greg[_gender],
-                                              _category->GetXmlImage (),
-                                              level_xml_image[_level]);
-
-
-        uploader->UploadFile (_filename,
-                              remote_dir,
-                              remote_file);
-        g_free (remote_file);
-        g_free (remote_dir);
-      }
-    }
-    else
-    {
       uploader->UploadFile (_filename,
-                            NULL,
                             _filename);
+      uploader->Release ();
     }
-    uploader->Release ();
   }
   //if (_checkin_time->IsEqualTo (_scratch_time))
   //{

@@ -131,13 +131,11 @@ class Contest : public Module
     static const guint _nb_weapon = 4;
     static const gchar *weapon_image[_nb_weapon];
     static const gchar *weapon_xml_image[_nb_weapon];
-    static const gchar *weapon_greg[_nb_weapon];
 
     static const guint _nb_gender = 3;
     static const gchar *gender_image[_nb_gender];
     static const gchar *gender_xml_image[_nb_gender];
     static const gchar *gender_xml_alias[_nb_gender];
-    static const gchar *gender_greg[_nb_gender];
 
     static const guint _nb_level = 7;
     static const gchar *level_image[_nb_level];
