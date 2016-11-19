@@ -1937,13 +1937,13 @@ extern "C" G_MODULE_EXPORT void on_translate_menuitem_activate (GtkWidget *w,
 #ifdef WINDOWS_TEMPORARY_PATCH
   ShellExecuteA (NULL,
                  "open",
-                 "http://betton.escrime.free.fr/index.php/developpement/translation-guidelines",
+                 "http://betton.escrime.free.fr/fencing-tournament-software/en/translate/index.html",
                  NULL,
                  NULL,
                  SW_SHOWNORMAL);
 #else
   gtk_show_uri (NULL,
-                "http://betton.escrime.free.fr/index.php/developpement/translation-guidelines",
+                "http://betton.escrime.free.fr/fencing-tournament-software/en/translate/index.html",
                 GDK_CURRENT_TIME,
                 NULL);
 #endif
@@ -2051,13 +2051,13 @@ extern "C" G_MODULE_EXPORT void on_new_version_menuitem_activate (GtkMenuItem *m
 #ifdef WINDOWS_TEMPORARY_PATCH
   ShellExecuteA (NULL,
                  "open",
-                 "http://betton.escrime.free.fr/index.php/bellepoule-telechargement",
+                 "http://betton.escrime.free.fr/fencing-tournament-software/en/download-v4/index.html",
                  NULL,
                  NULL,
                  SW_SHOWNORMAL);
 #else
   gtk_show_uri (NULL,
-                "http://betton.escrime.free.fr/index.php/bellepoule-telechargement",
+                "http://betton.escrime.free.fr/fencing-tournament-software/en/download-v4/index.html",
                 GDK_CURRENT_TIME,
                 NULL);
 #endif

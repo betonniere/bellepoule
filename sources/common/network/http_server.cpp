@@ -145,19 +145,38 @@ namespace Net
     }
 #else
     {
-      int fd = socket (AF_INET, SOCK_DGRAM, 0);
+      struct ifaddrs *ifa_list;
 
-      if (fd != -1)
+      if (getifaddrs (&ifa_list) == -1)
       {
-        struct ifreq ioctl_request;
-
-        strcpy (ioctl_request.ifr_name, "eth0");
-        if (ioctl (fd, SIOCGIFADDR, &ioctl_request) != -1)
+        g_error ("getifaddrs");
+      }
+      else
+      {
+        for (struct ifaddrs *ifa = ifa_list; ifa != NULL; ifa = ifa->ifa_next)
         {
-          address = g_strdup (inet_ntoa (((struct sockaddr_in *) &ioctl_request.ifr_addr)->sin_addr));
-        }
+          if (   ifa->ifa_addr
+              && (ifa->ifa_flags & IFF_UP)
+              && ((ifa->ifa_flags & IFF_LOOPBACK) == 0))
+          {
+            int family = ifa->ifa_addr->sa_family;
 
-        close (fd);
+            if (family == AF_INET)
+            {
+              char host[NI_MAXHOST];
+
+              if (getnameinfo (ifa->ifa_addr,
+                               sizeof (struct sockaddr_in),
+                               host,
+                               NI_MAXHOST, NULL, 0, NI_NUMERICHOST) == 0)
+              {
+                address = g_strdup (host);
+                break;
+              }
+            }
+          }
+        }
+        freeifaddrs (ifa_list);
       }
     }
 #endif
