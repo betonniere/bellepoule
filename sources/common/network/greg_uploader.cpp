@@ -117,9 +117,7 @@ namespace Net
   }
 
   // --------------------------------------------------------------------------------
-  void GregUploader::UploadFile (const gchar *filename,
-                                 const gchar *remote_file,
-                                 const gchar *remote_dir)
+  void GregUploader::UploadFile (const gchar *filename)
   {
     if (filename)
     {

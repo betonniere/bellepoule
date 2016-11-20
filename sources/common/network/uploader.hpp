@@ -41,9 +41,7 @@ namespace Net
                 const gchar  *user,
                 const gchar  *passwd);
 
-      virtual void UploadFile (const gchar *filename,
-                               const gchar *remote_file,
-                               const gchar *remote_dir = NULL);
+      virtual void UploadFile (const gchar *filename);
 
       void UploadString (const gchar *string,
                          guchar      *iv);

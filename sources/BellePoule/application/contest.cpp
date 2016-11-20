@@ -1458,8 +1458,7 @@ void Contest::Publish ()
         greg_uploader->SetGender       (_gender);
         greg_uploader->SetCategory     (_category->GetXmlImage ());
       }
-      uploader->UploadFile (_filename,
-                            _filename);
+      uploader->UploadFile (_filename);
       uploader->Release ();
     }
   }

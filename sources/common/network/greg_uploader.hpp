@@ -48,9 +48,7 @@ namespace Net
 
       void CloseJob (guint job);
 
-      void UploadFile (const gchar *filename,
-                       const gchar *remote_file,
-                       const gchar *remote_dir = NULL);
+      void UploadFile (const gchar *filename);
 
       static void FeedFormField (GQuark        quark,
                                  const gchar  *value,

@@ -68,22 +68,13 @@ namespace Net
   }
 
   // --------------------------------------------------------------------------------
-  void Uploader::UploadFile (const gchar *filename,
-                             const gchar *remote_file,
-                             const gchar *remote_dir)
+  void Uploader::UploadFile (const gchar *filename)
   {
     if (filename && _url && *_url)
     {
       gchar *basename = g_path_get_basename (filename);
 
-      if (remote_dir == NULL)
-      {
-        _full_url = g_strdup_printf ("%s/%s", _url, basename);
-      }
-      else
-      {
-        _full_url = g_strdup_printf ("%s/%s/%s", _url, remote_dir, basename);
-      }
+      _full_url = g_strdup_printf ("%s/%s", _url, basename);
 
       g_free (basename);
     }
