@@ -37,8 +37,9 @@ namespace Net
   GregUploader::GregUploader (const gchar *url)
     : Uploader (url, NULL, NULL, NULL, NULL)
   {
-    _job_count = 2;
-
+    _job_count   = 2;
+    _local_file  = NULL;
+    _remote_file = NULL;
     g_datalist_init (&_form_fields);
   }
 
@@ -46,6 +47,8 @@ namespace Net
   GregUploader::~GregUploader ()
   {
     g_datalist_clear (&_form_fields);
+    g_free (_local_file);
+    g_free (_remote_file);
   }
 
   // --------------------------------------------------------------------------------
@@ -54,9 +57,13 @@ namespace Net
   {
     g_free (_full_url);
 
+    if (_remote_file == NULL)
     {
-      gchar *basename = g_path_get_basename (_data);
-      gchar *escaped  = g_uri_escape_string (basename,
+      _remote_file = g_path_get_basename (_data);
+    }
+
+    {
+      gchar *escaped  = g_uri_escape_string (_remote_file,
                                              NULL,
                                              FALSE);
 
@@ -71,7 +78,6 @@ namespace Net
                                      escaped);
       }
 
-      g_free (basename);
       g_free (escaped);
     }
 
@@ -80,10 +86,16 @@ namespace Net
 
     if (job == 0)
     {
+#ifdef WIN32
+      _local_file = g_win32_locale_filename_from_utf8 (_data);
+#else
+      _local_file = g_strdup (_data);
+#endif
       curl_formadd (&_form_head,
                     &_form_tail,
                     CURLFORM_PTRNAME, "ficXML",
-                    CURLFORM_FILE,    _data,
+                    CURLFORM_FILE,     _local_file,
+                    CURLFORM_FILENAME, _remote_file,
                     CURLFORM_END);
     }
     else if (job == 1)

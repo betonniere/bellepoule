@@ -123,7 +123,7 @@ LDFLAGS += -lpthreadGC2
 LDFLAGS += -lxml2
 LDFLAGS += -L$(HOME)/.wine/drive_c/MinGW/lib
 LDFLAGS += -L$(HOME)/.wine/drive_c/MinGW/msys/1.0/lib
-ifeq ($(OUTPUT), Release)
+ifeq ($(TARGET), Release)
 LDFLAGS += -mwindows
 endif
 else
