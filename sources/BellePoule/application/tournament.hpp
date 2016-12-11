@@ -104,7 +104,7 @@ class Tournament : public Module, Net::HttpServer::Client
 
     static gboolean RecentFileExists (const GtkRecentFilterInfo *filter_info,
                                       Tournament                *tournament);
-    
+
     void EnumerateLanguages ();
 
     void RefreshMatchRate (gint delta);

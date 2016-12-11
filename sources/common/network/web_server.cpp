@@ -105,6 +105,7 @@ namespace Net
                                                  NULL,
                                                  _share_dir,
                                                  SW_HIDE);
+                                                 //SW_SHOWNORMAL);
         spawn_status = windows_result > 32;
         exit_status  = 0;
       }

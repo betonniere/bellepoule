@@ -246,7 +246,7 @@ gint TextAttribute::CompareWith (const gchar *with)
 {
   if (with)
   {
-    return (strcmp ((const gchar *) GetStrValue (), with));
+    return (g_strcmp0 ((const gchar *) GetStrValue (), with));
   }
 
   return -1;

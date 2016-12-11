@@ -1,7 +1,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/Project/PPA/$(EXEC)
-VERSION = 4.25
+VERSION = 4.26
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -199,7 +199,8 @@ prepare_examples:
 	find $(PACKAGE)/$(RELEASE)/Exemples -type f -exec chmod a-x {} \;
 
 prepare_www:
-	cp -rf ../../webserver/LightTPD/www $(PACKAGE)/$(RELEASE)
+	mkdir $(PACKAGE)/$(RELEASE)/www
+	cp -rf ../../sources/www/*\.* $(PACKAGE)/$(RELEASE)/www
 	rm -rf $(PACKAGE)/$(RELEASE)/www/cotcot
 	cp -f  99-bellepoule.conf $(PACKAGE)/$(RELEASE)/99-$(EXEC).conf
 	sed -i 's/bellepoule/$(EXEC)/g' $(PACKAGE)/$(RELEASE)/99-$(EXEC).conf

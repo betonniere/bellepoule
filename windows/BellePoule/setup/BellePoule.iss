@@ -115,10 +115,10 @@ Source: "..\..\..\resources\translations\ja\*"; DestDir: "{app}\share\bellepoule
 #ifdef MINGW
 ;WebServer
 [Dirs]
-Name: "{app}\share\bellepoule\webserver\LightTPD\www\cotcot"
+Name: "{app}\share\bellepoule\webserver\LightTPD\www\cotcot"; Permissions:everyone-modify
 
 [Files]
-Source: "{#MINGW}\webserver\*"; DestDir: "{app}\share\bellepoule\webserver"; Flags: ignoreversion recursesubdirs
+Source: "..\..\..\..\webserver\*"; DestDir: "{app}\share\bellepoule\webserver"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\sources\www\*"; DestDir: "{app}\share\bellepoule\webserver\LightTPD\www"; Flags: ignoreversion
 Source: "..\..\..\scripts\wwwstart.bat"; DestDir: "{app}\share\bellepoule\scripts"; Flags: ignoreversion
 Source: "..\..\..\scripts\wwwstop.bat"; DestDir: "{app}\share\bellepoule\scripts"; Flags: ignoreversion
@@ -329,4 +329,3 @@ begin
 
   SaveStringsToFile(file, lines, False);
 end;
-

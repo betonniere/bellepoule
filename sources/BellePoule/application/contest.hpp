@@ -31,6 +31,11 @@ namespace People
   class Checkin;
 }
 
+namespace AskFred
+{
+  class Event;
+}
+
 class Tournament;
 class Category;
 
@@ -48,6 +53,9 @@ class Contest : public Module
     static Contest *Create ();
 
     Contest *Duplicate ();
+
+    void LoadAskFred (AskFred::Event *askfred,
+                      const gchar    *dirname);
 
     void LoadXml (const gchar *filename);
 
@@ -147,6 +155,7 @@ class Contest : public Module
     gchar           *_id;
     gchar           *_name;
     gchar           *_organizer;
+    gchar           *_source;
     gchar           *_location;
     gchar           *_web_site;
     Category        *_category;
