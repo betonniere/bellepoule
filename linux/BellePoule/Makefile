@@ -5,7 +5,7 @@ VERSION = 4.26
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
-V       = 1
+V       = 2
 
 ifeq ($(UBUNTU), windows)
 MINGW   = $(HOME)/.wine/drive_c/MinGW
@@ -336,7 +336,6 @@ help:
 	@echo "make -s UBUNTU=precise V=$(V) package"
 	@echo "make -s UBUNTU=trusty  V=$(V) package"
 	@echo "make -s UBUNTU=vivid   V=$(V) package"
-	@echo "make -s UBUNTU=wily    V=$(V) package"
 	@echo "make -s UBUNTU=xenial  V=$(V) package"
 	@echo ""
 	@echo "cd $(PACKAGE)/$(RELEASE)"
