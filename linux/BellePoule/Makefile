@@ -1,11 +1,11 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/Project/PPA/$(EXEC)
-VERSION = 4.26
+VERSION = 4.27
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
-V       = 2
+V       = 1
 
 ifeq ($(UBUNTU), windows)
 MINGW   = $(HOME)/.wine/drive_c/MinGW
