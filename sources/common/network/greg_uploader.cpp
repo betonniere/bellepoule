@@ -37,9 +37,10 @@ namespace Net
   GregUploader::GregUploader (const gchar *url)
     : Uploader (url, NULL, NULL, NULL, NULL)
   {
-    _job_count   = 2;
-    _local_file  = NULL;
-    _remote_file = NULL;
+    _job_count    = 2;
+    _local_file   = NULL;
+    _remote_file  = NULL;
+    _has_location = FALSE;
     g_datalist_init (&_form_fields);
   }
 
@@ -131,13 +132,13 @@ namespace Net
   // --------------------------------------------------------------------------------
   void GregUploader::UploadFile (const gchar *filename)
   {
-    if (filename)
+    if (filename && _has_location)
     {
       _data     = g_strdup (filename);
       _full_url = g_strdup (""); // Just to pass the Start checking
-    }
 
-    Start ();
+      Start ();
+    }
   }
 
   // --------------------------------------------------------------------------------
@@ -206,6 +207,11 @@ namespace Net
   // --------------------------------------------------------------------------------
   void GregUploader::SetLocation (const gchar *location)
   {
+    if (location && (location[0] != '\0'))
+    {
+      _has_location = TRUE;
+    }
+
     g_datalist_set_data_full (&_form_fields,
                               "lieu",
                               g_strdup (location),

@@ -37,6 +37,7 @@ namespace Net
       void SetCategory     (const gchar *category);
 
     private:
+      gboolean              _has_location;
       GData                *_form_fields;
       struct curl_httppost *_form_head;
       struct curl_httppost *_form_tail;
