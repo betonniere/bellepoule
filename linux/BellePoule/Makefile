@@ -1,7 +1,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/Project/PPA/$(EXEC)
-VERSION = 4.30
+VERSION = 4.31
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -233,6 +233,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/sv    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/ja    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/hu    $(PACKAGE)/$(RELEASE)/resources/translations
+	cp -rf ../../resources/translations/sl    $(PACKAGE)/$(RELEASE)/resources/translations
 	mkdir -p $(PACKAGE)/$(RELEASE)/resources/glade
 	cp -f ../../resources/glade/*.png   $(PACKAGE)/$(RELEASE)/resources/glade
 	cp -f ../../resources/glade/*.jpg   $(PACKAGE)/$(RELEASE)/resources/glade

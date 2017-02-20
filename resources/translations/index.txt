@@ -13,4 +13,5 @@ pl;Polski
 pt;Português
 pt_BR;Português brasileiro
 ru;Русский
+sl;Slovenščina
 sv;Svenska

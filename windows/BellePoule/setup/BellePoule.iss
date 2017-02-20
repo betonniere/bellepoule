@@ -112,6 +112,7 @@ Source: "..\..\..\resources\translations\pt_br\*"; DestDir: "{app}\share\bellepo
 Source: "..\..\..\resources\translations\sv\*"; DestDir: "{app}\share\bellepoule\resources\translations\sv"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\ja\*"; DestDir: "{app}\share\bellepoule\resources\translations\ja"; Flags: ignoreversion recursesubdirs
 Source: "..\..\..\resources\translations\hu\*"; DestDir: "{app}\share\bellepoule\resources\translations\hu"; Flags: ignoreversion recursesubdirs
+Source: "..\..\..\resources\translations\sl\*"; DestDir: "{app}\share\bellepoule\resources\translations\sl"; Flags: ignoreversion recursesubdirs
 
 #ifdef MINGW
 ;WebServer
@@ -198,6 +199,11 @@ Source: "{#MINGW}\share\locale\hu\LC_MESSAGES\atk10.mo"; DestDir: "{app}\share\l
 Source: "{#MINGW}\share\locale\hu\LC_MESSAGES\glib20.mo"; DestDir: "{app}\share\locale\hu\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\hu\LC_MESSAGES\gtk20.mo"; DestDir: "{app}\share\locale\hu\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\hu\LC_MESSAGES\gtk20-properties.mo"; DestDir: "{app}\share\locale\hu\LC_MESSAGES"; Flags: ignoreversion
+
+Source: "{#MINGW}\share\locale\sl\LC_MESSAGES\atk10.mo"; DestDir: "{app}\share\locale\sl\LC_MESSAGES"; Flags: ignoreversion
+Source: "{#MINGW}\share\locale\sl\LC_MESSAGES\glib20.mo"; DestDir: "{app}\share\locale\sl\LC_MESSAGES"; Flags: ignoreversion
+Source: "{#MINGW}\share\locale\sl\LC_MESSAGES\gtk20.mo"; DestDir: "{app}\share\locale\sl\LC_MESSAGES"; Flags: ignoreversion
+Source: "{#MINGW}\share\locale\sl\LC_MESSAGES\gtk20-properties.mo"; DestDir: "{app}\share\locale\sl\LC_MESSAGES"; Flags: ignoreversion
 #endif
 
 ;Resources
