@@ -3,6 +3,7 @@ ca;Català
 de;Deutsch
 en;English
 es;Español
+eu;Euskara
 fr;Français
 it;Italiano
 hu;Magyar

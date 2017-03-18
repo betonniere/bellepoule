@@ -1,7 +1,7 @@
 EXEC    = bellepoule
 TARGET  = Release
 PACKAGE = $(HOME)/Project/PPA/$(EXEC)
-VERSION = 4.31
+VERSION = 4.32
 STEP    = ubuntu1
 RELEASE = $(EXEC)_$(VERSION)
 UBUNTU  = precise
@@ -175,6 +175,9 @@ valgrind:
 ##
 ## Packaging section
 ##
+archlinux:
+	python arch/make_pkgbuild.py
+
 package: prepare_staging $(prepare_ubuntu) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
 	rm -rf `find $(PACKAGE) -name "*~*"`
 	rm -rf `find $(PACKAGE) -name "*.swp"`
@@ -234,6 +237,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/ja    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/hu    $(PACKAGE)/$(RELEASE)/resources/translations
 	cp -rf ../../resources/translations/sl    $(PACKAGE)/$(RELEASE)/resources/translations
+	cp -rf ../../resources/translations/eu    $(PACKAGE)/$(RELEASE)/resources/translations
 	mkdir -p $(PACKAGE)/$(RELEASE)/resources/glade
 	cp -f ../../resources/glade/*.png   $(PACKAGE)/$(RELEASE)/resources/glade
 	cp -f ../../resources/glade/*.jpg   $(PACKAGE)/$(RELEASE)/resources/glade
@@ -325,6 +329,10 @@ clean_sources:
 	rm -rf $(TARGET)
 
 help:
+	@echo "\033[1;31m*****************\033[0m"
+	@echo "\033[1;31m**** Arch    ****\033[0m"
+	@echo "make -s archlinux V=$(V)"
+	@echo ""
 	@echo "\033[1;31m*****************\033[0m"
 	@echo "\033[1;31m**** Windows ****\033[0m"
 	@echo "make -s UBUNTU=windows V=$(V) package"
