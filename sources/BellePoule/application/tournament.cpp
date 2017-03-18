@@ -152,6 +152,7 @@ Tournament::Tournament (gchar *filename)
                                               "Sergev Makhtanov      (Russian)\n"
                                               "Alcedo Attis          (Hungarian)\n"
                                               "Simon Dobelsek        (Slovenian)\n"
+                                              "Ibon Santisteban      (Basque)\n"
                                               "Ben Haeberli          (German)");
 
     gtk_about_dialog_set_translator_credits (GTK_ABOUT_DIALOG (w),
