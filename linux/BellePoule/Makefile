@@ -13,6 +13,8 @@ CC      = $(MINGW)/bin/g++.exe
 AR      = $(MINGW)/bin/ar.exe
 WINDRES = $(MINGW)/bin/windres.exe
 prepare_resources = prepare_windows_resources
+else ifeq ($(UBUNTU), archlinux)
+prepare_arch = prepare_arch
 else
 CC                = gcc
 prepare_ubuntu    = prepare_ubuntu
@@ -175,14 +177,15 @@ valgrind:
 ##
 ## Packaging section
 ##
-archlinux:
-	python arch/make_pkgbuild.py
-
-package: prepare_staging $(prepare_ubuntu) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
+package: prepare_staging $(prepare_arch) $(prepare_ubuntu) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
 	rm -rf `find $(PACKAGE) -name "*~*"`
 	rm -rf `find $(PACKAGE) -name "*.swp"`
 	rm -rf `find $(PACKAGE) -name ".*.swp"`
 	find $(PACKAGE)/$(RELEASE) -type f -exec chmod a-x {} \;
+
+prepare_arch:
+	git clone --quiet git+ssh://aur@aur.archlinux.org/bellepoule.git $(PACKAGE)/$(RELEASE)/arch
+	cp -rf arch/* $(PACKAGE)/$(RELEASE)/arch
 
 prepare_ubuntu: prepare_debian prepare_changelog prepare_control prepare_rules prepare_copyright prepare_desktop
 
@@ -287,6 +290,14 @@ prepare_desktop:
 	sed -i 's/__EXEC__/$(EXEC)/g' $(PACKAGE)/$(RELEASE)/debian/$(EXEC).desktop
 
 ##
+## Archlinux section
+##
+PKGBUILD:
+	python arch/make_archlinux.py
+	git -C arch add .
+	git -C arch commit --quiet -m "$(VERSION)" 
+
+##
 ## debuild section
 ##
 .PHONY: install clean_sources
@@ -329,13 +340,16 @@ clean_sources:
 	rm -rf $(TARGET)
 
 help:
-	@echo "\033[1;31m*****************\033[0m"
-	@echo "\033[1;31m**** Arch    ****\033[0m"
-	@echo "make -s archlinux V=$(V)"
+	@echo "\033[1;33m*****************\033[0m"
+	@echo "\033[1;33m**** Arch    ****\033[0m"
+	@echo "make -s UBUNTU=archlinux package"
+	@echo "cd $(PACKAGE)/$(RELEASE)"
+	@echo "make -s PKGBUILD V=$(V)"
+	@echo "git -C arch push"
 	@echo ""
 	@echo "\033[1;31m*****************\033[0m"
 	@echo "\033[1;31m**** Windows ****\033[0m"
-	@echo "make -s UBUNTU=windows V=$(V) package"
+	@echo "make -s UBUNTU=windows package"
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo "make -s UBUNTU=windows V=$(V)"
 	@echo "cp Release/bellepoule.exe $(HOME)/Project/Gtk/4.0/windows/BellePoule/Release/BellePoule.exe"
