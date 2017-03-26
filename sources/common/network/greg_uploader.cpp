@@ -70,12 +70,12 @@ namespace Net
 
       if (job == 0)
       {
-        _full_url = g_strdup_printf ("http://www.escrime-info.com/~resultxml/Greg/envoyer.php?fichier=%s",
+        _full_url = g_strdup_printf ("http://www.escrime-info.com/gregxml/Greg/envoyer.php?fichier=%s",
                                      escaped);
       }
       else if (job == 1)
       {
-        _full_url = g_strdup_printf ("http://www.escrime-info.com/~resultxml/Greg/envoyer.php?fichier=./temp/%s&valide=1",
+        _full_url = g_strdup_printf ("http://www.escrime-info.com/gregxml/Greg/envoyer.php?fichier=./temp/%s&valide=1",
                                      escaped);
       }
 
