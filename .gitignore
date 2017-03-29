@@ -1,4 +1,5 @@
 *.swp
+*.exe
 bin
 obj
 .cproject
@@ -6,8 +7,6 @@ obj
 *.layout
 *.depend
 Debug
-Release
-windows/setup/Output
 ./trucs
 ./windows/BellePoule/setup/Output
 ./linux/LivePoule/livepoule
