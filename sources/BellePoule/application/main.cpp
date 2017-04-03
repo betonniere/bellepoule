@@ -291,7 +291,7 @@ int main (int argc, char **argv)
       Referee::RegisterPlayerClass ();
     }
 
-    WifiCode::SetPort (35830);
+    WifiCode::SetIpPort (35830);
 
     g_free (root_dir);
     g_free (share_dir);
