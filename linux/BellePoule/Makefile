@@ -203,6 +203,7 @@ prepare_osx       = prepare_osx
 prepare_examples  = prepare_examples
 prepare_resources = prepare_resources
 build_staging     = build_osx
+publish_staging   = publish_osx
 EXAMPLES          = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/resources
 else
@@ -348,6 +349,10 @@ build_osx: all
 		do \
 		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
 		done
+	zip -r $(PRODUCT)_$(VERSION_MAJOR)_$(VERSION_MINOR).zip $(PRODUCT).app
+
+publish_osx:
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)_$(VERSION_MAJOR)_$(VERSION_MINOR).zip; quit"
 
 build_ubuntu:
 	debuild -us -uc --lintian-opts --color always
