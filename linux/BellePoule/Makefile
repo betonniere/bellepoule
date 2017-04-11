@@ -98,6 +98,7 @@ ifeq ($(UBUNTU), windows)
 CFLAGS += -DWINDOWS_TEMPORARY_PATCH=1
 CFLAGS += -DWIN32
 else ifeq ($(UBUNTU), osx)
+CFLAGS += -DOSX
 CFLAGS += -Wno-cast-align
 CFLAGS += -Wno-overloaded-virtual
 CFLAGS += -Wno-unused-private-field
@@ -192,16 +193,18 @@ ifeq ($(UBUNTU), windows)
 prepare_resources = prepare_windows_resources
 build_staging     = build_windows
 publish_staging   = publish_windows
+RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 else ifeq ($(UBUNTU), archlinux)
 prepare_arch      = prepare_arch
 build_staging     = build_arch
 publish_staging   = publish_arch
 else ifeq ($(UBUNTU), osx)
 prepare_osx       = prepare_osx
-prepare_www       = prepare_www
 prepare_examples  = prepare_examples
 prepare_resources = prepare_resources
 build_staging     = build_osx
+EXAMPLES          = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/Exemples
+RESOURCES         = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/resources
 else
 prepare_ubuntu    = prepare_ubuntu
 prepare_www       = prepare_www
@@ -209,6 +212,8 @@ prepare_examples  = prepare_examples
 prepare_resources = prepare_resources
 build_staging     = build_ubuntu
 publish_staging   = publish_ubuntu
+EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
+RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
 package: prepare_staging $(prepare_arch) $(prepare_ubuntu) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
@@ -219,6 +224,7 @@ package: prepare_staging $(prepare_arch) $(prepare_ubuntu) $(prepare_osx) prepar
 
 prepare_osx:
 	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)
+	sed -i 's/__VERSION__/$(subst $\",,$(VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
 
 prepare_arch:
 	git clone --quiet git+ssh://aur@aur.archlinux.org/$(PRODUCT).git $(PACKAGE)/$(RELEASE)/arch
@@ -227,19 +233,19 @@ prepare_arch:
 prepare_ubuntu: prepare_debian prepare_changelog prepare_control prepare_rules prepare_copyright prepare_desktop
 
 prepare_examples:
-	mkdir -p $(PACKAGE)/$(RELEASE)/Exemples
-	cp -f  ../../Exemples/exemple.cotcot      $(PACKAGE)/$(RELEASE)/Exemples
-	mkdir -p $(PACKAGE)/$(RELEASE)/Exemples/FFE
-	cp -rf ../../Exemples/FFE/Individuelle.XML $(PACKAGE)/$(RELEASE)/Exemples/FFE
-	cp -rf ../../Exemples/FFE/ParEquipe.XML    $(PACKAGE)/$(RELEASE)/Exemples/FFE
-	cp -rf ../../Exemples/FFE/Fencers.FFF      $(PACKAGE)/$(RELEASE)/Exemples/FFE
-	cp -rf ../../Exemples/FFE/Referees.txt     $(PACKAGE)/$(RELEASE)/Exemples/FFE
-	mkdir -p $(PACKAGE)/$(RELEASE)/Exemples/Classements
-	cp -rf ../../Exemples/Classements/EHBEN.TXT $(PACKAGE)/$(RELEASE)/Exemples/Classements
-	cp -rf ../../Exemples/Classements/EHBEN.xml $(PACKAGE)/$(RELEASE)/Exemples/Classements
-	cp -rf ../../Exemples/Classements/FHBEN.xml $(PACKAGE)/$(RELEASE)/Exemples/Classements
-	cp -rf ../../Exemples/Classements/FHBEN.xml $(PACKAGE)/$(RELEASE)/Exemples/Classements
-	find $(PACKAGE)/$(RELEASE)/Exemples -type f -exec chmod a-x {} \;
+	mkdir -p $(EXAMPLES)
+	cp -f  ../../Exemples/exemple.cotcot      $(EXAMPLES)
+	mkdir -p $(EXAMPLES)/FFE
+	cp -rf ../../Exemples/FFE/Individuelle.XML $(EXAMPLES)/FFE
+	cp -rf ../../Exemples/FFE/ParEquipe.XML    $(EXAMPLES)/FFE
+	cp -rf ../../Exemples/FFE/Fencers.FFF      $(EXAMPLES)/FFE
+	cp -rf ../../Exemples/FFE/Referees.txt     $(EXAMPLES)/FFE
+	mkdir -p $(EXAMPLES)/Classements
+	cp -rf ../../Exemples/Classements/EHBEN.TXT $(EXAMPLES)/Classements
+	cp -rf ../../Exemples/Classements/EHBEN.xml $(EXAMPLES)/Classements
+	cp -rf ../../Exemples/Classements/FHBEN.xml $(EXAMPLES)/Classements
+	cp -rf ../../Exemples/Classements/FHBEN.xml $(EXAMPLES)/Classements
+	find $(EXAMPLES) -type f -exec chmod a-x {} \;
 
 prepare_www:
 	mkdir $(PACKAGE)/$(RELEASE)/www
@@ -253,38 +259,38 @@ prepare_www:
 	sed -i 's/bellepouledebug/$(PRODUCT)/g' $(PACKAGE)/$(RELEASE)/scripts/wwwstop.sh
 
 prepare_windows_resources:
-	mkdir -p $(PACKAGE)/$(RELEASE)/resources
-	cp -f ../../resources/exe.ico $(PACKAGE)/$(RELEASE)/resources
+	mkdir -p $(RESOURCES)
+	cp -f ../../resources/exe.ico $(RESOURCES)
 	ln -s $(MINGW)/bin/*dll $(PACKAGE)/$(RELEASE)
 
 prepare_resources:
-	mkdir -p $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -f ../../resources/translations/user_manual.pdf $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -f ../../resources/translations/index.txt $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/fr    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/de    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/nl    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/pl    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/ru    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/ar    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/es    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/ca    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/it    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/ko    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/pt    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/pt_BR $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/sv    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/ja    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/hu    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/sl    $(PACKAGE)/$(RELEASE)/resources/translations
-	cp -rf ../../resources/translations/eu    $(PACKAGE)/$(RELEASE)/resources/translations
-	mkdir -p $(PACKAGE)/$(RELEASE)/resources/glade
-	cp -f ../../resources/glade/*.png   $(PACKAGE)/$(RELEASE)/resources/glade
-	cp -f ../../resources/glade/*.jpg   $(PACKAGE)/$(RELEASE)/resources/glade
-	cp -f ../../resources/glade/*.glade $(PACKAGE)/$(RELEASE)/resources/glade
-	cp -rf ../../resources/countries      $(PACKAGE)/$(RELEASE)/resources/countries
-	cp -rf ../../resources/localized_data $(PACKAGE)/$(RELEASE)/resources/localized_data
-	find $(PACKAGE)/$(RELEASE)/resources -type f -exec chmod a-x {} \;
+	mkdir -p $(RESOURCES)/translations
+	cp -f ../../resources/translations/user_manual.pdf $(RESOURCES)/translations
+	cp -f ../../resources/translations/index.txt $(RESOURCES)/translations
+	cp -rf ../../resources/translations/fr    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/de    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/nl    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/pl    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/ru    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/ar    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/es    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/ca    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/it    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/ko    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/pt    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/pt_BR $(RESOURCES)/translations
+	cp -rf ../../resources/translations/sv    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/ja    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/hu    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/sl    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/eu    $(RESOURCES)/translations
+	mkdir -p $(RESOURCES)/glade
+	cp -f ../../resources/glade/*.png   $(RESOURCES)/glade
+	cp -f ../../resources/glade/*.jpg   $(RESOURCES)/glade
+	cp -f ../../resources/glade/*.glade $(RESOURCES)/glade
+	cp -rf ../../resources/countries      $(RESOURCES)/countries
+	cp -rf ../../resources/localized_data $(RESOURCES)/localized_data
+	find $(RESOURCES) -type f -exec chmod a-x {} \;
 
 prepare_sources: clean_sources
 	mkdir -p $(PACKAGE)/$(RELEASE)/sources

@@ -206,7 +206,11 @@ int main (int argc, char **argv)
         }
 
         root_dir  = g_build_filename (binary_dir, "..", NULL);
+#ifdef OSX
+        share_dir = g_build_filename (binary_dir, "..", "Resources", "share", basename, NULL);
+#else
         share_dir = g_build_filename (binary_dir, "..", "share", basename, NULL);
+#endif
         g_free (basename);
       }
 #endif
