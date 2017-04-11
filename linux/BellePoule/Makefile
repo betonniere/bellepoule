@@ -129,7 +129,8 @@ endif
 endif
 LDFLAGS += $(shell $(PKG_CONFIG) --libs $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0)
 
-ifeq ($(OUTPUT), Release)
+ifeq ($(UBUNTU), osx)
+else ifeq ($(OUTPUT), Release)
 LDFLAGS += -s
 endif
 
@@ -196,6 +197,10 @@ prepare_arch      = prepare_arch
 build_staging     = build_arch
 publish_staging   = publish_arch
 else ifeq ($(UBUNTU), osx)
+prepare_osx       = prepare_osx
+prepare_www       = prepare_www
+prepare_examples  = prepare_examples
+prepare_resources = prepare_resources
 build_staging     = build_osx
 else
 prepare_ubuntu    = prepare_ubuntu
@@ -206,11 +211,14 @@ build_staging     = build_ubuntu
 publish_staging   = publish_ubuntu
 endif
 
-package: prepare_staging $(prepare_arch) $(prepare_ubuntu) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
+package: prepare_staging $(prepare_arch) $(prepare_ubuntu) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
 	rm -rf `find $(PACKAGE) -name "*~*"`
 	rm -rf `find $(PACKAGE) -name "*.swp"`
 	rm -rf `find $(PACKAGE) -name ".*.swp"`
 	find $(PACKAGE)/$(RELEASE) -type f -exec chmod a-x {} \;
+
+prepare_osx:
+	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)
 
 prepare_arch:
 	git clone --quiet git+ssh://aur@aur.archlinux.org/$(PRODUCT).git $(PACKAGE)/$(RELEASE)/arch
@@ -329,6 +337,11 @@ publish_windows:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/Output/setup$(VERSION_MAJOR)_$(VERSION_MINOR)$(VERSION_MATURITY).exe; quit"
 
 build_osx: all
+	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS
+	find $(PRODUCT).app/Contents/Frameworks -type f -printf "%f\n" | while read lib;\
+		do \
+		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
+		done
 
 build_ubuntu:
 	debuild -us -uc --lintian-opts --color always
