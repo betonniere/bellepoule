@@ -11,20 +11,21 @@ VERSION_MINOR:=$(shell grep VERSION_REVISION $(VERSION_FILE) | sed 's/.* //')
 VERSION_MATURITY:=$(shell grep VERSION_MATURITY $(VERSION_FILE) | sed 's/.* //')
 ifneq ($(UBUNTU), windows)
 	ifneq ($(VERSION_MATURITY), )
-	STEP := "1"
-else
-	STEP := $(shell echo $(VERSION_MATURITY) | sed 's/alpha0//' | sed 's/alpha//')
-endif
+		STEP := "1"
+	else
+		STEP := $(shell echo $(VERSION_MATURITY) | sed 's/alpha0//' | sed 's/alpha//')
+	endif
 endif
 
-PRODUCT = bellepoule
-OUTPUT  = Release
-PACKAGE = $(HOME)/Project/PPA/$(PRODUCT)
-VERSION = $(VERSION_MAJOR).$(VERSION_MINOR)
-RELEASE = $(PRODUCT)_$(VERSION)
-UBUNTU  = trusty
-V       = 1
-DATE    = $(shell date -R)
+PRODUCT      = bellepoule
+OUTPUT       = Release
+V            = 1
+PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
+VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
+RELEASE      = $(PRODUCT)_$(VERSION)
+LONG_VERSION = $(VERSION_MAJOR).$(VERSION_MINOR).$(V)
+UBUNTU       = trusty
+DATE         = $(shell date -R)
 
 GTK = gtk+-2.0
 GOO = goocanvas
@@ -225,7 +226,7 @@ package: prepare_staging $(prepare_arch) $(prepare_ubuntu) $(prepare_osx) prepar
 
 prepare_osx:
 	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)
-	sed -i 's/__VERSION__/$(subst $\",,$(VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
+	sed -i 's/__VERSION__/$(subst $\",,$(LONG_VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
 
 prepare_arch:
 	git clone --quiet git+ssh://aur@aur.archlinux.org/$(PRODUCT).git $(PACKAGE)/$(RELEASE)/arch
@@ -349,10 +350,10 @@ build_osx: all
 		do \
 		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
 		done
-	zip -r $(PRODUCT)_$(VERSION_MAJOR)_$(VERSION_MINOR).zip $(PRODUCT).app
+	zip -r $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip $(PRODUCT).app
 
 publish_osx:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)_$(VERSION_MAJOR)_$(VERSION_MINOR).zip; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip; quit"
 
 build_ubuntu:
 	debuild -us -uc --lintian-opts --color always

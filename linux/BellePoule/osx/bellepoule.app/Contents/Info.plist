@@ -4,9 +4,9 @@
   <dict>
     <key>CFBundleName</key>                  <string>BellePoule</string>
     <key>CFBundleIdentifier</key>            <string>org.bellepoule</string>
-    <key>CFBundleVersion</key>               <string>__VERSION__.0</string>
-    <key>CFBundleLongVersionString</key>     <string>__VERSION__.0</string>
-    <key>CFBundleShortVersionString</key>    <string>__VERSION__.0</string>
+    <key>CFBundleVersion</key>               <string>__VERSION__</string>
+    <key>CFBundleLongVersionString</key>     <string>__VERSION__</string>
+    <key>CFBundleShortVersionString</key>    <string>__VERSION__</string>
     <key>CFBundlePackageType</key>           <string>APPL</string>
     <key>CFBundleSignature</key>             <string>????</string>
     <key>CFBundleExecutable</key>            <string>bellepoule</string>
