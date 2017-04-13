@@ -11,6 +11,7 @@
     <key>CFBundlePackageType</key>           <string>APPL</string>
     <key>CFBundleSignature</key>             <string>????</string>
     <key>CFBundleExecutable</key>            <string>bellepoule</string>
+    <key>CFBundleIconFile</key>              <string>exe.icns</string>
     <key>NSHumanReadableCopyright</key>      <string>Yannick Le Roux, and others</string>
     <key>CFBundleDevelopmentRegion</key>     <string>English</string>
     <key>CFBundleInfoDictionaryVersion</key> <string>6.0</string>
