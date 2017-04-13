@@ -3,6 +3,7 @@
 <plist version="1.0">
   <dict>
     <key>CFBundleName</key>                  <string>BellePoule</string>
+    <key>CFBundleDisplayName</key>           <string>BellePoule __VERSION__</string>
     <key>CFBundleIdentifier</key>            <string>org.bellepoule</string>
     <key>CFBundleVersion</key>               <string>__VERSION__</string>
     <key>CFBundleLongVersionString</key>     <string>__VERSION__</string>
