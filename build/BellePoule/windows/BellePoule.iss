@@ -82,7 +82,7 @@ Name: "{userdesktop}\BellePoule"; Filename: "{app}\bin\BellePoule.exe"; Tasks: d
 Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\BellePoule"; Filename: "{app}\bin\BellePoule.exe"; Tasks: quicklaunchicon; IconFilename: "{app}\bin\BellePoule.exe"
 
 [Files]
-Source: "..\Release\BellePoule.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "exe\BellePoule.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\..\..\resources\gtkrc"; DestDir: "{app}\share\bellepoule\resources"; Flags: ignoreversion
 Source: "path_dependent_files\gtk.immodules"; DestDir: "{app}\etc\gtk-2.0"; Flags: ignoreversion; AfterInstall: UpdatePath(ExpandConstant('{app}\etc\gtk-2.0\gtk.immodules'), 'INSTALL_DIR', ExpandConstant('{app}'), 0)
 Source: "path_dependent_files\gdk-pixbuf.loaders"; DestDir: "{app}\etc\gtk-2.0"; Flags: ignoreversion; AfterInstall: UpdatePath(ExpandConstant('{app}\etc\gtk-2.0\gdk-pixbuf.loaders'), 'INSTALL_DIR', ExpandConstant('{app}'), 0)
