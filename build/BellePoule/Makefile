@@ -412,9 +412,9 @@ publish_windows:
 
 build_osx: all
 	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS
-	find $(PRODUCT).app/Contents/Frameworks -type f -printf "%f\n" | while read lib;\
+	find $(PRODUCT).app/Contents/Resources/lib -type f -printf "%f\n" | while read lib;\
 		do \
-		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
+		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Resources/lib/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
 		done
 	zip -r $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip $(PRODUCT).app
 
