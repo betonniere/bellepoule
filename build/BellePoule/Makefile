@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 1
+V            = 7
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -411,10 +411,11 @@ publish_windows:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/Output/setup$(VERSION_MAJOR)_$(VERSION_MINOR)$(VERSION_MATURITY).exe; quit"
 
 build_osx: all
-	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS
+	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin
+	chmod a+x $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
 	find $(PRODUCT).app/Contents/Resources/lib -type f -printf "%f\n" | while read lib;\
 		do \
-		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Resources/lib/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
+		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Resources/lib/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin; \
 		done
 	zip -r $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip $(PRODUCT).app
 
@@ -501,8 +502,8 @@ help: vars
 	@echo "make -s UBUNTU=osx V=$(V) package"
 	@echo ""
 	@echo "cd $(PACKAGE)/$(RELEASE)"
-	@echo "make -s UBUNTU=osx build"
-	@echo "make -s UBUNTU=osx publish"
+	@echo "make -s UBUNTU=osx V=$(V) build"
+	@echo "make -s UBUNTU=osx V=$(V) publish"
 	@echo ""
 	@echo "\033[1;44m**** Ubuntu ****\033[0m"
 	@echo "make -s UBUNTU=precise V=$(V) package"
