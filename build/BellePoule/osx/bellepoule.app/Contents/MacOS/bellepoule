@@ -88,5 +88,5 @@ if /bin/expr "x$1" : '^x-psn_' > /dev/null; then
  shift 1
 fi
 
-echo "Launching GIMP..."
+echo "Launching BellePoule..."
 $EXEC "$bundle_contents/MacOS/$name-bin" "$@" $EXTRA_ARGS

@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 7
+V            = 9
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -228,6 +228,7 @@ package: prepare_staging $(prepare_arch) $(prepare_ubuntu) $(prepare_osx) prepar
 prepare_osx:
 	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)
 	sed -i 's/__VERSION__/$(subst $\",,$(LONG_VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
+	cp $(OSX_CROSS)/../relocated/*.dylib $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Frameworks
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
 	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
 	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
@@ -413,11 +414,11 @@ publish_windows:
 build_osx: all
 	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin
 	chmod a+x $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
-	find $(PRODUCT).app/Contents/Resources/lib -type f -printf "%f\n" | while read lib;\
+	find $(PRODUCT).app/Contents/Frameworks -type f -printf "%f\n" | while read lib;\
 		do \
-		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Resources/lib/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin; \
+		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin; \
 		done
-	zip -r $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip $(PRODUCT).app
+	zip -qr $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip $(PRODUCT).app
 
 publish_osx:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip; quit"
