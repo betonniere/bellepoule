@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 9
+V            = 10
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -412,11 +412,11 @@ publish_windows:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/Output/setup$(VERSION_MAJOR)_$(VERSION_MINOR)$(VERSION_MATURITY).exe; quit"
 
 build_osx: all
-	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin
+	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
 	chmod a+x $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
 	find $(PRODUCT).app/Contents/Frameworks -type f -printf "%f\n" | while read lib;\
 		do \
-		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT)-bin; \
+		install_name_tool -change /opt/local/lib/$$lib @executable_path/../Frameworks/$$lib $(PRODUCT).app/Contents/MacOS/$(PRODUCT); \
 		done
 	zip -qr $(PRODUCT)_$(subst .,_,$(LONG_VERSION)).zip $(PRODUCT).app
 
