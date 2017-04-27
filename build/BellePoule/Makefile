@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 10
+V            = 14
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -133,6 +133,7 @@ endif
 LDFLAGS += $(shell $(PKG_CONFIG) --libs $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0)
 
 ifeq ($(UBUNTU), osx)
+LDFLAGS += -headerpad_max_install_names
 else ifeq ($(OUTPUT), Release)
 LDFLAGS += -s
 endif
@@ -230,69 +231,37 @@ prepare_osx:
 	sed -i 's/__VERSION__/$(subst $\",,$(LONG_VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
 	cp $(OSX_CROSS)/../relocated/*.dylib $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Frameworks
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/nl/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/nl/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/nl/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/nl/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/pl/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/pl/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/pl/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pl/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/pl/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pl/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ca/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ca/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ca/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ca/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ca/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ca/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ca/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/ca/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ca/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/de/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/de/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/de/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/de/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/de/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/de/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/de/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/de/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/de/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ru/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ru/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ru/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ru/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ru/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ru/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ru/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/ru/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ru/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ar/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ar/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ar/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ar/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ar/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ar/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ar/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/ar/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ar/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/es/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/es/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/es/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/es/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/es/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/es/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/es/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/es/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/es/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/it/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/it/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/it/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/it/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/it/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/it/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/it/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/it/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/it/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ko/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ko/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ko/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/ko/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/pt/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/pt/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/pt/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/pt/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sv/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/sv/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sv/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/sv/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sv/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/sv/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sv/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/sv/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sv/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ja/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ja/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ja/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ja/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ja/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/ja/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ja/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/ja/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ja/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/hu/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/hu/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/hu/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/hu/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/hu/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/hu/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/hu/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/hu/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/hu/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/sl/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/sl/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sl/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/sl/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sl/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/sl/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sl/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/eu/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/eu/LC_MESSAGES/glib20.mo           $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/eu/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/eu/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/eu/LC_MESSAGES
-	cp $(OSX_CROSS)/share/locale/eu/LC_MESSAGES/gtk20-properties.mo $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/eu/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/eu/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/eu/LC_MESSAGES/gtk20r.mo
 
 prepare_arch:
 	git clone --quiet git+ssh://aur@aur.archlinux.org/$(PRODUCT).git $(PACKAGE)/$(RELEASE)/arch

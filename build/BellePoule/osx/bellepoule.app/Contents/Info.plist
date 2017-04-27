@@ -3,7 +3,6 @@
 <plist version="1.0">
   <dict>
     <key>CFBundleName</key>                  <string>BellePoule</string>
-    <key>CFBundleDisplayName</key>           <string>BellePoule __VERSION__</string>
     <key>CFBundleIdentifier</key>            <string>org.bellepoule</string>
     <key>CFBundleVersion</key>               <string>__VERSION__</string>
     <key>CFBundleLongVersionString</key>     <string>__VERSION__</string>
@@ -15,5 +14,6 @@
     <key>NSHumanReadableCopyright</key>      <string>Yannick Le Roux, and others</string>
     <key>CFBundleDevelopmentRegion</key>     <string>English</string>
     <key>CFBundleInfoDictionaryVersion</key> <string>6.0</string>
+    <key>LSApplicationCategoryType</key>     <string>public.app-category.sports</string>
   </dict>
 </plist>

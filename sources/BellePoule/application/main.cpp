@@ -166,6 +166,15 @@ static gboolean IsCsvReady (AttributeDesc *desc)
           && (g_ascii_strcasecmp (desc->_code_name, "exported")   != 0));
 }
 
+#ifdef OSX
+// --------------------------------------------------------------------------------
+static gchar *GetRelocatedLocale (const gchar *term,
+                                  const gchar *relocated_domain)
+{
+  return (gchar *) g_dpgettext2 (relocated_domain, "Stock label", term);
+}
+#endif
+
 // --------------------------------------------------------------------------------
 int main (int argc, char **argv)
 {
@@ -205,10 +214,14 @@ int main (int argc, char **argv)
           basename = g_strdup ("bellepoule");
         }
 
-        root_dir  = g_build_filename (binary_dir, "..", NULL);
 #ifdef OSX
+        root_dir  = g_build_filename (binary_dir, "..", "Resources", NULL);
         share_dir = g_build_filename (binary_dir, "..", "Resources", "share", basename, NULL);
+        g_setenv ("GTK_PATH",
+                  root_dir,
+                  TRUE);
 #else
+        root_dir  = g_build_filename (binary_dir, "..", NULL);
         share_dir = g_build_filename (binary_dir, "..", "share", basename, NULL);
 #endif
         g_free (basename);
@@ -228,7 +241,6 @@ int main (int argc, char **argv)
 
     {
       gtk_init (&argc, &argv);
-
       g_type_class_unref (g_type_class_ref (GTK_TYPE_IMAGE_MENU_ITEM));
       g_object_set (gtk_settings_get_default (), "gtk-menu-images",   TRUE, NULL);
       g_object_set (gtk_settings_get_default (), "gtk-button-images", TRUE, NULL);
@@ -273,6 +285,30 @@ int main (int argc, char **argv)
 
         g_free (translation_path);
       }
+
+#ifdef OSX
+      {
+        gchar *gtk_locale_path = g_build_filename (root_dir, "share", "locale", NULL);
+        //gchar *gtk_locale_path = g_strdup ("/home/yannick/Project/PPA/bellepoule/bellepoule_4.35/bellepoule.app/Contents/Resources/share/locale");
+
+        bindtextdomain ("gtk20r", gtk_locale_path);
+        bind_textdomain_codeset ("gtk20r", "UTF-8");
+
+        g_free (gtk_locale_path);
+      }
+
+      {
+        GtkStockItem item;
+
+        gtk_stock_lookup (GTK_STOCK_ABOUT,
+                          &item);
+
+        gtk_stock_set_translate_func ("gtk20",
+                                      (GtkTranslateFunc) GetRelocatedLocale,
+                                      (gpointer) "gtk20r",
+                                      NULL);
+      }
+#endif
 
       textdomain ("BellePoule");
     }
