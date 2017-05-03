@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 14
+V            = 21
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -134,6 +134,7 @@ LDFLAGS += $(shell $(PKG_CONFIG) --libs $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 
 
 ifeq ($(UBUNTU), osx)
 LDFLAGS += -headerpad_max_install_names
+LDFLAGS += -framework CoreFoundation
 else ifeq ($(OUTPUT), Release)
 LDFLAGS += -s
 endif
@@ -230,6 +231,7 @@ prepare_osx:
 	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)
 	sed -i 's/__VERSION__/$(subst $\",,$(LONG_VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
 	cp $(OSX_CROSS)/../relocated/*.dylib $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Frameworks
+	cp $(OSX_CROSS)/../loaders/*.so $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/lib/gdk-pixbuf-2.0/2.10.0/loaders
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
 	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES

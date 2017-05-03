@@ -27,7 +27,12 @@
 #include <shellapi.h>
 #endif
 
+#ifdef OSX
+#include "CoreFoundation/CoreFoundation.h"
+#endif
+
 #include <gtk/gtk.h>
+#include <glib/gstdio.h>
 #include "locale"
 
 #include "util/attribute.hpp"
@@ -192,12 +197,40 @@ int main (int argc, char **argv)
     {
       gchar *binary_dir;
 
+#ifndef OSX
       {
         gchar *program = g_find_program_in_path (argv[0]);
 
         binary_dir = g_path_get_dirname (program);
         g_free (program);
       }
+#else
+      {
+        //CFURLRef    absolute_url = CFURLCopyAbsoluteURL (url);
+        CFBundleRef  bundle      = CFBundleGetMainBundle ();
+        CFURLRef     url         = CFBundleCopyBundleURL (bundle);
+        CFStringRef  string_path = CFURLCopyFileSystemPath (url, kCFURLPOSIXPathStyle);
+        gchar       *bundle_dir;
+
+        {
+          CFIndex len = CFStringGetMaximumSizeForEncoding (CFStringGetLength (string_path),
+                                                           kCFStringEncodingUTF8) + 1;
+
+          bundle_dir = g_new0 (gchar, len);
+
+          CFStringGetCString (string_path,
+                              bundle_dir,
+                              len,
+                              kCFStringEncodingUTF8);
+        }
+
+        binary_dir = g_build_filename (bundle_dir, "Contents", "MacOS", NULL);
+
+        g_free (bundle_dir);
+        CFRelease (string_path);
+        CFRelease (url);
+      }
+#endif
 
 #ifdef DEBUG
       g_log_set_default_handler (LogHandler,
@@ -217,6 +250,25 @@ int main (int argc, char **argv)
 #ifdef OSX
         root_dir  = g_build_filename (binary_dir, "..", "Resources", NULL);
         share_dir = g_build_filename (binary_dir, "..", "Resources", "share", basename, NULL);
+
+        {
+          gchar *pixbuf_loaders = g_build_filename (root_dir, "etc", "gtk-2.0", "gdk-pixbuf.loaders", NULL);
+          gchar *xdg_path       = g_build_filename (root_dir, "share", NULL);
+
+          g_setenv ("GDK_PIXBUF_MODULE_FILE",
+                    pixbuf_loaders,
+                    TRUE);
+
+          g_setenv ("XDG_DATA_DIRS",
+                    xdg_path,
+                    TRUE);
+
+          g_chdir (binary_dir);
+
+          g_free (pixbuf_loaders);
+          g_free (xdg_path);
+        }
+
         g_setenv ("GTK_PATH",
                   root_dir,
                   TRUE);
@@ -241,6 +293,7 @@ int main (int argc, char **argv)
 
     {
       gtk_init (&argc, &argv);
+
       g_type_class_unref (g_type_class_ref (GTK_TYPE_IMAGE_MENU_ITEM));
       g_object_set (gtk_settings_get_default (), "gtk-menu-images",   TRUE, NULL);
       g_object_set (gtk_settings_get_default (), "gtk-button-images", TRUE, NULL);
@@ -256,8 +309,6 @@ int main (int argc, char **argv)
 
       {
         gchar *user_language = Tournament::GetUserLanguage ();
-
-        setlocale (LC_ALL, "");
 
         if (user_language)
         {
@@ -289,7 +340,6 @@ int main (int argc, char **argv)
 #ifdef OSX
       {
         gchar *gtk_locale_path = g_build_filename (root_dir, "share", "locale", NULL);
-        //gchar *gtk_locale_path = g_strdup ("/home/yannick/Project/PPA/bellepoule/bellepoule_4.35/bellepoule.app/Contents/Resources/share/locale");
 
         bindtextdomain ("gtk20r", gtk_locale_path);
         bind_textdomain_codeset ("gtk20r", "UTF-8");
@@ -300,6 +350,7 @@ int main (int argc, char **argv)
       {
         GtkStockItem item;
 
+        // Force the creation of the stock hash table (workaround)
         gtk_stock_lookup (GTK_STOCK_ABOUT,
                           &item);
 
@@ -307,6 +358,16 @@ int main (int argc, char **argv)
                                       (GtkTranslateFunc) GetRelocatedLocale,
                                       (gpointer) "gtk20r",
                                       NULL);
+      }
+
+      {
+        gchar        *gtk_icons_path = g_build_filename (root_dir, "share", "icons", NULL);
+        GtkIconTheme *icon_theme     = gtk_icon_theme_get_default ();
+
+        gtk_icon_theme_prepend_search_path (icon_theme,
+                                            gtk_icons_path);
+
+        g_free (gtk_icons_path);
       }
 #endif
 

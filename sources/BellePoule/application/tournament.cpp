@@ -1134,11 +1134,16 @@ gchar *Tournament::GetUserLanguage ()
 
   if (language == NULL)
   {
-    language = g_ascii_strdown (setlocale (LC_ALL, NULL), -1);
+    language = g_ascii_strdown (setlocale (LC_MESSAGES, NULL), -1);
 
-    if (language && (strlen (language) >= 2))
+    if (language)
     {
-      language[2] = '\0';
+      char *separator = strchr (language, '_');
+
+      if (separator)
+      {
+        *separator = '\0';
+      }
     }
   }
 
