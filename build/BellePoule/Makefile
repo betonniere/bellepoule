@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 21
+V            = 25
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -199,7 +199,7 @@ build_staging     = build_windows
 publish_staging   = publish_windows
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 else ifeq ($(UBUNTU), archlinux)
-prepare_arch      = prepare_arch
+prepare_linux     = prepare_arch
 build_staging     = build_arch
 publish_staging   = publish_arch
 else ifeq ($(UBUNTU), osx)
@@ -211,7 +211,7 @@ publish_staging   = publish_osx
 EXAMPLES          = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/resources
 else
-prepare_ubuntu    = prepare_ubuntu
+prepare_linux     = prepare_ubuntu
 prepare_www       = prepare_www
 prepare_examples  = prepare_examples
 prepare_resources = prepare_resources
@@ -220,8 +220,13 @@ publish_staging   = publish_ubuntu
 EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
+ifeq ($(UBUNTU), fedora)
+prepare_linux     = prepare_fedora
+build_staging     = build_fedora
+publish_staging   = publish_fedora
+endif
 
-package: prepare_staging $(prepare_arch) $(prepare_ubuntu) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
+package: prepare_staging $(prepare_linux) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
 	rm -rf `find $(PACKAGE) -name "*~*"`
 	rm -rf `find $(PACKAGE) -name "*.swp"`
 	rm -rf `find $(PACKAGE) -name ".*.swp"`
@@ -268,6 +273,11 @@ prepare_osx:
 prepare_arch:
 	git clone --quiet git+ssh://aur@aur.archlinux.org/$(PRODUCT).git $(PACKAGE)/$(RELEASE)/arch
 	cp -rf arch/* $(PACKAGE)/$(RELEASE)/arch
+
+prepare_fedora: prepare_debian prepare_desktop
+	cp -rf rpm $(PACKAGE)/$(RELEASE)
+	sed -i 's/__PRODUCT__/$(subst $\",,$(PRODUCT))/g' $(PACKAGE)/$(RELEASE)/rpm/$(PRODUCT).spec
+	sed -i 's/__VERSION__/$(subst $\",,$(VERSION))/g' $(PACKAGE)/$(RELEASE)/rpm/$(PRODUCT).spec
 
 prepare_ubuntu: prepare_debian prepare_changelog prepare_control prepare_rules prepare_copyright prepare_desktop
 
@@ -401,6 +411,16 @@ publish_ubuntu:
 	debuild -S -sa -k`gpg -K | grep "sec " | sed 's/.*\///' | sed 's/ .*//'`
 	dput ppa:betonniere/bellepoule ../$(PRODUCT)*_source.changes
 
+build_fedora:
+	cd .. && tar cf $(PRODUCT)_$(VERSION).tar.gz --exclude="$(PRODUCT)_$(VERSION).tar.gz" .
+	mv ../$(PRODUCT)_$(VERSION).tar.gz $(HOME)/rpmbuild/SOURCES
+	cp rpm/$(PRODUCT).spec $(HOME)/rpmbuild/SPECS
+	cd $(HOME)/rpmbuild/SPECS && rpmbuild -ba $(PRODUCT).spec
+	cp $(HOME)/rpmbuild/RPMS/x86_64/$(PRODUCT)-$(VERSION)-1.fc25.x86_64.rpm .
+
+publish_fedora:
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)-$(VERSION)-1.fc25.x86_64.rpm; quit"
+
 build_arch:
 	python arch/make_archlinux.py
 	git -C arch add .
@@ -433,6 +453,7 @@ install:
 		do \
 		install --mode=644 $$file '$(DESTDIR)/usr/share/$(PRODUCT)/'$$file ;\
 		done
+install_lighttpd:
 	#Lighttpd
 	mkdir -p $(DESTDIR)/etc/lighttpd/conf-available
 	install --mode=644 99-$(PRODUCT).conf '$(DESTDIR)/etc/lighttpd/conf-available/'99-$(PRODUCT).conf ;
@@ -469,6 +490,13 @@ help: vars
 	@echo "cd $(PACKAGE)/$(RELEASE)"
 	@echo "make -s UBUNTU=windows build"
 	@echo "make -s UBUNTU=windows publish"
+	@echo ""
+	@echo "\033[1;41m**** Fedora ****\033[0m"
+	@echo "make -s UBUNTU=fedora V=$(V) package"
+	@echo ""
+	@echo "cd $(PACKAGE)/$(RELEASE)"
+	@echo "make -s UBUNTU=fedora V=$(V) build"
+	@echo "make -s UBUNTU=fedora V=$(V) publish"
 	@echo ""
 	@echo "\033[1;45m**** MacOs ****\033[0m"
 	@echo "make -s UBUNTU=osx V=$(V) package"
