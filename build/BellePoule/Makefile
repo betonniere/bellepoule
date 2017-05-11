@@ -416,10 +416,10 @@ build_fedora:
 	mv ../$(PRODUCT)_$(VERSION).tar.gz $(HOME)/rpmbuild/SOURCES
 	cp rpm/$(PRODUCT).spec $(HOME)/rpmbuild/SPECS
 	cd $(HOME)/rpmbuild/SPECS && rpmbuild -ba $(PRODUCT).spec
-	cp $(HOME)/rpmbuild/RPMS/x86_64/$(PRODUCT)-$(VERSION)-1.fc25.x86_64.rpm .
+	cp $(HOME)/rpmbuild/SRPMS/$(PRODUCT)-$(VERSION)-1.fc25.src.rpm .
 
 publish_fedora:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)-$(VERSION)-1.fc25.x86_64.rpm; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)-$(VERSION)-1.fc25.src.rpm; quit"
 
 build_arch:
 	python arch/make_archlinux.py
