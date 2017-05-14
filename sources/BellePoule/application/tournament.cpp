@@ -1059,7 +1059,7 @@ void Tournament::EnumerateLanguages ()
       {
         original_env = g_strdup (env);
         gtk_menu_item_set_label (GTK_MENU_ITEM (_glade->GetWidget ("locale_menuitem")),
-                                 env);
+                                 original_env);
       }
 
       for (guint l = 0; lines[l] && lines[l][0]; l++)
@@ -1090,7 +1090,7 @@ void Tournament::EnumerateLanguages ()
           g_signal_connect (item, "toggled",
                             G_CALLBACK (OnLocaleToggled), (void *)
                             g_strdup (tokens[0]));
-          if (env && strcmp (env, tokens[0]) == 0)
+          if (g_strcmp0 (original_env, tokens[0]) == 0)
           {
             gtk_menu_item_set_label (GTK_MENU_ITEM (_glade->GetWidget ("locale_menuitem")),
                                      tokens[0]);

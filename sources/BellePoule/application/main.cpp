@@ -28,6 +28,7 @@
 #endif
 
 #ifdef OSX
+#include <execinfo.h>
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
@@ -157,6 +158,17 @@ static void LogHandler (const gchar    *log_domain,
     }
     break;
   }
+#ifdef OSX
+  void  *callstack[128];
+  int    frames         = backtrace(callstack, 128);
+  char **strs           = backtrace_symbols(callstack, frames);
+
+  for (int i = 0; i < frames; ++i)
+  {
+    printf("callstack: %s\n", strs[i]);
+  }
+  free (strs);
+#endif
 }
 #endif
 
@@ -272,6 +284,30 @@ int main (int argc, char **argv)
         g_setenv ("GTK_PATH",
                   root_dir,
                   TRUE);
+
+        {
+          CFLocaleRef  locale_ref = CFLocaleCopyCurrent ();
+          CFStringRef  locale_str = CFLocaleGetIdentifier (locale_ref);
+          CFIndex      len;
+          gchar       *locale_utf8;
+
+          len = CFStringGetMaximumSizeForEncoding (CFStringGetLength (locale_str),
+                                                   kCFStringEncodingUTF8) + 1;
+
+          locale_utf8 = g_new0 (gchar, len);
+
+          if (CFStringGetCString (locale_str,
+                                  locale_utf8,
+                                  len,
+                                  kCFStringEncodingUTF8))
+          {
+            setlocale (LC_MESSAGES, locale_utf8);
+          }
+
+          g_free (locale_utf8);
+          CFRelease (locale_str);
+          CFRelease (locale_ref);
+        }
 #else
         root_dir  = g_build_filename (binary_dir, "..", NULL);
         share_dir = g_build_filename (binary_dir, "..", "share", basename, NULL);
