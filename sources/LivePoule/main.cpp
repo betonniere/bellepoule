@@ -105,7 +105,8 @@ int main (int argc, char **argv)
     //Object::Track ("Player");
 
     {
-      Object::SetProgramPath (install_dirname);
+      Object::SetProgramPaths (install_dirname,
+                               install_dirname);
 
       {
         gchar *translation_path = g_build_filename (install_dirname, "resources", "countries", "translations", NULL);
@@ -131,7 +132,7 @@ int main (int argc, char **argv)
     g_free (install_dirname);
   }
 
-  WifiCode::SetPort (35832);
+  WifiCode::SetIpPort (35832);
 
   Gpio::Init ();
 

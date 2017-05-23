@@ -17,8 +17,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "util/player.hpp"
-
 #include "attribute.hpp"
 
 #include "module.hpp"

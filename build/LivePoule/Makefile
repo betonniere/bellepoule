@@ -4,6 +4,7 @@ CC = arm-linux-gnueabihf-gcc
 
 CFLAGS  =
 CFLAGS += -DWIRING_PI
+CFLAGS += -DLIVE_POOL
 CFLAGS += -Wshadow
 CFLAGS += -Winit-self
 CFLAGS += -Wredundant-decls
@@ -14,7 +15,7 @@ CFLAGS += -Wmissing-include-dirs
 CFLAGS += -Wswitch-enum
 CFLAGS += -Wswitch-default
 CFLAGS += -pedantic
-CFLAGS += -std=c++98
+CFLAGS += -std=c++0x
 CFLAGS += -Wextra
 CFLAGS += -Wall
 CFLAGS += -Wno-int-to-pointer-cast
@@ -23,6 +24,7 @@ CFLAGS += -Wno-unused-parameter
 CFLAGS += -Wno-shadow
 CFLAGS += -Wno-vla
 CFLAGS += -Wno-variadic-macros
+CFLAGS += -Wno-deprecated-declarations
 CFLAGS += $(shell pkg-config --cflags gtk+-3.0 libxml-2.0 libcurl libmicrohttpd libqrencode libssl)
 CFLAGS += -I../../sources/common
 CFLAGS += -I../../sources/LivePoule
@@ -32,20 +34,27 @@ LDFLAGS += $(shell pkg-config --libs gtk+-3.0 libxml-2.0 libcurl libmicrohttpd l
 LDFLAGS += -lwiringPi
 LDFLAGS += -rdynamic
 
+RESOURCES = ../../resources
+EXAMPLE   = ../../Exemples
+
 SRC   = $(wildcard ../../sources/common/*/*.cpp)
 SRC  += $(wildcard ../../sources/LivePoule/*.cpp)
 SRC  := $(filter-out ../../sources/common/util/canvas_module.cpp, $(SRC))
 SRC  := $(filter-out ../../sources/common/util/drop_zone.cpp, $(SRC))
 SRC  := $(filter-out ../../sources/common/util/canvas.cpp, $(SRC))
-SRC  := $(filter-out ../../sources/common/util/tinyxml2.cpp, $(SRC))
+SRC  := $(filter-out ../../sources/common/util/player.cpp, $(SRC))
+SRC  := $(filter-out ../../sources/common/network/web_server.cpp, $(SRC))
+SRC  := $(filter-out ../../sources/common/network/greg_uploader.cpp, $(SRC))
 OBJ   = $(SRC:.cpp=.o)
+HPP   = $(SRC:.cpp=.hpp)
+HPP  := $(filter-out ../../sources/LivePoule/main.hpp, $(HPP))
 #OBJ = $(subst sources,$(TARGET),$(SRC:.cpp=.o))
 
 ##
 ## Compilation section
 ##
-all: $(EXEC)
-	cp $(EXEC) ~/bin
+all: extract $(EXEC)
+	mv $(EXEC) /home/pi/livepoule/bin
 
 $(EXEC): $(OBJ)
 	@echo "\033[1;36m" $< "\033[0m"
@@ -61,3 +70,17 @@ sync:
 clean:
 	rm $(OBJ)
 	rm $(EXEC)
+
+extract:
+	cd ../..; tar xzf lp.tar.gz; cd -
+
+push_share:
+	@tar czf share.tar.gz $(EXAMPLE) $(RESOURCES)
+	scp share.tar.gz pi@192.168.0.13:/home/pi/livepoule/share/livepoule
+	rm share.tar.gz
+
+push_src:
+	@tar czf lp.tar.gz $(SRC) $(HPP)
+	scp lp.tar.gz pi@192.168.0.13:/home/pi/livepoule/build
+	scp Makefile  pi@192.168.0.13:/home/pi/livepoule/build/build/LivePoule
+	rm lp.tar.gz
