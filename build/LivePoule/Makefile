@@ -53,8 +53,14 @@ HPP  := $(filter-out ../../sources/LivePoule/main.hpp, $(HPP))
 ##
 ## Compilation section
 ##
-all: extract $(EXEC)
-	mv $(EXEC) /home/pi/livepoule/bin
+all: $(EXEC)
+
+install:
+	mkdir -p $(HOME)/livepoule/bin
+	mv $(EXEC) $(HOME)/livepoule/bin
+	mkdir -p $(HOME)/livepoule/share/livepoule
+	cp -r ../../Exemples $(HOME)/livepoule/share/livepoule
+	cp -r ../../resources $(HOME)/livepoule/share/livepoule
 
 $(EXEC): $(OBJ)
 	@echo "\033[1;36m" $< "\033[0m"
