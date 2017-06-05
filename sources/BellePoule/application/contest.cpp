@@ -1608,7 +1608,7 @@ void Contest::AttachTo (GtkNotebook *to)
 // --------------------------------------------------------------------------------
 void Contest::Publish ()
 {
-  if (_tournament && (_schedule->ScoreStuffingIsAllowed () == FALSE))
+  if (_tournament)
   {
     Net::Uploader *uploader = _tournament->GetFtpUpLoader ();
 
