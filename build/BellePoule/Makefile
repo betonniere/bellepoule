@@ -205,7 +205,7 @@ publish_staging   = publish_arch
 else ifeq ($(UBUNTU), osx)
 prepare_osx       = prepare_osx
 prepare_examples  = prepare_examples
-prepare_resources = prepare_resources
+prepare_resources = prepare_osx_resources
 build_staging     = build_osx
 publish_staging   = publish_osx
 EXAMPLES          = $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/$(PRODUCT)/Exemples
@@ -237,6 +237,7 @@ prepare_osx:
 	sed -i 's/__VERSION__/$(subst $\",,$(LONG_VERSION))/' $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Info.plist
 	cp $(OSX_CROSS)/../relocated/*.dylib $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Frameworks
 	cp $(OSX_CROSS)/../loaders/*.so $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/lib/gdk-pixbuf-2.0/2.10.0/loaders
+	cp $(OSX_CROSS)/../printbackends/*.so $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/lib/gtk-2.0/2.10.0/printbackends
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES
 	cp $(OSX_CROSS)/share/locale/fr/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/fr/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/nl/LC_MESSAGES
@@ -311,6 +312,9 @@ prepare_windows_resources:
 	mkdir -p $(RESOURCES)
 	cp -f ../../resources/exe.ico $(RESOURCES)
 	ln -s $(MINGW)/bin/*dll $(PACKAGE)/$(RELEASE)
+
+prepare_osx_resources: prepare_resources
+	cp -f ../../resources/gtkrc.osx $(RESOURCES)/gtkrc
 
 prepare_resources:
 	mkdir -p $(RESOURCES)/translations
