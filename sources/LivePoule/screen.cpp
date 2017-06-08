@@ -259,8 +259,6 @@ void Screen::ToggleWifiCode ()
 
     if (gtk_widget_get_visible (spinner) == FALSE)
     {
-      GtkWidget *spinner = _glade->GetWidget ("spinner");
-
       gtk_widget_set_visible (spinner, TRUE);
       _wpa->ConfigureNetwork ((GSourceFunc) OnNetworkConfigured,
                               this);
