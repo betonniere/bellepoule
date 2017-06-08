@@ -284,6 +284,9 @@ int main (int argc, char **argv)
         g_setenv ("GTK_PATH",
                   root_dir,
                   TRUE);
+        g_setenv ("GTK_EXE_PREFIX",
+                  root_dir,
+                  TRUE);
 
         {
           CFLocaleRef  locale_ref = CFLocaleCopyCurrent ();
