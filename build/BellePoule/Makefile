@@ -19,7 +19,7 @@ endif
 
 PRODUCT      = bellepoule
 OUTPUT       = Release
-V            = 3
+V            = 1
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
