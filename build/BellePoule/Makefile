@@ -67,7 +67,7 @@ endif
 #----------------------------------------------------
 CFLAGS  =
 CFLAGS += -pedantic
-CFLAGS += -std=c++11
+CFLAGS += -std=c++0x
 CFLAGS += -DGTK_DISABLE_SINGLE_INCLUDES
 CFLAGS += -DGDK_PIXBUF_DISABLE_SINGLE_INCLUDES
 CFLAGS += -DGSEAL_ENABLE
@@ -220,10 +220,14 @@ publish_staging   = publish_ubuntu
 EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
+
+install_lighttpd  = install_lighttpd
+
 ifeq ($(UBUNTU), fedora)
 prepare_linux     = prepare_fedora
 build_staging     = build_fedora
 publish_staging   = publish_fedora
+install_lighttpd  = 
 endif
 
 package: prepare_staging $(prepare_linux) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
@@ -394,7 +398,7 @@ build_windows: all
 	env WINEPREFIX="$(HOME)/.wine" wine C:\\windows\\command\\start.exe /Unix $(HOME)/.wine/dosdevices/c:/users/Public/Start\ Menu/Programs/Inno\ Setup\ 5/Inno\ Setup\ Compiler.lnk
 
 publish_windows:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/Output/setup$(VERSION_MAJOR)_$(VERSION_MINOR)$(VERSION_MATURITY).exe; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule ~/Project/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/setup$(VERSION_MAJOR)_$(VERSION_MINOR)$(VERSION_MATURITY).exe; quit"
 
 build_osx: all
 	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
@@ -438,7 +442,7 @@ publish_arch:
 #----------------------------------------------------
 .PHONY: install clean_sources
 
-install:
+install: $(install_lighttpd)
 	mkdir -p $(DESTDIR)/usr/bin
 	mkdir -p $(DESTDIR)/usr/lib/$(PRODUCT)
 	install $(OUTPUT)/$(PRODUCT) $(DESTDIR)/usr/bin/$(PRODUCT)
@@ -499,7 +503,7 @@ help: vars
 	@echo "make -s UBUNTU=fedora V=$(V) package"
 	@echo ""
 	@echo "cd $(PACKAGE)/$(RELEASE)"
-	@echo "make -s UBUNTU=fedora V=$(V) build"
+	@echo "make -s UBUNTU=fedora V=$(V) build (VirtualBox)"
 	@echo "make -s UBUNTU=fedora V=$(V) publish"
 	@echo ""
 	@echo "\033[1;45m**** MacOs ****\033[0m"
