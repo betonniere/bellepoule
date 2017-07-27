@@ -1,7 +1,7 @@
 pkgbase = __APPLICATION__
 	pkgdesc = Fencing tournament management software
 	pkgver = __MAJOR__.__MINOR__
-	pkgrel = 1
+	pkgrel = __V__
 	url = http://betton.escrime.free.fr/fencing-tournament-software/en/bellepoule/index.html
 	arch = i686
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = __APPLICATION__
 	depends = lighttpd
 	depends = php-cgi
 	depends = gksu
-	source = https://launchpad.net/~betonniere/+archive/ubuntu/__APPLICATION__/+files/bellepoule___MAJOR__.__MINOR__ubuntu1~xenial1.tar.gz
+	source = https://launchpad.net/~betonniere/+archive/ubuntu/__APPLICATION__/+files/bellepoule___MAJOR__.__MINOR__ubuntu1~xenial__V__.tar.gz
 	sha256sums = __SHA256__
 
 pkgname = __APPLICATION__

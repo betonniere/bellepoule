@@ -8,8 +8,9 @@ launchpad   = 'https://launchpad.net/~betonniere/+archive/ubuntu/'
 application = 'bellepoule'
 major       = None
 minor       = None
-ubuntu      = 'ubuntu1~xenial1'
+ubuntu      = 'ubuntu1~xenial'
 sha256      = None
+v           = None
 
 # --------------------------------
 def generate (tpl, out):
@@ -19,21 +20,11 @@ def generate (tpl, out):
         content = content.replace ('__MAJOR__',       major)
         content = content.replace ('__MINOR__',       minor)
         content = content.replace ('__SHA256__',      sha256)
+        content = content.replace ('__V__',           v)
 
         with open (out, 'w') as output:
             output.write (content)
             output.close ()
-
-# --------------------------------
-def get_version (tag):
-    with open ('../sources/BellePoule/application/version.h', 'r') as version_file:
-        content = version_file.read ()
-        line = re.search (r'#define ' +tag + ' .*', content)
-        if line:
-            segments = line.group(0).split ()
-            return segments[2].replace ('"', '')
-
-    return None
 
 # --------------------------------
 def get_sha256 ():
@@ -46,6 +37,7 @@ def get_sha256 ():
     dsc_uri += '.'
     dsc_uri += minor
     dsc_uri += ubuntu
+    dsc_uri += v
     dsc_uri += '.dsc'
 
     ubuntu_dsc = requests.get (dsc_uri)
@@ -64,9 +56,11 @@ if __name__ == '__main__':
     else:
         os.chdir (os.path.dirname (os.path.realpath (__file__)))
 
-    major  = get_version ("VERSION")
-    minor  = get_version ("VERSION_REVISION")
-    sha256 = get_sha256  ()
+    if len (sys.argv) is 4:
+        major  = sys.argv[1]
+        minor  = sys.argv[2]
+        v      = sys.argv[3]
+        sha256 = get_sha256  ()
 
-    generate ('SRCINFO.tpl',  '.SRCINFO')
-    generate ('PKGBUILD.tpl', 'PKGBUILD')
+        generate ('SRCINFO.tpl',  '.SRCINFO')
+        generate ('PKGBUILD.tpl', 'PKGBUILD')

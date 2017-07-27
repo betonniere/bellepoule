@@ -430,7 +430,7 @@ publish_fedora:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule $(PRODUCT)-$(VERSION)-1.fc25.src.rpm; quit"
 
 build_arch:
-	python arch/make_archlinux.py
+	python arch/make_archlinux.py $(VERSION_MAJOR) $(VERSION_MINOR) $(V)
 	git -C arch add .
 	git -C arch commit --quiet -m "$(VERSION)-$(STEP)"
 
