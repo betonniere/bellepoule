@@ -10,7 +10,7 @@
 [Setup]
 AppName=BellePoule
 AppVerName=BellePoule version {#VERSION}.{#VERSION_REVISION}{#VERSION_MATURITY}
-OutputBaseFilename=setup{#VERSION}_{#VERSION_REVISION}{#VERSION_MATURITY}
+OutputBaseFilename=bellepoule-{#VERSION}-{#VERSION_REVISION}-win
 AppPublisher=betton.escrime
 AppPublisherURL=http://betton.escrime.free.fr/
 AppSupportURL=http://betton.escrime.free.fr/
