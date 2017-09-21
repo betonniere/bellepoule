@@ -29,8 +29,7 @@ namespace Net
     private:
       virtual ~StatusesUpdate ();
 
-      const gchar *GetURL ();
-
-      void ParseResponse (const gchar *response);
+      void ParseResponse (GHashTable  *header,
+                          const gchar *body);
   };
 }
