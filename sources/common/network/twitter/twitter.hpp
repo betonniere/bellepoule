@@ -27,6 +27,11 @@ namespace Oauth
 
 namespace Net
 {
+  namespace V1
+  {
+    class Request;
+  }
+
   class Advertiser;
 
   class Twitter : public Advertiser
@@ -41,7 +46,7 @@ namespace Net
 
       void SwitchOn ();
 
-      void OnServerResponse (Oauth::HttpRequest *request);
+      void OnServerResponse (Oauth::V1::Request *request);
 
       gboolean OnRedirect (WebKitNetworkRequest    *request,
                            WebKitWebPolicyDecision *policy_decision);
