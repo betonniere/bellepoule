@@ -37,7 +37,7 @@ namespace Oauth
         virtual void ParseResponse (GHashTable  *header,
                                     const gchar *body);
 
-        virtual gchar *GetHeader ();
+        virtual struct curl_slist *GetHeader ();
 
       protected:
         ~Request ();

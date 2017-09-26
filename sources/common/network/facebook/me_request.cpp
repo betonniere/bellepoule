@@ -15,18 +15,19 @@
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "oauth/session.hpp"
+#include "session.hpp"
 #include "me_request.hpp"
 
 namespace Net
 {
   // --------------------------------------------------------------------------------
-  MeRequest::MeRequest (Oauth::Session *session,
-                        const gchar    *user_id)
+  MeRequest::MeRequest (Oauth::Session *session)
     : Object ("Facebook::MeRequest"),
-    Request (session, user_id, GET)
+    Oauth::V2::Request (session, "user_id", GET)
   {
-    AddParameterField ("access_token",
-                       session->GetToken ());
+    Session *facebook_session = dynamic_cast <Session *> (_session);
+
+    SetSignature (facebook_session->GetUserId ());
   }
 
   // --------------------------------------------------------------------------------

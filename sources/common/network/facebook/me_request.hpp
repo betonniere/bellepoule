@@ -16,15 +16,14 @@
 
 #pragma once
 
-#include "oauth/request.hpp"
+#include "oauth/v2_request.hpp"
 
 namespace Net
 {
-  class MeRequest : public Oauth::Request
+  class MeRequest : public Oauth::V2::Request
   {
     public:
-      MeRequest (Oauth::Session *session,
-                 const gchar    *user_id);
+      MeRequest (Oauth::Session *session);
 
     private:
       virtual ~MeRequest ();
