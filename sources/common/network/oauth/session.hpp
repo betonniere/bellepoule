@@ -44,6 +44,14 @@ namespace Oauth
 
       const gchar *GetToken ();
 
+      void SetAccountId (const gchar *id);
+
+      const gchar *GetAccountId ();
+
+      void SetAuthorizationPage (const gchar *id);
+
+      const gchar *GetAuthorizationPage ();
+
     protected:
       virtual ~Session ();
 
@@ -53,5 +61,7 @@ namespace Oauth
       gchar *_consumer_secret;
       gchar *_token;
       gchar *_api_uri;
+      gchar *_account_id;
+      gchar *_authorization_page;
   };
 }

@@ -14,6 +14,7 @@
 //   You should have received a copy of the GNU General Public License
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
+#include "oauth/session.hpp"
 #include "verify_credentials_request.hpp"
 
 namespace Net
@@ -23,13 +24,11 @@ namespace Net
     : Object ("Twitter::VerifyCredentials"),
       Oauth::V1::Request (session, "1.1/account/verify_credentials.json", GET)
   {
-    _twitter_account = NULL;
   }
 
   // --------------------------------------------------------------------------------
   VerifyCredentials::~VerifyCredentials ()
   {
-    g_free (_twitter_account);
   }
 
   // --------------------------------------------------------------------------------
@@ -48,7 +47,10 @@ namespace Net
 
         if (name && screen_name)
         {
-          _twitter_account = g_strdup_printf ("%s@%s", name, screen_name);
+          gchar *id = g_strdup_printf ("%s@%s", name, screen_name);
+
+          _session->SetAccountId (id);
+          g_free (id);
         }
 
         g_free (screen_name);

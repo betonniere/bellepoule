@@ -38,11 +38,14 @@ namespace Net
 
       void PublishMessage (const gchar *message);
 
-      void SwitchOn ();
+      gboolean HandleRequestResponse (Oauth::Request *request);
 
-      void OnServerResponse (Oauth::Request *request);
+      void CheckAuthorization ();
+
+      void ClaimForAuthorization ();
 
       gboolean OnRedirect (WebKitNetworkRequest    *request,
                            WebKitWebPolicyDecision *policy_decision);
+
   };
 }
