@@ -35,8 +35,8 @@ class Book : public Object
                GtkPrintContext   *context);
 
   private:
-    guint   _page_count;
-    GSList *_chapters;
+    guint  _page_count;
+    GList *_chapters;
 
     virtual ~Book ();
 };
