@@ -36,9 +36,12 @@ namespace Net
 
       const gchar *GetAddress ();
 
+      guint GetPort ();
+
     private:
       gchar           *_role;
       gchar           *_address;
+      guint            _port;
       MessageUploader *_uploader;
 
       ~Partner ();
