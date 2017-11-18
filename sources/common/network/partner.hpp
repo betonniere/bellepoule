@@ -28,11 +28,15 @@ namespace Net
     public:
       Partner (Message *message);
 
+      void SetPassPhrase256 (const gchar *passphrase256);
+
       void SendMessage (Message *message);
 
       gboolean Is (Partner *partner);
 
       gboolean HasRole (const gchar *role);
+
+      const gchar *GetRole ();
 
       const gchar *GetAddress ();
 
@@ -43,6 +47,7 @@ namespace Net
       gchar           *_address;
       guint            _port;
       MessageUploader *_uploader;
+      gchar           *_passphrase256;
 
       ~Partner ();
   };
