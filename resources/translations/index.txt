@@ -4,6 +4,7 @@ de;Deutsch
 en;English
 es;Español
 eu;Euskara
+fa;فارسی
 fr;Français
 it;Italiano
 hu;Magyar

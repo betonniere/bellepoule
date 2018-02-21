@@ -131,6 +131,7 @@ Tournament::Tournament (gchar *filename)
     gchar     *translators = g_strdup_printf ("Julien Diaz           (German)\n"
                                               "Tina Schliemann       (German)\n"
                                               "Michael Weber         (German)\n"
+                                              "Franz Lewin Wagner    (German)\n"
                                               "Dom Walden            (English\n"
                                               "Aureliano Martini     (Italian)\n"
                                               "Jihwan Cho            (Korean)\n"
@@ -1059,7 +1060,7 @@ void Tournament::EnumerateLanguages ()
       {
         original_env = g_strdup (env);
         gtk_menu_item_set_label (GTK_MENU_ITEM (_glade->GetWidget ("locale_menuitem")),
-                                 env);
+                                 original_env);
       }
 
       for (guint l = 0; lines[l] && lines[l][0]; l++)
@@ -1090,7 +1091,7 @@ void Tournament::EnumerateLanguages ()
           g_signal_connect (item, "toggled",
                             G_CALLBACK (OnLocaleToggled), (void *)
                             g_strdup (tokens[0]));
-          if (env && strcmp (env, tokens[0]) == 0)
+          if (g_strcmp0 (original_env, tokens[0]) == 0)
           {
             gtk_menu_item_set_label (GTK_MENU_ITEM (_glade->GetWidget ("locale_menuitem")),
                                      tokens[0]);
@@ -1134,11 +1135,16 @@ gchar *Tournament::GetUserLanguage ()
 
   if (language == NULL)
   {
-    language = g_ascii_strdown (setlocale (LC_ALL, NULL), -1);
+    language = g_ascii_strdown (setlocale (LC_MESSAGES, NULL), -1);
 
-    if (language && (strlen (language) >= 2))
+    if (language)
     {
-      language[2] = '\0';
+      char *separator = strchr (language, '_');
+
+      if (separator)
+      {
+        *separator = '\0';
+      }
     }
   }
 

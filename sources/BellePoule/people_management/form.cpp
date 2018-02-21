@@ -66,7 +66,6 @@ namespace People
     page->_visible      = TRUE;
 
     {
-      GtkWidget   *hbox       = gtk_hbox_new (FALSE, 5);
       GSList      *current    = filter->GetAttrList ();
       GtkComboBox *selector_w = NULL;
       GtkWidget   *smartpoule_label = gtk_label_new (gettext ("<b>Smartpoule</b> configuration code"));
@@ -78,32 +77,59 @@ namespace People
 
       gtk_label_set_use_markup (GTK_LABEL (smartpoule_label), TRUE);
 
-      gtk_box_pack_start (GTK_BOX (hbox),
-                          page->_check_vbox,
-                          FALSE,
-                          FALSE,
-                          0);
-      gtk_box_pack_start (GTK_BOX (hbox),
-                          page->_title_vbox,
-                          FALSE,
-                          FALSE,
-                          0);
-      gtk_box_pack_start (GTK_BOX (hbox),
-                          page->_value_vbox,
-                          FALSE,
-                          FALSE,
-                          0);
+      {
+        GtkScrolledWindow *scroll_box = GTK_SCROLLED_WINDOW (gtk_scrolled_window_new (NULL, NULL));
+        GtkWidget         *field_vbox = gtk_hbox_new (FALSE, 0);
+        GtkWidget         *field_hbox = gtk_hbox_new (FALSE, 5);
 
-      gtk_box_pack_start (GTK_BOX (vbox),
-                          hbox,
-                          FALSE,
-                          FALSE,
-                          0);
-      gtk_box_pack_start (GTK_BOX (vbox),
-                           gtk_hseparator_new (),
-                          FALSE,
-                          FALSE,
-                          10);
+        gtk_box_pack_start (GTK_BOX (field_vbox),
+                            field_hbox,
+                            FALSE,
+                            FALSE,
+                            0);
+
+        gtk_box_pack_start (GTK_BOX (field_hbox),
+                            page->_check_vbox,
+                            FALSE,
+                            FALSE,
+                            0);
+        gtk_box_pack_start (GTK_BOX (field_hbox),
+                            page->_title_vbox,
+                            FALSE,
+                            FALSE,
+                            0);
+        gtk_box_pack_start (GTK_BOX (field_hbox),
+                            page->_value_vbox,
+                            FALSE,
+                            FALSE,
+                            0);
+
+        {
+          {
+            GdkDisplay *display = gdk_display_get_default ();
+            GdkScreen  *screen  = gdk_display_get_default_screen (display);
+
+            gtk_widget_set_size_request (GTK_WIDGET (scroll_box),
+                                         -1, MIN (450, gdk_screen_get_height(screen) * 60/100));
+          }
+
+          gtk_scrolled_window_set_shadow_type (scroll_box,
+                                               GTK_SHADOW_IN);
+          gtk_scrolled_window_set_policy (scroll_box,
+                                          GTK_POLICY_NEVER,
+                                          GTK_POLICY_AUTOMATIC);
+
+          gtk_scrolled_window_add_with_viewport (scroll_box,
+                                                 field_vbox);
+        }
+
+        gtk_box_pack_start (GTK_BOX (vbox),
+                            GTK_WIDGET (scroll_box),
+                            FALSE,
+                            FALSE,
+                            0);
+      }
+
       gtk_box_pack_start (GTK_BOX (vbox),
                           GTK_WIDGET (page->_flash_code_image),
                           FALSE,
@@ -434,12 +460,22 @@ namespace People
             {
               if (attr_id)
               {
-                gchar *value     = g_strdup (gtk_entry_get_text (GTK_ENTRY (entry)));
-                gchar *xml_image = attr_desc->GetDiscreteXmlImage (g_strstrip (value));
+                gchar *value = g_strdup (gtk_entry_get_text (GTK_ENTRY (entry)));
 
-                player->SetAttributeValue (attr_id,
-                                           xml_image);
-                g_free (xml_image);
+                g_strstrip (value);
+                if (value[0] || (attr_desc->_uniqueness == AttributeDesc::SINGULAR))
+                {
+                  gchar *xml_image = attr_desc->GetDiscreteXmlImage (value);
+
+                  player->SetAttributeValue (attr_id,
+                                             xml_image);
+                  g_free (xml_image);
+                }
+                else
+                {
+                  player->RemoveAttribute (attr_id);
+                }
+
                 g_free (value);
               }
 
@@ -470,8 +506,16 @@ namespace People
           {
             gchar *value = g_strdup (gtk_entry_get_text (GTK_ENTRY (w)));
 
-            player->SetAttributeValue (attr_id,
-                                       g_strstrip (value));
+            g_strstrip (value);
+            if (value[0] || (attr_desc->_uniqueness == AttributeDesc::SINGULAR))
+            {
+              player->SetAttributeValue (attr_id,
+                                         value);
+            }
+            else
+            {
+              player->RemoveAttribute (attr_id);
+            }
             g_free (value);
           }
 
@@ -611,7 +655,35 @@ namespace People
         attr_id   = Player::AttributeId::Create (attr_desc, _client);
         attr      = player->GetAttribute (attr_id);
 
-        if (attr)
+        if (   (attr == NULL)
+            && (attr_desc->_uniqueness == AttributeDesc::NOT_SINGULAR))
+        {
+          GtkEntry *entry = NULL;
+
+          if (attr_desc->_type == G_TYPE_BOOLEAN)
+          {
+            gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (w),
+                                          FALSE);
+          }
+          else if (attr_desc->HasDiscreteValue ())
+          {
+            if (attr_desc->_free_value_allowed)
+            {
+              entry = GTK_ENTRY (gtk_bin_get_child (GTK_BIN (w)));
+            }
+          }
+          else
+          {
+            entry = GTK_ENTRY (w);
+          }
+
+          if (entry)
+          {
+            gtk_entry_set_text (GTK_ENTRY (entry),
+                                "");
+          }
+        }
+        else if (attr)
         {
           if (attr_desc->_type == G_TYPE_BOOLEAN)
           {

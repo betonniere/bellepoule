@@ -200,7 +200,10 @@ msgstr ""
 msgid "U11"
 msgstr ""
 
-msgid "U14"
+msgid "U13"
+msgstr ""
+
+msgid "U15"
 msgstr ""
 
 msgid "U17"

@@ -44,6 +44,9 @@ Player::Player (const gchar *player_class)
   {
     Player::AttributeId attr_id ("");
 
+    attr_id._name = (gchar *) "name";
+    SetAttributeValue (&attr_id, "???");
+
     attr_id._name = (gchar *) "attending";
     SetAttributeValue (&attr_id, (guint) FALSE);
 
@@ -681,7 +684,12 @@ gchar *Player::GetName ()
   Player::AttributeId  attr_id ("name");
   Attribute           *attr = GetAttribute (&attr_id);
 
-  return attr->GetUserImage (AttributeDesc::LONG_TEXT);
+  if (attr)
+  {
+    return attr->GetUserImage (AttributeDesc::LONG_TEXT);
+  }
+
+  return NULL;
 }
 
 // --------------------------------------------------------------------------------

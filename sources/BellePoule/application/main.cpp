@@ -27,7 +27,13 @@
 #include <shellapi.h>
 #endif
 
+#ifdef OSX
+#include <execinfo.h>
+#include "CoreFoundation/CoreFoundation.h"
+#endif
+
 #include <gtk/gtk.h>
+#include <glib/gstdio.h>
 #include "locale"
 
 #include "util/attribute.hpp"
@@ -152,6 +158,17 @@ static void LogHandler (const gchar    *log_domain,
     }
     break;
   }
+#ifdef OSX
+  void  *callstack[128];
+  int    frames         = backtrace(callstack, 128);
+  char **strs           = backtrace_symbols(callstack, frames);
+
+  for (int i = 0; i < frames; ++i)
+  {
+    printf("callstack: %s\n", strs[i]);
+  }
+  free (strs);
+#endif
 }
 #endif
 
@@ -165,6 +182,15 @@ static gboolean IsCsvReady (AttributeDesc *desc)
           && (g_ascii_strcasecmp (desc->_code_name, "IP") != 0)
           && (g_ascii_strcasecmp (desc->_code_name, "exported")   != 0));
 }
+
+#ifdef OSX
+// --------------------------------------------------------------------------------
+static gchar *GetRelocatedLocale (const gchar *term,
+                                  const gchar *relocated_domain)
+{
+  return (gchar *) g_dpgettext2 (relocated_domain, "Stock label", term);
+}
+#endif
 
 // --------------------------------------------------------------------------------
 int main (int argc, char **argv)
@@ -183,12 +209,40 @@ int main (int argc, char **argv)
     {
       gchar *binary_dir;
 
+#ifndef OSX
       {
         gchar *program = g_find_program_in_path (argv[0]);
 
         binary_dir = g_path_get_dirname (program);
         g_free (program);
       }
+#else
+      {
+        //CFURLRef    absolute_url = CFURLCopyAbsoluteURL (url);
+        CFBundleRef  bundle      = CFBundleGetMainBundle ();
+        CFURLRef     url         = CFBundleCopyBundleURL (bundle);
+        CFStringRef  string_path = CFURLCopyFileSystemPath (url, kCFURLPOSIXPathStyle);
+        gchar       *bundle_dir;
+
+        {
+          CFIndex len = CFStringGetMaximumSizeForEncoding (CFStringGetLength (string_path),
+                                                           kCFStringEncodingUTF8) + 1;
+
+          bundle_dir = g_new0 (gchar, len);
+
+          CFStringGetCString (string_path,
+                              bundle_dir,
+                              len,
+                              kCFStringEncodingUTF8);
+        }
+
+        binary_dir = g_build_filename (bundle_dir, "Contents", "MacOS", NULL);
+
+        g_free (bundle_dir);
+        CFRelease (string_path);
+        CFRelease (url);
+      }
+#endif
 
 #ifdef DEBUG
       g_log_set_default_handler (LogHandler,
@@ -205,8 +259,62 @@ int main (int argc, char **argv)
           basename = g_strdup ("bellepoule");
         }
 
+#ifdef OSX
+        root_dir  = g_build_filename (binary_dir, "..", "Resources", NULL);
+        share_dir = g_build_filename (binary_dir, "..", "Resources", "share", basename, NULL);
+
+        {
+          gchar *pixbuf_loaders = g_build_filename (root_dir, "etc", "gtk-2.0", "gdk-pixbuf.loaders", NULL);
+          gchar *xdg_path       = g_build_filename (root_dir, "share", NULL);
+
+          g_setenv ("GDK_PIXBUF_MODULE_FILE",
+                    pixbuf_loaders,
+                    TRUE);
+
+          g_setenv ("XDG_DATA_DIRS",
+                    xdg_path,
+                    TRUE);
+
+          g_chdir (binary_dir);
+
+          g_free (pixbuf_loaders);
+          g_free (xdg_path);
+        }
+
+        g_setenv ("GTK_PATH",
+                  root_dir,
+                  TRUE);
+        g_setenv ("GTK_EXE_PREFIX",
+                  root_dir,
+                  TRUE);
+
+        {
+          CFLocaleRef  locale_ref = CFLocaleCopyCurrent ();
+          CFStringRef  locale_str = CFLocaleGetIdentifier (locale_ref);
+          CFIndex      len;
+          gchar       *locale_utf8;
+
+          len = CFStringGetMaximumSizeForEncoding (CFStringGetLength (locale_str),
+                                                   kCFStringEncodingUTF8) + 1;
+
+          locale_utf8 = g_new0 (gchar, len);
+
+          if (CFStringGetCString (locale_str,
+                                  locale_utf8,
+                                  len,
+                                  kCFStringEncodingUTF8))
+          {
+            setlocale (LC_MESSAGES, locale_utf8);
+          }
+
+          g_free (locale_utf8);
+          CFRelease (locale_str);
+          CFRelease (locale_ref);
+        }
+#else
         root_dir  = g_build_filename (binary_dir, "..", NULL);
         share_dir = g_build_filename (binary_dir, "..", "share", basename, NULL);
+#endif
         g_free (basename);
       }
 #endif
@@ -241,8 +349,6 @@ int main (int argc, char **argv)
       {
         gchar *user_language = Tournament::GetUserLanguage ();
 
-        setlocale (LC_ALL, "");
-
         if (user_language)
         {
           g_setenv ("LANGUAGE",
@@ -269,6 +375,40 @@ int main (int argc, char **argv)
 
         g_free (translation_path);
       }
+
+#ifdef OSX
+      {
+        gchar *gtk_locale_path = g_build_filename (root_dir, "share", "locale", NULL);
+
+        bindtextdomain ("gtk20r", gtk_locale_path);
+        bind_textdomain_codeset ("gtk20r", "UTF-8");
+
+        g_free (gtk_locale_path);
+      }
+
+      {
+        GtkStockItem item;
+
+        // Force the creation of the stock hash table (workaround)
+        gtk_stock_lookup (GTK_STOCK_ABOUT,
+                          &item);
+
+        gtk_stock_set_translate_func ("gtk20",
+                                      (GtkTranslateFunc) GetRelocatedLocale,
+                                      (gpointer) "gtk20r",
+                                      NULL);
+      }
+
+      {
+        gchar        *gtk_icons_path = g_build_filename (root_dir, "share", "icons", NULL);
+        GtkIconTheme *icon_theme     = gtk_icon_theme_get_default ();
+
+        gtk_icon_theme_prepend_search_path (icon_theme,
+                                            gtk_icons_path);
+
+        g_free (gtk_icons_path);
+      }
+#endif
 
       textdomain ("BellePoule");
     }
@@ -391,6 +531,15 @@ int main (int argc, char **argv)
                              "A", gettext ("Withdrawal"),    "resources/glade/ambulance.png",
                              "E", gettext ("Excluded"),      "resources/glade/black_card.png",
                              "F", gettext ("Forfeit"),       "resources/glade/normal.png", NULL);
+
+    desc = AttributeDesc::Declare (G_TYPE_STRING, "custom1", "Divers1", (gchar *) "♥");
+    desc->_uniqueness = AttributeDesc::NOT_SINGULAR;
+    desc = AttributeDesc::Declare (G_TYPE_STRING, "custom2", "Divers2", (gchar *) "♣");
+    desc->_uniqueness = AttributeDesc::NOT_SINGULAR;
+    desc = AttributeDesc::Declare (G_TYPE_STRING, "custom3", "Divers3", (gchar *) "♠");
+    desc->_uniqueness = AttributeDesc::NOT_SINGULAR;
+    desc = AttributeDesc::Declare (G_TYPE_STRING, "custom4", "Divers4", (gchar *) "♦");
+    desc->_uniqueness = AttributeDesc::NOT_SINGULAR;
 
     // Not persistent data
     {
