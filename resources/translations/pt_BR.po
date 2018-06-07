@@ -917,6 +917,3 @@ msgstr "U16"
 
 msgid "Import referee file"
 msgstr ""
-
-#~ msgid "9999"
-#~ msgstr "9999"

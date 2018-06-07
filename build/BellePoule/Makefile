@@ -279,6 +279,8 @@ prepare_osx:
 	cp $(OSX_CROSS)/share/locale/it/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/it/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES
 	cp $(OSX_CROSS)/share/locale/ko/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/ko/LC_MESSAGES/gtk20r.mo
+	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/el/LC_MESSAGES
+	cp $(OSX_CROSS)/share/locale/el/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/el/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES
 	cp $(OSX_CROSS)/share/locale/pt/LC_MESSAGES/gtk20.mo            $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/pt/LC_MESSAGES/gtk20r.mo
 	mkdir -p $(PACKAGE)/$(RELEASE)/$(PRODUCT).app/Contents/Resources/share/locale/sv/LC_MESSAGES
@@ -353,6 +355,7 @@ prepare_resources:
 	cp -rf ../../resources/translations/ca    $(RESOURCES)/translations
 	cp -rf ../../resources/translations/it    $(RESOURCES)/translations
 	cp -rf ../../resources/translations/ko    $(RESOURCES)/translations
+	cp -rf ../../resources/translations/el    $(RESOURCES)/translations
 	cp -rf ../../resources/translations/pt    $(RESOURCES)/translations
 	cp -rf ../../resources/translations/pt_BR $(RESOURCES)/translations
 	cp -rf ../../resources/translations/sv    $(RESOURCES)/translations

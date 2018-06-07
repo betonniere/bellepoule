@@ -936,15 +936,3 @@ msgstr "M16"
 
 msgid "Import referee file"
 msgstr "Importar archivo árbitro"
-
-#~ msgid "9999"
-#~ msgstr "9999"
-
-#~ msgid "31/03/2009"
-#~ msgstr "31/03/2009"
-
-#~ msgid ":"
-#~ msgstr ":"
-
-#~ msgid "points"
-#~ msgstr "puntos"

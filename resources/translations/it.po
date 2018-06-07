@@ -936,12 +936,3 @@ msgstr "Cadetti"
 
 msgid "Import referee file"
 msgstr "Importa elenco di arbitri"
-
-#~ msgid "9999"
-#~ msgstr "9999"
-
-#~ msgid ":"
-#~ msgstr ":"
-
-#~ msgid "31/03/2009"
-#~ msgstr "31/03/2009"

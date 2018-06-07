@@ -134,6 +134,7 @@ Tournament::Tournament (gchar *filename)
                                               "Franz Lewin Wagner    (German)\n"
                                               "Dom Walden            (English\n"
                                               "Aureliano Martini     (Italian)\n"
+                                              "Nikos Mitrokostas     (Greek)\n"
                                               "Jihwan Cho            (Korean)\n"
                                               "Marijn Somers         (Dutch)\n"
                                               "Werner Huysmans       (Dutch)\n"

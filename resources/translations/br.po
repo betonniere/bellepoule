@@ -7,32 +7,32 @@ msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2010-09-06 06:51+0000\n"
-"Last-Translator: betonniere <Unknown>\n"
+"PO-Revision-Date: 2018-04-24 07:39+0000\n"
+"Last-Translator: Anthony Guechoum <a.guechoum@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2017-07-17 05:11+0000\n"
-"X-Generator: Launchpad (build 18419)\n"
+"X-Launchpad-Export-Date: 2018-04-25 05:22+0000\n"
+"X-Generator: Launchpad (build 18623)\n"
 
 msgid "Long text"
-msgstr ""
+msgstr "Testenn hir"
 
 msgid "Short text"
-msgstr ""
+msgstr "Testenn berr"
 
 msgid "Graphic"
-msgstr ""
+msgstr "Grafik"
 
 msgid "Data to display"
-msgstr ""
+msgstr "Roadennoù da ziskouez"
 
 msgid "Visibility"
 msgstr ""
 
 msgid "Data"
-msgstr ""
+msgstr "Roadennoù"
 
 msgid "Look"
 msgstr ""
@@ -50,10 +50,10 @@ msgid "Rank files: cotcot, xml, txt (France)"
 msgstr ""
 
 msgid "All files"
-msgstr ""
+msgstr "Ar restroù holl"
 
 msgid "<b>Smartpoule</b> configuration code"
-msgstr ""
+msgstr "Kod kefluniañ <b>Smartpoule</b>"
 
 msgid ""
 "Uncheck this box to quicken the data input. The corresponding field will be "
@@ -64,7 +64,7 @@ msgid "Choose a fencer file to import..."
 msgstr ""
 
 msgid "Fencer files"
-msgstr ""
+msgstr "Restroù an iskirmer"
 
 msgid "Referee files"
 msgstr ""
@@ -79,22 +79,22 @@ msgid "List of absents"
 msgstr ""
 
 msgid "Fencer list"
-msgstr ""
+msgstr "Roll an iskrimered"
 
 msgid "Barrage"
 msgstr ""
 
 msgid "Copy"
-msgstr ""
+msgstr "Kopiañ"
 
 msgid "Paste"
-msgstr ""
+msgstr "Pegañ"
 
 msgid "Page"
-msgstr ""
+msgstr "Pajenn"
 
 msgid "Check-in"
-msgstr ""
+msgstr "Enrolladur"
 
 msgid "** Without team **"
 msgstr ""
@@ -125,22 +125,22 @@ msgid "Choose a target file..."
 msgstr ""
 
 msgid "All FFF files (.FFF)"
-msgstr ""
+msgstr "Restroù FFF holl (.FFF)"
 
 msgid "All PDF files (.PDF)"
-msgstr ""
+msgstr "Restroù PDF holl (.PDF)"
 
 msgid "All HTML files (.HTML)"
-msgstr ""
+msgstr "Restroù HTML holl (.HTML)"
 
 msgid "Classification"
 msgstr ""
 
 msgid "Sabre"
-msgstr ""
+msgstr "Sabrenn"
 
 msgid "Epée"
-msgstr ""
+msgstr "Kleze"
 
 msgid "Foil"
 msgstr ""
@@ -149,10 +149,10 @@ msgid "Educ"
 msgstr ""
 
 msgid "Male"
-msgstr ""
+msgstr "Paotr"
 
 msgid "Female"
-msgstr ""
+msgstr "Plac'h"
 
 msgid "Mixed"
 msgstr ""
@@ -161,13 +161,13 @@ msgid "League"
 msgstr ""
 
 msgid "Regional"
-msgstr ""
+msgstr "Rannvroel"
 
 msgid "Open"
-msgstr ""
+msgstr "Digor"
 
 msgid "World cup"
-msgstr ""
+msgstr "Kib ar Bed"
 
 msgid "National championships"
 msgstr ""
@@ -176,13 +176,13 @@ msgid "World championships"
 msgstr ""
 
 msgid "Other"
-msgstr ""
+msgstr "All"
 
 msgid "Choose a file..."
-msgstr ""
+msgstr "Dibabit ur restr..."
 
 msgid "BellePoule files (.cotcot)"
-msgstr ""
+msgstr "Restroù BellePoule (.cotcot)"
 
 msgid "Close without saving"
 msgstr ""
@@ -245,7 +245,7 @@ msgid "Dessert"
 msgstr ""
 
 msgid "Coffee"
-msgstr ""
+msgstr "Kafe"
 
 msgid "Payment book"
 msgstr ""
@@ -311,7 +311,7 @@ msgid "place"
 msgstr ""
 
 msgid "team"
-msgstr ""
+msgstr "skipailh"
 
 msgid "last name"
 msgstr ""
@@ -326,10 +326,10 @@ msgid "gender"
 msgstr ""
 
 msgid "country"
-msgstr ""
+msgstr "bro"
 
 msgid "league"
-msgstr ""
+msgstr "kevre"
 
 msgid "club"
 msgstr ""
@@ -338,7 +338,7 @@ msgid "licence"
 msgstr ""
 
 msgid "IP address"
-msgstr ""
+msgstr "Chomlec'h IP"
 
 msgid "rate"
 msgstr ""
@@ -374,7 +374,7 @@ msgid "Forfeit"
 msgstr ""
 
 msgid "status"
-msgstr ""
+msgstr "stad"
 
 msgid "pool #"
 msgstr ""
@@ -419,7 +419,7 @@ msgid "Broken"
 msgstr ""
 
 msgid "Waiting"
-msgstr ""
+msgstr "O c'hortoz"
 
 msgid "OK"
 msgstr ""
@@ -462,7 +462,7 @@ msgid "Piste"
 msgstr ""
 
 msgid "Status"
-msgstr ""
+msgstr "Stad"
 
 msgid "Vict./Matchs"
 msgstr ""
