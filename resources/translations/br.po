@@ -13,8 +13,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-04-25 05:22+0000\n"
-"X-Generator: Launchpad (build 18623)\n"
+"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
+"X-Generator: Launchpad (build 18684)\n"
 
 msgid "Long text"
 msgstr "Testenn hir"
@@ -638,6 +638,12 @@ msgid "Export to <b>FFF</b>"
 msgstr ""
 
 msgid "Export to <b>PDF</b>"
+msgstr ""
+
+msgid "Winner's place"
+msgstr ""
+
+msgid "<b>Place shifting</b>"
 msgstr ""
 
 msgid "Name"
