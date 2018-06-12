@@ -112,6 +112,24 @@ namespace People
   }
 
   // --------------------------------------------------------------------------------
+  void Splitting::Reset ()
+  {
+    GSList              *current = _attendees->GetShortList ();
+    Player::AttributeId  exported_attr ("exported");
+
+    while (current)
+    {
+      Player *player = (Player *) current->data;
+
+      player->SetAttributeValue (&exported_attr,
+                                 (guint) FALSE);
+      Update (player);
+
+      current = g_slist_next (current);
+    }
+  }
+
+  // --------------------------------------------------------------------------------
   void Splitting::SetHostTournament (Tournament *tournament)
   {
     _tournament = tournament;
@@ -274,21 +292,7 @@ namespace People
     EnableSensitiveWidgets ();
     SetSensitiveState (TRUE);
 
-    {
-      GSList              *current = _attendees->GetShortList ();
-      Player::AttributeId  exported_attr ("exported");
-
-      while (current)
-      {
-        Player *player = (Player *) current->data;
-
-        player->SetAttributeValue (&exported_attr,
-                                   (guint) FALSE);
-        Update (player);
-
-        current = g_slist_next (current);
-      }
-    }
+    Reset ();
 
     OnAttrListUpdated ();
     OnListChanged ();
