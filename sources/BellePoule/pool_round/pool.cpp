@@ -439,6 +439,41 @@ namespace Pool
   }
 
   // --------------------------------------------------------------------------------
+  guint Pool::GetNbMatchs (Player *of)
+  {
+    guint   nb_matchs = GetNbPlayers () - 1;
+    GSList *current   = _fencer_list;
+
+    while (current)
+    {
+      Player::AttributeId attr_id ("status", GetDataOwner ());
+      Player              *player      = (Player *) current->data;
+      Attribute           *status_attr = player->GetAttribute (&attr_id);
+
+      if (status_attr)
+      {
+        gchar *status = status_attr->GetStrValue ();
+
+        if (   (status[0] == 'A')
+            || (status[0] == 'F')
+            || (status[0] == 'E'))
+        {
+          nb_matchs--;
+
+          if (player == of)
+          {
+            return 0;
+          }
+        }
+      }
+
+      current = g_slist_next (current);
+    }
+
+    return nb_matchs;
+  }
+
+  // --------------------------------------------------------------------------------
   guint Pool::GetNbMatchs ()
   {
     guint nb_players = g_slist_length (_fencer_list);
@@ -2090,15 +2125,15 @@ namespace Pool
 
       for (guint i = 0; current != NULL; i++)
       {
-        Player *player;
-
-        player = (Player *) current->data;
+        Player *player = (Player *) current->data;
 
         xmlTextWriterStartElement (xml_writer,
                                    BAD_CAST player->GetXmlTag ());
+
         xmlTextWriterWriteFormatAttribute (xml_writer,
                                            BAD_CAST "REF",
                                            "%d", player->GetRef ());
+
         xmlTextWriterWriteFormatAttribute (xml_writer,
                                            BAD_CAST "NoDansLaPoule",
                                            "%d", g_slist_index (working_list,
@@ -2109,7 +2144,8 @@ namespace Pool
                                                                      "Victories"));
         xmlTextWriterWriteFormatAttribute (xml_writer,
                                            BAD_CAST "NbMatches",
-                                           "%d", GetNbPlayers ()-1);
+                                           "%d", GetNbMatchs (player));
+
         attr_id._name = (gchar *) "HS";
         attr = player->GetAttribute (&attr_id);
         if (attr)

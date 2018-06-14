@@ -173,6 +173,8 @@ namespace Pool
 
       void RefreshStrength (Object *rank_owner);
 
+      guint GetNbMatchs (Player *of);
+
       Player *GetPlayer (guint   i,
                          GSList *in_list);
 
