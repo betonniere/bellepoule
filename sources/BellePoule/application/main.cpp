@@ -247,6 +247,9 @@ int main (int argc, char **argv)
 #ifdef DEBUG
       g_log_set_default_handler (LogHandler,
                                  NULL);
+#endif
+
+#ifdef CODE_BLOCKS
       root_dir  = g_build_filename (binary_dir, "..", "..", "..", NULL);
       share_dir = g_build_filename (binary_dir, "..", "..", "..", NULL);
 #else

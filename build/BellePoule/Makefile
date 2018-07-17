@@ -26,7 +26,8 @@ ifneq ($(UBUNTU), windows)
 endif
 
 PRODUCT      = bellepoule
-OUTPUT       = Release
+#OUTPUT       = Release
+OUTPUT       = Debug
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
@@ -417,7 +418,7 @@ build:   $(build_staging)
 publish: $(publish_staging)
 
 build_windows: all
-	cp Release/$(PRODUCT)*.exe ~/Project/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/exe/
+	cp $(OUTPUT)/$(PRODUCT)*.exe ~/Project/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/exe/
 	#echo "cp Debug/$(PRODUCT)-*.exe ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/exe/"
 	#cp ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/exe/$(PRODUCT)-*.exe ~/.wine/drive_c/Program\ Files\ \(x86\)/$(PRODUCT)/bin
 	env WINEPREFIX="$(HOME)/.wine" wine C:\\windows\\command\\start.exe /Unix $(HOME)/.wine/dosdevices/c:/users/Public/Start\ Menu/Programs/Inno\ Setup\ 5/Inno\ Setup\ Compiler.lnk
@@ -426,7 +427,7 @@ publish_windows:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/stable ~/Project/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe; quit"
 
 build_osx: all
-	cp Release/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
+	cp $(OUTPUT)/$(PRODUCT) $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
 	chmod a+x $(PRODUCT).app/Contents/MacOS/$(PRODUCT)
 	find $(PRODUCT).app/Contents/Frameworks -type f -printf "%f\n" | while read lib;\
 		do \

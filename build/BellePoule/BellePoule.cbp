@@ -14,6 +14,7 @@
 				<Compiler>
 					<Add option="-g" />
 					<Add option="-DDEBUG=1" />
+					<Add option="-DCODE_BLOCKS=1" />
 				</Compiler>
 			</Target>
 		</Build>
