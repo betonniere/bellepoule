@@ -26,8 +26,8 @@ ifneq ($(UBUNTU), windows)
 endif
 
 PRODUCT      = bellepoule
-#OUTPUT       = Release
-OUTPUT       = Debug
+OUTPUT       = Release
+#OUTPUT       = Debug
 PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
