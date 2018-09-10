@@ -129,6 +129,7 @@ namespace Pool
       filter->ShowAttribute ("name");
 #ifdef DEBUG
       filter->ShowAttribute ("country");
+      filter->ShowAttribute ("region");
       filter->ShowAttribute ("league");
 #else
       filter->ShowAttribute ("first_name");
@@ -1135,6 +1136,7 @@ namespace Pool
       if (_seeding_balanced->_value)
       {
         _swapper->Swap (shortlist);
+        DisplaySwapperError ();
       }
       else
       {

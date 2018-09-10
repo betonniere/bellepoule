@@ -69,6 +69,21 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
+  gboolean FencerProxy::HasSameCriteriaThan (FencerProxy *than,
+                                             guint        depth)
+  {
+    Criteria *criteria      = GetCriteria (depth);
+    Criteria *than_criteria = than->GetCriteria (depth);
+
+    if (criteria && than_criteria)
+    {
+      return criteria->GetQuark () == than_criteria->GetQuark ();
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
   gint FencerProxy::CompareRank (FencerProxy *a,
                                  FencerProxy *b)
   {
