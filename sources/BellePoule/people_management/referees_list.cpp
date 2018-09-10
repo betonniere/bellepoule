@@ -77,6 +77,7 @@ namespace People
       filter->ShowAttribute ("level");
       filter->ShowAttribute ("club");
       filter->ShowAttribute ("league");
+      filter->ShowAttribute ("region");
       filter->ShowAttribute ("country");
       filter->ShowAttribute ("birth_date");
       filter->ShowAttribute ("licence");

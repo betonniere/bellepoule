@@ -770,6 +770,7 @@ namespace Pool
                                   "first_name", "foreground=\"darkblue\"",
                                   "club",       "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                   "league",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
+                                  "region",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                   "country",    "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                   NULL);
           Canvas::PutInTable (player_table,
@@ -1119,6 +1120,7 @@ namespace Pool
                                                    "first_name", "foreground=\"darkblue\"",
                                                    "club",       "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                    "league",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
+                                                   "region",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                    "country",    "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                    NULL);
 
@@ -1171,6 +1173,7 @@ namespace Pool
                                                           "first_name", "foreground=\"darkblue\"",
                                                           "club",       "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                           "league",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
+                                                          "region",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                           "country",    "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                           NULL);
 

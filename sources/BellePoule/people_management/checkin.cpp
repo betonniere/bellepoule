@@ -151,8 +151,11 @@ namespace People
 
     player->Load (xml_node);
 
-    // FFE issue
-    GuessPlayerLeague (player);
+    // FFE
+    GuessPlayerOrganization (player,
+                             "league");
+    GuessPlayerOrganization (player,
+                             "region");
 
     OnPlayerLoaded (player,
                     owner);
@@ -163,17 +166,18 @@ namespace People
   }
 
   // --------------------------------------------------------------------------------
-  void Checkin::GuessPlayerLeague (Player *player)
+  void Checkin::GuessPlayerOrganization (Player      *player,
+                                         const gchar *organization)
   {
     Player::AttributeId  country_attr_id ("country");
     Attribute           *country_attr = player->GetAttribute (&country_attr_id);
 
     if (country_attr && (g_ascii_strcasecmp  (country_attr->GetStrValue (), "FRA") == 0))
     {
-      Player::AttributeId  league_attr_id ("league");
-      Attribute           *league_attr = player->GetAttribute (&league_attr_id);
+      Player::AttributeId  organization_attr_id (organization);
+      Attribute           *organization_attr = player->GetAttribute (&organization_attr_id);
 
-      if ((league_attr == NULL) || (strlen (league_attr->GetStrValue ()) == 0))
+      if ((organization_attr == NULL) || (strlen (organization_attr->GetStrValue ()) == 0))
       {
         Player::AttributeId  licence_attr_id ("licence");
         Attribute           *licence_attr = player->GetAttribute (&licence_attr_id);
@@ -186,13 +190,13 @@ namespace People
           {
             licence_string[2] = 0;
 
-            AttributeDesc *league_desc = AttributeDesc::GetDescFromCodeName ("league");
-            gchar         *league      = league_desc->GetDiscreteUserImage (atoi (licence_string));
+            AttributeDesc *organization_desc   = AttributeDesc::GetDescFromCodeName (organization);
+            gchar         *player_organization = organization_desc->GetDiscreteUserImage (atoi (licence_string));
 
-            if (league)
+            if (organization)
             {
-              player->SetAttributeValue (&league_attr_id, league);
-              g_free (league);
+              player->SetAttributeValue (&organization_attr_id, player_organization);
+              g_free (player_organization);
             }
           }
           g_free (licence_string);
@@ -610,7 +614,10 @@ namespace People
               g_strfreev (tokens);
             }
 
-            GuessPlayerLeague (player);
+            GuessPlayerOrganization (player,
+                                     "league");
+            GuessPlayerOrganization (player,
+                                     "region");
           }
 
           if (line)

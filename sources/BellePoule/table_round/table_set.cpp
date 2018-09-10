@@ -1421,6 +1421,7 @@ namespace Table
                                                                "first_name", "foreground=\"darkblue\"",
                                                                "club",       "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                                "league",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
+                                                               "region",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                                "country",    "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                                                NULL);
           Canvas::PutInTable (data->_fencer_goo_table,
@@ -3440,6 +3441,7 @@ namespace Table
                                              "first_name", "foreground=\"darkblue\"",
                                              "club",       "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                              "league",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
+                                             "region",     "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                              "country",    "style=\"italic\" size=\"x-small\" foreground=\"dimgrey\"",
                                              NULL);
       Canvas::PutInTable (table,
