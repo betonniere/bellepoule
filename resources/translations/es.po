@@ -10,15 +10,12 @@ msgstr ""
 "PO-Revision-Date: 2017-07-17 01:46+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
 "X-Generator: Launchpad (build 18684)\n"
-"Language: \n"
-
-msgid "Fenced places"
-msgstr "Puestos que se tiran"
 
 msgid "Long text"
 msgstr "Texto extendido"
@@ -529,6 +526,9 @@ msgstr "¡No hay un vencedor!"
 msgid "Table classification"
 msgstr "Tabla de resultados"
 
+msgid "Fenced places"
+msgstr "Puestos que se tiran"
+
 msgid "All"
 msgstr "Todo"
 
@@ -596,8 +596,8 @@ msgid "Pending"
 msgstr "Pendiente"
 
 msgid ""
-"<b><big>Which score sheets of the selected table do you want to "
-"print?</big></b>"
+"<b><big>Which score sheets of the selected table do you want to print?</"
+"big></b>"
 msgstr ""
 "<b><big>¿Que resultado de la tabla seleccionada quiere imprimir?</big></b>"
 
