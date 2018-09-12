@@ -1196,7 +1196,7 @@ namespace Pool
     {
       GdkColor *gdk_color = g_new (GdkColor, 1);
 
-      gdk_color_parse ("#c52222", gdk_color);
+      gdk_color_parse ("#ffb245", gdk_color);
 
       gtk_widget_modify_bg (_glade->GetWidget ("swapping_box"),
                             GTK_STATE_NORMAL,
