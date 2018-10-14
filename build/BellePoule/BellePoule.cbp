@@ -31,7 +31,7 @@
 			<Add option="-pedantic" />
 			<Add option="-Wextra" />
 			<Add option="-Wall" />
-			<Add option="-std=c++98" />
+			<Add option="-std=c++11" />
 			<Add option="-Wno-deprecated-declarations" />
 			<Add option="-Wno-int-to-pointer-cast" />
 			<Add option="-Wno-long-long" />

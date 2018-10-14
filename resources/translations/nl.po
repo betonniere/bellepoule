@@ -7,15 +7,15 @@ msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2017-07-17 01:46+0000\n"
-"Last-Translator: huysmans <werner.huysmans1@telenet.be>\n"
+"PO-Revision-Date: 2018-10-09 18:44+0000\n"
+"Last-Translator: Chris Raymaekers <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2018-10-10 05:31+0000\n"
+"X-Generator: Launchpad (build 18790)\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
 msgid "Long text"
@@ -55,7 +55,7 @@ msgid "All files"
 msgstr "Alle bestanden"
 
 msgid "<b>Smartpoule</b> configuration code"
-msgstr ""
+msgstr "<b>Smartpoule</b> configuratie code"
 
 msgid ""
 "Uncheck this box to quicken the data input. The corresponding field will be "
@@ -561,22 +561,22 @@ msgid "all"
 msgstr "alle"
 
 msgid "Import fencers"
-msgstr ""
+msgstr "Importeer schermers"
 
 msgid "Import ranking"
-msgstr ""
+msgstr "Importeer ranking"
 
 msgid "Minimum team size"
-msgstr ""
+msgstr "Minimum team grootte"
 
 msgid "Team classification"
-msgstr ""
+msgstr "Team klassement"
 
 msgid "Manually assigned"
-msgstr ""
+msgstr "Handmatig toegekend"
 
 msgid "Derived from fencer classification"
-msgstr ""
+msgstr "Afgeleid van de schermer klassementen"
 
 msgid "when unknown"
 msgstr ""
@@ -640,13 +640,13 @@ msgid "Next round"
 msgstr "volgende ronde"
 
 msgid "Export to <b>HTML</b>"
-msgstr ""
+msgstr "Opslaan als <b>HTML</b>"
 
 msgid "Export to <b>FFF</b>"
-msgstr ""
+msgstr "Opslaan als <b>FFF</b>"
 
 msgid "Export to <b>PDF</b>"
-msgstr ""
+msgstr "Opslaan als <b>PDF</b>"
 
 msgid "Winner's place"
 msgstr ""
@@ -679,7 +679,7 @@ msgid "For arbitration"
 msgstr "Voor de scheidsrechter"
 
 msgid "Matches watermarked"
-msgstr ""
+msgstr "Gevechten als watermerk"
 
 msgid "For the bulletin board"
 msgstr "Om te tonen"
@@ -703,7 +703,7 @@ msgid "Promoted"
 msgstr ""
 
 msgid "Eliminated"
-msgstr ""
+msgstr "Geëlimineerd"
 
 msgid "Fill in a match"
 msgstr "match invoeren"
@@ -754,19 +754,23 @@ msgstr ""
 "\n"
 
 msgid "WPA"
-msgstr ""
+msgstr "WPA"
 
 msgid "Security"
 msgstr ""
 
 msgid "Passphrase"
-msgstr ""
+msgstr "Wachtwoord"
 
 msgid ""
 "Enter your WIFI network settings here.\n"
 "They will be used to automatically configure\n"
 "the smarthphones running <b>SmartPoule</b>"
 msgstr ""
+"Voer uw WIFI instellingen hier in,\n"
+"Ze zullen worden gebruikt om de \n"
+"smartphones met <b>SmartPoule</b>\n"
+"automatisch in te configureren"
 
 msgid "User"
 msgstr "Gebruiker"
@@ -778,7 +782,7 @@ msgid "FTP server"
 msgstr "FTP server"
 
 msgid "<b>Web site</b>"
-msgstr ""
+msgstr "<b>Website</b>"
 
 msgid "<b>Video server</b>"
 msgstr ""
@@ -817,13 +821,13 @@ msgid "Ecosystem"
 msgstr ""
 
 msgid "WIFI"
-msgstr ""
+msgstr "WIFI"
 
 msgid "Score sheet scanner"
 msgstr ""
 
 msgid "Publication"
-msgstr ""
+msgstr "Publicatie"
 
 msgid "New version!"
 msgstr "Nieuwe versie"
@@ -868,10 +872,10 @@ msgid "Level"
 msgstr ""
 
 msgid "Individual"
-msgstr ""
+msgstr "Individueel"
 
 msgid "Team"
-msgstr ""
+msgstr "Team"
 
 msgid "<b>Type</b>"
 msgstr "<b>Type</b>"
