@@ -158,10 +158,17 @@ ifeq ($(DISTRIB), windows)
 OBJ += sources/BellePoule/windows.o
 endif
 
+ifeq ($(DISTRIB), bionic)
+GOOCANVAS_OBJ = sources/goocanvas/src/*.o
+endif
 #----------------------------------------------------
 #-- Targets -----------------------------------------
 #----------------------------------------------------
-all: output $(OUTPUT)/$(PRODUCT)$(EXE)
+all: output sources/goocanvas $(OUTPUT)/$(PRODUCT)$(EXE)
+
+sources/goocanvas:
+	tar xvjf goocanvas.tgz
+	cd sources/goocanvas && make
 
 output:
 	@mkdir -p $(OUTPUT)
@@ -170,7 +177,7 @@ output:
 
 $(OUTPUT)/$(PRODUCT)$(EXE): $(OBJ)
 	@echo -e "\e[1;31m" $@ "\e[0m"
-	@$(CC) -o $@ $(OBJ) $(LDFLAGS)
+	@$(CC) -o $@ $(OBJ) $(GOOCANVAS_OBJ) $(LDFLAGS)
 
 #--
 
@@ -203,6 +210,9 @@ valgrind:
 #----------------------------------------------------
 #-- Packaging ---------------------------------------
 #----------------------------------------------------
+GOOCANVAS_BUILD_DEP = libgoocanvas-dev\,
+GOOCANVAS_DEP       = libgoocanvas3\,
+prepare_goocanvas   = prepare_fake_goocanvas
 ifeq ($(DISTRIB), windows)
 prepare_resources = prepare_windows_resources
 build_staging     = build_windows
@@ -231,6 +241,14 @@ EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
+ifeq ($(DISTRIB), bionic)
+prepare_goocanvas   = prepare_goocanvas
+GOO                 =
+GOOCANVAS_BUILD_DEP =
+GOOCANVAS_DEP       =
+CFLAGS             += -Isources/goocanvas/src
+endif
+
 ifeq ($(DISTRIB), stretch)
 publish_staging   = publish_debian
 endif
@@ -248,7 +266,7 @@ else
 install_lighttpd = 
 endif
 
-package: prepare_staging $(prepare_linux) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www)
+package: prepare_staging $(prepare_linux) $(prepare_osx) prepare_sources $(prepare_examples) $(prepare_resources) $(prepare_www) $(prepare_goocanvas)
 	rm -rf `find $(PACKAGE) -name "*~*"`
 	rm -rf `find $(PACKAGE) -name "*.swp"`
 	rm -rf `find $(PACKAGE) -name ".*.swp"`
@@ -387,6 +405,13 @@ prepare_staging:
 
 prepare_debian:
 	cp -rf debian $(PACKAGE)/$(RELEASE)
+	cp bionic/goocanvas.tgz $(PACKAGE)/$(RELEASE)
+
+prepare_goocanvas:
+	cp bionic/goocanvas.tgz $(PACKAGE)/$(RELEASE)
+
+prepare_fake_goocanvas:
+	touch $(PACKAGE)/$(RELEASE)/sources/goocanvas
 
 prepare_changelog:
 	rm -f $(PACKAGE)/$(RELEASE)/debian/changelog
@@ -399,6 +424,8 @@ prepare_changelog:
 prepare_control:
 	# language-pack-gnome-fr-base  ...
 	sed -i 's/__PRODUCT__/$(PRODUCT)/g' $(PACKAGE)/$(RELEASE)/debian/control
+	sed -i 's/__GOOCANVAS_BUILD_DEP__/$(GOOCANVAS_BUILD_DEP)/g' $(PACKAGE)/$(RELEASE)/debian/control
+	sed -i 's/__GOOCANVAS_DEP__/$(GOOCANVAS_DEP)/g' $(PACKAGE)/$(RELEASE)/debian/control
 ifeq ($(PRODUCT), bellepoulebeta)
 	sed -i 's/Replaces/#Replaces/' $(PACKAGE)/$(RELEASE)/debian/control
 endif
@@ -515,10 +542,10 @@ clean_sources:
 #----------------------------------------------------
 help: vars
 	@echo -e "\e[1;44m**** Ubuntu ****\e[0m"
-	@echo -e "make -s DISTRIB=precise V=1 package"
 	@echo -e "make -s DISTRIB=bionic  V=1 package"
-	@echo -e "make -s DISTRIB=trusty  V=1 package"
 	@echo -e "make -s DISTRIB=xenial  V=1 package"
+	@echo -e "make -s DISTRIB=trusty  V=1 package"
+	@echo -e "make -s DISTRIB=precise V=1 package"
 	@echo -e ""
 	@echo -e "\e[1;42m**** Windows ****\e[0m"
 	@echo -e "make -s DISTRIB=windows V=1 package"
