@@ -90,6 +90,8 @@ class Contest : public Module
 
     State GetState ();
 
+    void MakeDirty ();
+
     gboolean OnHttpPost (const gchar *command,
                          const gchar **ressource,
                          const gchar *data);
@@ -214,8 +216,6 @@ class Contest : public Module
                    gint               page_nr);
 
     void ChooseColor ();
-
-    void MakeDirty ();
 
     static gboolean OnSaveTimeout (Contest *contest);
 

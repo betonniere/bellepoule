@@ -2,8 +2,8 @@
 #-- Variables ---------------------------------------
 #----------------------------------------------------
 
-ifneq ($(wildcard ./.UBUNTU),"")
-UBUNTU = $(shell cat ./.UBUNTU)
+ifneq ($(wildcard ./.DISTRIB),"")
+DISTRIB = $(shell cat ./.DISTRIB)
 endif
 ifneq ($(wildcard ./.V),"")
 V = $(shell cat ./.V)
@@ -17,7 +17,7 @@ endif
 VERSION_MAJOR:=$(shell grep "VERSION " $(VERSION_FILE) | sed 's/.* //')
 VERSION_MINOR:=$(shell grep VERSION_REVISION $(VERSION_FILE) | sed 's/.* //')
 VERSION_MATURITY:=$(shell grep VERSION_MATURITY $(VERSION_FILE) | sed 's/.* //')
-ifneq ($(UBUNTU), windows)
+ifneq ($(DISTRIB), windows)
 	ifneq ($(VERSION_MATURITY), )
 		STEP := "1"
 	else
@@ -41,7 +41,7 @@ GOO = goocanvas
 #----------------------------------------------------
 #-- Compilers ---------------------------------------
 #----------------------------------------------------
-ifeq ($(UBUNTU), windows)
+ifeq ($(DISTRIB), windows)
 CC_FAMILY = i686-w64-mingw32-
 EXE       = .exe
 MINGW=$(HOME)/Project/Cross/Xroad/w32/$(PRODUCT)
@@ -56,7 +56,7 @@ WINDRES = $(CC_FAMILY)windres
 CC      = $(CC_FAMILY)g++
 AR      = $(CC_FAMILY)ar
 
-ifeq ($(UBUNTU), osx)
+ifeq ($(DISTRIB), osx)
 PKG_CONFIG = x86_64-apple-darwin15-pkg-config
 CC  = o64-clang++
 #CC += -arch i386
@@ -103,11 +103,11 @@ ifeq ($(OUTPUT), Debug)
 CFLAGS += -DDEBUG=1
 endif
 
-ifeq ($(UBUNTU), windows)
+ifeq ($(DISTRIB), windows)
 CFLAGS += -DWINDOWS_TEMPORARY_PATCH=1
 CFLAGS += -DWIN32
 CFLAGS += -I$(MINGW)/include
-else ifeq ($(UBUNTU), osx)
+else ifeq ($(DISTRIB), osx)
 CFLAGS += -DOSX
 CFLAGS += -Wno-cast-align
 CFLAGS += -Wno-overloaded-virtual
@@ -130,7 +130,7 @@ LDFLAGS += -lssl
 LDFLAGS += -lcrypto
 LDFLAGS += -L$(OUTPUT)
 
-ifeq ($(UBUNTU), windows)
+ifeq ($(DISTRIB), windows)
 LDFLAGS += -lws2_32
 LDFLAGS += -liphlpapi
 LDFLAGS += -lpthread
@@ -140,7 +140,7 @@ endif
 endif
 LDFLAGS += $(shell $(PKG_CONFIG) --libs $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0)
 
-ifeq ($(UBUNTU), osx)
+ifeq ($(DISTRIB), osx)
 LDFLAGS += -headerpad_max_install_names
 LDFLAGS += -framework CoreFoundation
 else ifeq ($(OUTPUT), Release)
@@ -154,7 +154,7 @@ SRC  = $(wildcard sources/*/*/*.cpp)
 SRC += $(wildcard sources/*/*/neo_swapper/*.cpp)
 SRC += $(wildcard sources/*/*/dispatcher/*.cpp)
 OBJ = $(SRC:.cpp=.o)
-ifeq ($(UBUNTU), windows)
+ifeq ($(DISTRIB), windows)
 OBJ += sources/BellePoule/windows.o
 endif
 
@@ -185,7 +185,7 @@ $(OUTPUT)/$(PRODUCT)$(EXE): $(OBJ)
 #--
 vars:
 	@echo -e "\e[1;41m**** Variables ****\e[0m"
-	@echo -e "$(UBUNTU)"
+	@echo -e "$(DISTRIB)"
 	@echo -e "$(V)"
 	@echo -e "$(VERSION)"
 	@echo -e "$(VERSION_MATURITY)"
@@ -203,16 +203,16 @@ valgrind:
 #----------------------------------------------------
 #-- Packaging ---------------------------------------
 #----------------------------------------------------
-ifeq ($(UBUNTU), windows)
+ifeq ($(DISTRIB), windows)
 prepare_resources = prepare_windows_resources
 build_staging     = build_windows
 publish_staging   = publish_windows
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
-else ifeq ($(UBUNTU), archlinux)
+else ifeq ($(DISTRIB), archlinux)
 prepare_linux     = prepare_arch
 build_staging     = build_arch
 publish_staging   = publish_arch
-else ifeq ($(UBUNTU), osx)
+else ifeq ($(DISTRIB), osx)
 prepare_osx       = prepare_osx
 prepare_examples  = prepare_examples
 prepare_resources = prepare_osx_resources
@@ -231,11 +231,11 @@ EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
-ifeq ($(UBUNTU), stretch)
+ifeq ($(DISTRIB), stretch)
 publish_staging   = publish_debian
 endif
 
-ifeq ($(UBUNTU), fedora)
+ifeq ($(DISTRIB), fedora)
 prepare_linux   = prepare_fedora
 build_staging   = build_fedora
 publish_staging = publish_fedora
@@ -382,7 +382,7 @@ prepare_staging:
 	rm -rf $(PACKAGE)/*
 	mkdir -p $(PACKAGE)/$(RELEASE)
 	cp Makefile $(PACKAGE)/$(RELEASE)
-	@echo "$(UBUNTU)" > $(PACKAGE)/$(RELEASE)/.UBUNTU
+	@echo "$(DISTRIB)" > $(PACKAGE)/$(RELEASE)/.DISTRIB
 	@echo "$(V)"      > $(PACKAGE)/$(RELEASE)/.V
 
 prepare_debian:
@@ -390,7 +390,7 @@ prepare_debian:
 
 prepare_changelog:
 	rm -f $(PACKAGE)/$(RELEASE)/debian/changelog
-	@echo "$(PRODUCT) ($(VERSION)ubuntu$(STEP)~$(UBUNTU)$(V)) $(UBUNTU); urgency=low" > $(PACKAGE)/$(RELEASE)/debian/changelog
+	@echo "$(PRODUCT) ($(VERSION)ubuntu$(STEP)~$(DISTRIB)$(V)) $(DISTRIB); urgency=low" > $(PACKAGE)/$(RELEASE)/debian/changelog
 	@echo "" >> $(PACKAGE)/$(RELEASE)/debian/changelog
 	@echo "  * Miscellaneous improvements" >> $(PACKAGE)/$(RELEASE)/debian/changelog
 	@echo "" >> $(PACKAGE)/$(RELEASE)/debian/changelog
@@ -514,25 +514,26 @@ clean_sources:
 #-- Help --------------------------------------------
 #----------------------------------------------------
 help: vars
-	@echo -e "\e[1;46m**** Archlinux ****\e[0m"
-	@echo -e "make -s UBUNTU=archlinux V=1 package"
+	@echo -e "\e[1;44m**** Ubuntu ****\e[0m"
+	@echo -e "make -s DISTRIB=precise V=1 package"
+	@echo -e "make -s DISTRIB=bionic  V=1 package"
+	@echo -e "make -s DISTRIB=trusty  V=1 package"
+	@echo -e "make -s DISTRIB=xenial  V=1 package"
 	@echo -e ""
 	@echo -e "\e[1;42m**** Windows ****\e[0m"
-	@echo -e "make -s UBUNTU=windows V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;41m**** Fedora (VirtualBox) ****\e[0m"
-	@echo -e "make -s UBUNTU=fedora V=1 package"
+	@echo -e "make -s DISTRIB=windows V=1 package"
 	@echo -e ""
 	@echo -e "\e[1;45m**** MacOs ****\e[0m"
-	@echo -e "make -s UBUNTU=osx V=1 package"
+	@echo -e "make -s DISTRIB=osx V=1 package"
+	@echo -e ""
+	@echo -e "\e[1;46m**** Archlinux ****\e[0m"
+	@echo -e "make -s DISTRIB=archlinux V=1 package"
+	@echo -e ""
+	@echo -e "\e[1;41m**** Fedora (VirtualBox) ****\e[0m"
+	@echo -e "make -s DISTRIB=fedora V=1 package"
 	@echo -e ""
 	@echo -e "\e[1;43m**** Debian (VirtualBox) ****\e[0m"
-	@echo -e "make -s UBUNTU=stretch V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;44m**** Ubuntu ****\e[0m"
-	@echo -e "make -s UBUNTU=precise V=1 package"
-	@echo -e "make -s UBUNTU=trusty  V=1 package"
-	@echo -e "make -s UBUNTU=xenial  V=1 package"
+	@echo -e "make -s DISTRIB=stretch V=1 package"
 	@echo -e ""
 	@echo -e "cd $(PACKAGE)/$(RELEASE)"
 	@echo -e "make -s build"

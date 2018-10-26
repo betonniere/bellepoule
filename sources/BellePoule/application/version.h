@@ -3,7 +3,7 @@
 
 #define VERSION_BRANCH    "STABLE"
 #define VERSION           "4"
-#define VERSION_REVISION  "48"
+#define VERSION_REVISION  "49"
 #define VERSION_MATURITY  ""
 
 #endif

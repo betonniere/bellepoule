@@ -1639,10 +1639,22 @@ void Tournament::OnRecent ()
 // --------------------------------------------------------------------------------
 void Tournament::OnMenuDialog (const gchar *dialog)
 {
-  GtkWidget *w = _glade->GetWidget (dialog);
+  {
+    GtkWidget *w = _glade->GetWidget (dialog);
 
-  gtk_dialog_run (GTK_DIALOG (w));
-  gtk_widget_hide (w);
+    gtk_dialog_run (GTK_DIALOG (w));
+    gtk_widget_hide (w);
+  }
+
+  if (g_strcmp0 (dialog, "publication_dialog") == 0)
+  {
+    for (GSList *current = _contest_list; current; current = g_slist_next (current))
+    {
+      Contest *contest = (Contest *) current->data;
+
+      contest->MakeDirty ();
+    }
+  }
 }
 
 // --------------------------------------------------------------------------------
