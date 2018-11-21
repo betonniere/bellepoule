@@ -7,15 +7,15 @@ msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2018-10-09 18:44+0000\n"
-"Last-Translator: Chris Raymaekers <Unknown>\n"
+"PO-Revision-Date: 2018-11-17 18:50+0000\n"
+"Last-Translator: Frans Hoeberechts <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-10-10 05:31+0000\n"
-"X-Generator: Launchpad (build 18790)\n"
+"X-Launchpad-Export-Date: 2018-11-18 04:35+0000\n"
+"X-Generator: Launchpad (build 18824)\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
 msgid "Long text"
@@ -77,10 +77,10 @@ msgid "List of registered"
 msgstr "Inschrijvingslijst"
 
 msgid "List of presents"
-msgstr "Aanwezigheidslijst"
+msgstr "Presentielijst"
 
 msgid "List of absents"
-msgstr "Lijst van de afwezigen"
+msgstr "Absentielijst"
 
 msgid "Fencer list"
 msgstr "Lijst van schermers"
@@ -114,7 +114,7 @@ msgstr "Grootte van het team"
 
 #, c-format
 msgid "You have configured the minimum team size to <b>%d</b> fencers."
-msgstr "U heeft de minimum team groote geplaatst op <b>%d</b> fencers"
+msgstr "U heeft de minimum teamgrootte geplaatst op <b>%d</b> fencers"
 
 msgid "Tick the present players of the team."
 msgstr "Vink de aanwezige schermers van het team aan"
@@ -135,7 +135,7 @@ msgid "All PDF files (.PDF)"
 msgstr "Alle PDF files(.PDF)"
 
 msgid "All HTML files (.HTML)"
-msgstr "alle HTML files (.HTML"
+msgstr "alle HTML files (.HTML)"
 
 msgid "Classification"
 msgstr "Klassement"
@@ -186,7 +186,7 @@ msgid "Choose a file..."
 msgstr "Kies een bestand…"
 
 msgid "BellePoule files (.cotcot)"
-msgstr "BellePoule bestanden (.cocot)"
+msgstr "BellePoule bestanden (.cotcot)"
 
 msgid "Close without saving"
 msgstr "Sluiten zonder opslaan"
@@ -249,7 +249,7 @@ msgid "Dessert"
 msgstr "dessert"
 
 msgid "Coffee"
-msgstr "Koffie"
+msgstr "koffie"
 
 msgid "Payment book"
 msgstr "Betaling registreren"
@@ -258,7 +258,7 @@ msgid "Signature"
 msgstr "Handtekening"
 
 msgid "Restart BellePoule for this change to take effect"
-msgstr "BellePoule heropstarten om deze verandering te aanvaarden"
+msgstr "BellePoule herstarten om deze verandering door te voeren"
 
 msgid "Choose a competion file to open... "
 msgstr "Kies het competitiebestand dat u wil openen "
@@ -289,25 +289,25 @@ msgstr "Alle competities die niet zijn opgeslagen zullen verloren gaan"
 
 #, c-format
 msgid "Round #%d"
-msgstr "Rond #%d"
+msgstr "Ronde #%d"
 
 msgid "Formula"
 msgstr "Formule"
 
 msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Wil u de huidige ronde anulleren ? ?</big></b>"
+msgstr "<b><big>Wil u de huidige ronde annuleren ? ?</big></b>"
 
 msgid "Go back to the previous round?"
 msgstr "Terugkeren naar de vorige ronde?"
 
 msgid "All the inputs of this round will be cancelled."
-msgstr "Alle ingaves van de huidige ronde worden geannulleerd"
+msgstr "Alle ingaves van de huidige ronde worden geannuleerd"
 
 msgid ""
 "<b><big>Because of ties, the quota is exceeded.\n"
 "Do you wish to add a barrage round?</big></b>"
 msgstr ""
-"<b><big>Door gelijke scores id de quota overschreden, wilt u een barrage "
+"<b><big>Door gelijke scores zijn de quota overschreden, wilt u een barrage "
 "ronde invoegen?</big></b>"
 
 msgid "ref"
@@ -320,7 +320,7 @@ msgid "team"
 msgstr "team"
 
 msgid "last name"
-msgstr "famillienaam"
+msgstr "achternaam"
 
 msgid "first name"
 msgstr "voornaam"
@@ -335,7 +335,7 @@ msgid "country"
 msgstr "land"
 
 msgid "league"
-msgstr "liga"
+msgstr "bond"
 
 msgid "club"
 msgstr "club"
@@ -347,7 +347,7 @@ msgid "IP address"
 msgstr "IP-adres"
 
 msgid "rate"
-msgstr "ranking"
+msgstr "rangschikking"
 
 msgid "level"
 msgstr "niveau"
@@ -356,7 +356,7 @@ msgid "ranking"
 msgstr "klassement"
 
 msgid "presence"
-msgstr "aanwezigheid"
+msgstr "presentie"
 
 msgid "exported"
 msgstr "geëxporteerd"
@@ -389,10 +389,10 @@ msgid "Victories"
 msgstr "Overwinningen"
 
 msgid "Bouts"
-msgstr "treffens"
+msgstr "partijen"
 
 msgid "Vict./Bouts (‰)"
-msgstr "Vict./Matches (‰)"
+msgstr "vict./partije (‰)"
 
 msgid "index"
 msgstr "index"
@@ -401,7 +401,7 @@ msgid "Hits scored"
 msgstr "Treffers gezet"
 
 msgid "Round start rank"
-msgstr "start ranking"
+msgstr "startrangschikking"
 
 msgid "promoted"
 msgstr "gepromoveerd"
@@ -471,13 +471,13 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Vict./Matchs"
-msgstr "Overwinningen./Matches"
+msgstr "Vict./partijen"
 
 msgid "H. scored"
 msgstr "Gezette treffers"
 
 msgid "H. received"
-msgstr "Treffers gekregen"
+msgstr "ontvangen treffers"
 
 msgid "Index"
 msgstr "Index"
@@ -489,7 +489,7 @@ msgid "Pools"
 msgstr "Poules"
 
 msgid "Bout without winner!"
-msgstr "treffen zonder winnaar"
+msgstr "onbesliste partij"
 
 msgid "Place #"
 msgstr "Plaats #"
@@ -522,7 +522,7 @@ msgid "Match %s"
 msgstr "Westrijd %s"
 
 msgid "No winner!"
-msgstr "Geen winnaar"
+msgstr "Onbeslist!"
 
 msgid "Table classification"
 msgstr "Tableau rangschikking"
@@ -543,19 +543,19 @@ msgid "Fencer list printing"
 msgstr "Afdruk van de schermerslijst"
 
 msgid "<b><big>What do you want to print?</big></b>"
-msgstr "<b><big>Wat wilt u printen ?</big></b>"
+msgstr ""
 
 msgid "All the presents"
-msgstr "Iedereen is aanwezig"
+msgstr "Alle aanwezigen"
 
 msgid "All the absents"
-msgstr "Iedereen is afwezig"
+msgstr "Alle afwezigen"
 
 msgid "Presents"
-msgstr "Aanwezig"
+msgstr "Aanwezigen"
 
 msgid "Absents"
-msgstr "Afwezig"
+msgstr "Afwezigen"
 
 msgid "all"
 msgstr "alle"
@@ -564,28 +564,28 @@ msgid "Import fencers"
 msgstr "Importeer schermers"
 
 msgid "Import ranking"
-msgstr "Importeer ranking"
+msgstr "Importeer rangschikking"
 
 msgid "Minimum team size"
-msgstr "Minimum team grootte"
+msgstr "Minimale teamgrootte"
 
 msgid "Team classification"
-msgstr "Team klassement"
+msgstr "Teamklassement"
 
 msgid "Manually assigned"
 msgstr "Handmatig toegekend"
 
 msgid "Derived from fencer classification"
-msgstr "Afgeleid van de schermer klassementen"
+msgstr "Afgeleid van de schermerklassement"
 
 msgid "when unknown"
-msgstr ""
+msgstr "Indien onbekend"
 
 msgid "Table printing"
 msgstr "tableau printen"
 
 msgid "<b><big>How to print?</big></b>"
-msgstr ""
+msgstr "Hoe te printen?"
 
 msgid "The table"
 msgstr "De tableau"
@@ -600,7 +600,7 @@ msgid ""
 "<b><big>Which score sheets of the selected table do you want to print?</"
 "big></b>"
 msgstr ""
-"<b><big>Welke wedstrijden van de geselecteerde tableau wil u printen ?</"
+"<b><big>Welke scoreformulier van het geselecteerde tableau wil u printen ?</"
 "big></b>"
 
 msgid "All the score sheets"
@@ -610,7 +610,7 @@ msgid "The pending score sheets"
 msgstr "Wedstrijdformulieren in wacht"
 
 msgid "<b>Match</b>"
-msgstr "<b>Westrijd</b>"
+msgstr "Partij"
 
 msgid "A fencer"
 msgstr "Schermer A"
@@ -619,7 +619,7 @@ msgid "B fencer"
 msgstr "Schermer B"
 
 msgid "<b>Score</b>"
-msgstr "<b>Score</b>"
+msgstr "<b>Uitslag</b>"
 
 msgid "Add"
 msgstr "Toevoegen"
@@ -649,10 +649,10 @@ msgid "Export to <b>PDF</b>"
 msgstr "Opslaan als <b>PDF</b>"
 
 msgid "Winner's place"
-msgstr ""
+msgstr "Plaats winnaar"
 
 msgid "<b>Place shifting</b>"
-msgstr ""
+msgstr "plaatsverschuiving"
 
 msgid "Name"
 msgstr "Naam:"
@@ -661,7 +661,7 @@ msgid "Number"
 msgstr "Aantal"
 
 msgid "Pool sheets printing"
-msgstr "Afdrukken Poule bladen"
+msgstr "afdrukken Pouleformulieren"
 
 msgid "<b><big>Print...</big></b>"
 msgstr "<b><big>Printen...</big></b>"
@@ -673,19 +673,19 @@ msgid "Only the selected pool"
 msgstr "Enkel de geselecteerde poule"
 
 msgid "<b>What?</b>"
-msgstr "<b>Wat ?</b>"
+msgstr "<b>Wat?</b>"
 
 msgid "For arbitration"
 msgstr "Voor de scheidsrechter"
 
 msgid "Matches watermarked"
-msgstr "Gevechten als watermerk"
+msgstr "partijen met watermerk"
 
 msgid "For the bulletin board"
 msgstr "Om te tonen"
 
 msgid "<b>For what?</b>"
-msgstr "<b>Waarom ?</b>"
+msgstr "<b>Waarom?</b>"
 
 msgid "Automatic stuffing"
 msgstr "Automatisch aanvullen"
@@ -700,26 +700,26 @@ msgid "Content designed for the referees."
 msgstr "Speciale inhoud voor scheidsrechters"
 
 msgid "Promoted"
-msgstr ""
+msgstr "gepromoveerd"
 
 msgid "Eliminated"
 msgstr "Geëlimineerd"
 
 msgid "Fill in a match"
-msgstr "match invoeren"
+msgstr "partij invoeren"
 
 msgid ""
 "Fill in all the scores randomly.\n"
 "To activate/deactivate this button, go to the properties of the competition."
 msgstr ""
-"Alle wedstrijden van de tableau vervangen door willekeurige scores.\n"
-"Om deze knop te activeren/desactiveren, ga naar de competitie eigenschappen"
+"Alle partijen van het tableau vervangen door willekeurige scores.\n"
+"Om deze knop te activeren/deactiveren, ga naar de competitie-eigenschappen"
 
 msgid "From"
-msgstr "Vanaf"
+msgstr "vanaf"
 
 msgid "To"
-msgstr "Tot"
+msgstr "Naar"
 
 msgid "For place"
 msgstr "Voor plaats"
@@ -729,8 +729,8 @@ msgstr "Zoom"
 
 msgid "Mask or unmask some data type as well as define their display order."
 msgstr ""
-"Toestaan om bepaalde velden te tonen of te verbergen om de sortering te "
-"definieren"
+"toestaan om bepaalde velden te tonen of te verbergen en om de sortering te "
+"bepalen."
 
 msgid "Print"
 msgstr "Printen"
@@ -742,14 +742,14 @@ msgid "Fencers / pools"
 msgstr "Schermers / Poules"
 
 msgid "Swapping"
-msgstr "Spreiding"
+msgstr "verwisselen"
 
 msgid ""
 "Fencing tournament management software.\n"
 "\n"
 "\n"
 msgstr ""
-"Schermtornooi management software\n"
+"Schermtoernooi beheer software\n"
 "\n"
 "\n"
 
@@ -757,41 +757,41 @@ msgid "WPA"
 msgstr "WPA"
 
 msgid "Security"
-msgstr ""
+msgstr "Beveiliging"
 
 msgid "Passphrase"
-msgstr "Wachtwoord"
+msgstr "Wachtzin"
 
 msgid ""
 "Enter your WIFI network settings here.\n"
 "They will be used to automatically configure\n"
 "the smarthphones running <b>SmartPoule</b>"
 msgstr ""
-"Voer uw WIFI instellingen hier in,\n"
+"Voer uw WIFI instellingen hier in.\n"
 "Ze zullen worden gebruikt om de \n"
 "smartphones met <b>SmartPoule</b>\n"
-"automatisch in te configureren"
+"automatisch te configureren."
 
 msgid "User"
 msgstr "Gebruiker"
 
 msgid "Password"
-msgstr "Paswoord"
+msgstr "Wachtwoord"
 
 msgid "FTP server"
-msgstr "FTP server"
+msgstr "FTP-server"
 
 msgid "<b>Web site</b>"
-msgstr "<b>Website</b>"
+msgstr "<b>website</b>"
 
 msgid "<b>Video server</b>"
-msgstr ""
+msgstr "video-server"
 
 msgid "BellePoule - Fencing tournament"
-msgstr "BellePoule - Schermtornooi"
+msgstr "BellePoule - Schermtoernooi"
 
 msgid "File"
-msgstr "Bestand"
+msgstr "bestand"
 
 msgid "Recently opened"
 msgstr "Recent geopend"
@@ -800,13 +800,13 @@ msgid "Backup"
 msgstr "Backup"
 
 msgid "Backup files location..."
-msgstr "Locatie backup bestanden"
+msgstr "Locatie backupbestanden"
 
 msgid "Activate"
 msgstr "Activeer"
 
 msgid "Deactivate"
-msgstr "Deaktiveren"
+msgstr "Deactiveer"
 
 msgid "Referees"
 msgstr "scheidsrechters"
@@ -818,7 +818,7 @@ msgid "Print payment book"
 msgstr "print betalingsbewijs"
 
 msgid "Ecosystem"
-msgstr ""
+msgstr "Omgeving"
 
 msgid "WIFI"
 msgstr "WIFI"
@@ -839,37 +839,40 @@ msgid "User manual"
 msgstr "Gebruikershandleiding"
 
 msgid "Fencer file template (.csv)"
-msgstr "Schermers Fiche template(.csv)"
+msgstr "Schermers bestandssjabloon(.csv)"
 
 msgid ""
 "Scan this code with <b>SmartPoule</b>\n"
 "to make your smarphone\n"
 "a score sheet scanner."
 msgstr ""
+"Scan deze code met <b>SmartPoule</b>﻿\n"
+"om van uw smartphone\n"
+"een scoreformulier te maken."
 
 msgid "<b>Score sheet scanner</b>"
-msgstr ""
+msgstr "Scanner scoreformulier"
 
 msgid "Form"
-msgstr ""
+msgstr "formulier"
 
 msgid "Date of competition"
-msgstr "Competitiedatum"
+msgstr "competitiedatum"
 
 msgid "Competition properties"
-msgstr "Competitie eigenschappen"
+msgstr "Competitie-eigenschappen"
 
 msgid "Weapon"
 msgstr "Wapen"
 
 msgid "Gender"
-msgstr "Sex"
+msgstr "Sexe"
 
 msgid "Category"
-msgstr "Categorie"
+msgstr "categorie"
 
 msgid "Level"
-msgstr ""
+msgstr "Nivo"
 
 msgid "Individual"
 msgstr "Individueel"
@@ -881,44 +884,44 @@ msgid "<b>Type</b>"
 msgstr "<b>Type</b>"
 
 msgid "Title"
-msgstr "Titel"
+msgstr "Functie"
 
 msgid "Organizer"
-msgstr "Organisator"
+msgstr "organisator"
 
 msgid "Web site"
 msgstr "Website"
 
 msgid "Location"
-msgstr "Plaats"
+msgstr "locatie"
 
 msgid "<b>Overviews</b>"
-msgstr "<b>Overzicht</b>"
+msgstr "overzicht"
 
 msgid "Date"
-msgstr "Datum"
+msgstr "datum"
 
 msgid "Scratch"
 msgstr "Scratch"
 
 msgid "Start"
-msgstr "Start"
+msgstr "start"
 
 msgid "<b>Date / Time</b>"
-msgstr "<b>Datum / Uurregeling</b>"
+msgstr "<b>datum/tijd</b>"
 
 msgid "Allow"
-msgstr "Toestaan"
+msgstr "toestaan"
 
 msgid "Forbid"
-msgstr "Verbieden"
+msgstr "verbied"
 
 msgid ""
 "Automatic\n"
 "score\n"
 "stuffing"
 msgstr ""
-"Automatisch\n"
+"automatisch\n"
 "vullen\n"
 "van scores"
 
@@ -929,19 +932,19 @@ msgid "Event"
 msgstr "Gebeurtenis"
 
 msgid "Save the current state of the competition."
-msgstr "Huidige staat van de competitie opslaan"
+msgstr "huidige staat van de competitie opslaan"
 
 msgid "To specify the features of the competition."
-msgstr "De kenmerken van de competitie specificeren"
+msgstr "de kenmerken van de competitie specificeren"
 
 msgid "Man"
 msgstr "Man"
 
 msgid "U16"
-msgstr "Kadet"
+msgstr "U16"
 
 msgid "Import referee file"
-msgstr "importeer scheidsrechtersfiche"
+msgstr "importeer scheidsrechtersbestand"
 
 #~ msgid "Tous les fichiers"
 #~ msgstr "Alle bestanden"

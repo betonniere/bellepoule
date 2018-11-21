@@ -138,6 +138,8 @@ Tournament::Tournament (gchar *filename)
                                               "Jihwan Cho            (Korean)\n"
                                               "Marijn Somers         (Dutch)\n"
                                               "Werner Huysmans       (Dutch)\n"
+                                              "Frans Hoeberechts     (Dutch)\n"
+                                              "Chris Raymaekers      (Dutch)\n"
                                               "Farid Elkhalki        (Japanese)\n"
                                               "Jean-François Brun    (Japanese)\n"
                                               "Adolpho Jayme         (Spanish)\n"
@@ -156,6 +158,7 @@ Tournament::Tournament (gchar *filename)
                                               "Alcedo Attis          (Hungarian)\n"
                                               "Simon Dobelsek        (Slovenian)\n"
                                               "Ibon Santisteban      (Basque)\n"
+                                              "Gabriel Puig          (Catalan)\n"
                                               "Ben Haeberli          (German)");
 
     gtk_about_dialog_set_translator_credits (GTK_ABOUT_DIALOG (w),
