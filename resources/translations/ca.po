@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2018-07-24 16:19+0000\n"
-"Last-Translator: Gabriel Puig <Unknown>\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-07 00:36+0000\n"
+"Last-Translator: betonniere <Unknown>\n"
 "Language-Team: Catalan (Valencian) <ca@valencia@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-07-25 05:37+0000\n"
-"X-Generator: Launchpad (build 18730)\n"
+"X-Launchpad-Export-Date: 2019-02-08 05:33+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr "Text estès"
@@ -73,6 +73,9 @@ msgstr "Arxius de tiradors"
 msgid "Referee files"
 msgstr "Arxiu d'àrbitres"
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr "Llista d'inscrits"
 
@@ -124,9 +127,6 @@ msgstr "Desmarca els tiradors absents de l'equip"
 
 msgid "General classification"
 msgstr "Classificació general"
-
-msgid "Choose a target file..."
-msgstr "Seleccione un arxiu destí"
 
 msgid "All FFF files (.FFF)"
 msgstr "Tots els arxius FFF (.FFF)"
@@ -184,6 +184,16 @@ msgstr "Altre"
 
 msgid "Choose a file..."
 msgstr "Trie un arxiu..."
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr "Arxius BellePoule (.cotcot)"
@@ -263,8 +273,8 @@ msgstr "Reinicie BellePoule perquè aquest canvi faça efecte"
 msgid "Choose a competion file to open... "
 msgstr "Trie un arxiu de competició per a obrir... "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Arxius de competició (.cotcot / .xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "Arxius de competició (.cotcot / .xml / .frd)"
 
 msgid "Recently opened files"
 msgstr "Arxius oberts recentment"
@@ -286,29 +296,6 @@ msgstr "Eixir de BellePoule?"
 
 msgid "All the unsaved competions will be lost."
 msgstr "Totes les competicions no guardades es perdran."
-
-#, c-format
-msgid "Round #%d"
-msgstr "Ronda n %d"
-
-msgid "Formula"
-msgstr "Fórmula"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Està segur que vol cancel·lar la ronda actual?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Tornar a la ronda anterior?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "Tots els valors introduïts en aquesta ronda seran cancel·lats"
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>S'ha excedit la quota a causa d'un empat.\n"
-"Desitja afegir una ronda de desempat?</big></b>"
 
 msgid "ref"
 msgstr "arb"
@@ -334,6 +321,9 @@ msgstr "sexe"
 msgid "country"
 msgstr "país"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr "lliga"
 
@@ -354,6 +344,9 @@ msgstr "nivell"
 
 msgid "ranking"
 msgstr "classificació"
+
+msgid "rating"
+msgstr ""
 
 msgid "presence"
 msgstr "presencia"
@@ -432,6 +425,29 @@ msgstr "Acceptar"
 
 msgid "Manual"
 msgstr "Manual"
+
+#, c-format
+msgid "Round #%d"
+msgstr "Ronda n %d"
+
+msgid "Formula"
+msgstr "Fórmula"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Està segur que vol cancel·lar la ronda actual?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Tornar a la ronda anterior?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "Tots els valors introduïts en aquesta ronda seran cancel·lats"
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>S'ha excedit la quota a causa d'un empat.\n"
+"Desitja afegir una ronda de desempat?</big></b>"
 
 msgid "Pools arrangement"
 msgstr "Distribució de poules"
@@ -581,6 +597,23 @@ msgstr "Deduït de la classificació del tirador"
 msgid "when unknown"
 msgstr "Quan no estiga determinat"
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+"Mostrar o ocultar certes dades, així com definir l'ordre en el qual "
+"apareixen."
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Number of pools"
+msgstr "Nombre de Poules"
+
+msgid "Fencers / pools"
+msgstr "Tiradors / Poules"
+
+msgid "Swapping"
+msgstr "Intercanvi"
+
 msgid "Table printing"
 msgstr "Impressió de la taula"
 
@@ -637,6 +670,9 @@ msgstr "Ronda anterior"
 msgid "Next round"
 msgstr "Pròxima ronda"
 
+msgid "Choose a target file..."
+msgstr "Seleccione un arxiu destí"
+
 msgid "Export to <b>HTML</b>"
 msgstr "Exportar a <b>HTML</b>"
 
@@ -646,11 +682,11 @@ msgstr "Exportar a <b>FFF</b>"
 msgid "Export to <b>PDF</b>"
 msgstr "Exportar a <b>PDF</b>"
 
-msgid "Winner's place"
-msgstr "Posició del guanyador"
-
 msgid "Place shifting"
 msgstr "Canvi de posició"
+
+msgid "Winner's place"
+msgstr "Posició del guanyador"
 
 msgid "Name"
 msgstr "Nom"
@@ -725,22 +761,13 @@ msgstr "Per posició"
 msgid "Zoom"
 msgstr "Zoom"
 
-msgid "Mask or unmask some data type as well as define their display order."
+msgid "Label "
 msgstr ""
-"Mostrar o ocultar certes dades, així com definir l'ordre en el qual "
-"apareixen."
 
-msgid "Print"
-msgstr "Imprimir"
-
-msgid "Number of pools"
-msgstr "Nombre de Poules"
-
-msgid "Fencers / pools"
-msgstr "Tiradors / Poules"
-
-msgid "Swapping"
-msgstr "Intercanvi"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
+msgstr ""
 
 msgid ""
 "Fencing tournament management software.\n"
@@ -924,6 +951,9 @@ msgstr ""
 
 msgid "<b>Scores</b>"
 msgstr "<b>Resultats</b>"
+
+msgid "New competition"
+msgstr ""
 
 msgid "Event"
 msgstr "Esdeveniment"

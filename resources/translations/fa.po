@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2017-08-15 02:39+0000\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-07 00:36+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: Persian <fa@li.org>\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2019-02-08 05:33+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr "متن بلند"
@@ -73,6 +73,9 @@ msgstr "پرونده های شمشیربازی"
 msgid "Referee files"
 msgstr "پرونده های داوری"
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr "فهرست ثبت شده"
 
@@ -124,9 +127,6 @@ msgstr "تیک بازیکنان غایب را تیم را بردارید."
 
 msgid "General classification"
 msgstr "رده بندی کلی"
-
-msgid "Choose a target file..."
-msgstr "پرونده مورد نظر را انتخاب کنید..."
 
 msgid "All FFF files (.FFF)"
 msgstr "تمام پرونده های اف اف اف (.FFF)"
@@ -184,6 +184,16 @@ msgstr "سایر"
 
 msgid "Choose a file..."
 msgstr "یک پرونده انتخاب کنید..."
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr "(.cotcot) BellePoule پرونده های"
@@ -263,8 +273,8 @@ msgstr "راه اندازی مجدد BellePoule برای بارگذاری این
 msgid "Choose a competion file to open... "
 msgstr "برای باز شدن یک مسابقه پرونده ای را انتخاب کنید... "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "پرونده های مسابقه (cotcot / .xml.)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "پرونده های مسابقه (.cotcot / .xml / .frd)"
 
 msgid "Recently opened files"
 msgstr "آخرین پرونده های باز شده"
@@ -286,29 +296,6 @@ msgstr "خروج از BellePoule"
 
 msgid "All the unsaved competions will be lost."
 msgstr "تمام مسابقات ذخیره نشده از دست خواهد رفت"
-
-#, c-format
-msgid "Round #%d"
-msgstr "#%d دور"
-
-msgid "Formula"
-msgstr "فرمول"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b> <big> آیا واقعا می خواهید دور فعلی را لغو کنید؟ </big> </b>"
-
-msgid "Go back to the previous round?"
-msgstr "بازگشت به مرحله قبلی؟"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "تمام ورودی های این دور لغو خواهد شد."
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>بدلیل وجود مشکل، سهمیه بیش از حد مجاز است\n"
-"آیا میخواهید یک دور اضافی اضافه شود؟</big></b>"
 
 msgid "ref"
 msgstr "داور"
@@ -334,6 +321,9 @@ msgstr "جنسیت"
 msgid "country"
 msgstr "کشور"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr "لیگ"
 
@@ -354,6 +344,9 @@ msgstr "سطح"
 
 msgid "ranking"
 msgstr "رتبه بندی"
+
+msgid "rating"
+msgstr ""
 
 msgid "presence"
 msgstr "حضور"
@@ -432,6 +425,29 @@ msgstr "تایید"
 
 msgid "Manual"
 msgstr "دستی"
+
+#, c-format
+msgid "Round #%d"
+msgstr "#%d دور"
+
+msgid "Formula"
+msgstr "فرمول"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b> <big> آیا واقعا می خواهید دور فعلی را لغو کنید؟ </big> </b>"
+
+msgid "Go back to the previous round?"
+msgstr "بازگشت به مرحله قبلی؟"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "تمام ورودی های این دور لغو خواهد شد."
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>بدلیل وجود مشکل، سهمیه بیش از حد مجاز است\n"
+"آیا میخواهید یک دور اضافی اضافه شود؟</big></b>"
 
 msgid "Pools arrangement"
 msgstr "ترتیب جداول"
@@ -581,6 +597,22 @@ msgstr "گرفته شده از رده بندی شمشیربازان"
 msgid "when unknown"
 msgstr "زمان نامعلوم"
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+"پنهان یا ظاهر کردن برخی از انواع داده ها و نیز تعیین نظم صفحه نمایش آنها."
+
+msgid "Print"
+msgstr "چاپ"
+
+msgid "Number of pools"
+msgstr "شماره جدول"
+
+msgid "Fencers / pools"
+msgstr "شمشیربازان / جداول"
+
+msgid "Swapping"
+msgstr "تعویض"
+
 msgid "Table printing"
 msgstr "چاپ جدول"
 
@@ -637,6 +669,9 @@ msgstr "مرحله قبلی"
 msgid "Next round"
 msgstr "مرحله بعدی"
 
+msgid "Choose a target file..."
+msgstr "پرونده مورد نظر را انتخاب کنید..."
+
 msgid "Export to <b>HTML</b>"
 msgstr "خروجی بصورت <b>HTML</b>"
 
@@ -646,10 +681,10 @@ msgstr "خروجی بصورت <b>FFF</b>"
 msgid "Export to <b>PDF</b>"
 msgstr "خروجی بصورت <b>PDF</b>"
 
-msgid "Winner's place"
+msgid "Place shifting"
 msgstr ""
 
-msgid "Place shifting"
+msgid "Winner's place"
 msgstr ""
 
 msgid "Name"
@@ -725,21 +760,13 @@ msgstr "برای جایگاه"
 msgid "Zoom"
 msgstr "بزرگنمایی"
 
-msgid "Mask or unmask some data type as well as define their display order."
+msgid "Label "
 msgstr ""
-"پنهان یا ظاهر کردن برخی از انواع داده ها و نیز تعیین نظم صفحه نمایش آنها."
 
-msgid "Print"
-msgstr "چاپ"
-
-msgid "Number of pools"
-msgstr "شماره جدول"
-
-msgid "Fencers / pools"
-msgstr "شمشیربازان / جداول"
-
-msgid "Swapping"
-msgstr "تعویض"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
+msgstr ""
 
 msgid ""
 "Fencing tournament management software.\n"
@@ -923,6 +950,9 @@ msgstr ""
 
 msgid "<b>Scores</b>"
 msgstr "<b>امتیازات</b>"
+
+msgid "New competition"
+msgstr ""
 
 msgid "Event"
 msgstr "رویداد"

@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2017-07-17 01:45+0000\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-07 00:37+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: Slovenian <sl@li.org>\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2019-02-08 05:33+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr "Dolgo besedilo"
@@ -73,6 +73,9 @@ msgstr "Datoteke sabljačev"
 msgid "Referee files"
 msgstr "Datoteke sodnikov"
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr "Seznam prijavljenih"
 
@@ -124,9 +127,6 @@ msgstr "Odizberi odsotne iz ekipe."
 
 msgid "General classification"
 msgstr "Splošna klasifikacija"
-
-msgid "Choose a target file..."
-msgstr "Izberi ciljno datoteko..."
 
 msgid "All FFF files (.FFF)"
 msgstr "Vse FFF datoteke"
@@ -184,6 +184,16 @@ msgstr "Drugo"
 
 msgid "Choose a file..."
 msgstr "Izberi datoteko ..."
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr "Datoteke BellePoule (.cotcot)"
@@ -263,8 +273,8 @@ msgstr "Ponovni zagon programa je potreben za izvršitev spremembe"
 msgid "Choose a competion file to open... "
 msgstr "Izberi datoteko tekmovanja... "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Datoteke tekmovanj (.cotcot / .xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "Datoteke tekmovanj (.cotcot / .xml / .frd)"
 
 msgid "Recently opened files"
 msgstr "Nedavno odprte datoteke"
@@ -286,29 +296,6 @@ msgstr "Zapri BellePoule?"
 
 msgid "All the unsaved competions will be lost."
 msgstr "Vsa neshranjena tekmovanja bodo izgubljena."
-
-#, c-format
-msgid "Round #%d"
-msgstr "Runda #%d"
-
-msgid "Formula"
-msgstr "Formula"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Ali želiš preklicati trenutno rundo?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Nazaj na prejšno rundo?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "Vsi vnosi trenutne runde bodo preklicani"
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>Zaradi izenačenih mest je kvota prekoračena. Želite dodati odločilno "
-"rundo?</big></b>"
 
 msgid "ref"
 msgstr "sodnik"
@@ -334,6 +321,9 @@ msgstr "spol"
 msgid "country"
 msgstr "država"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr "liga"
 
@@ -354,6 +344,9 @@ msgstr "nivo"
 
 msgid "ranking"
 msgstr "rang"
+
+msgid "rating"
+msgstr ""
 
 msgid "presence"
 msgstr "prisotnost"
@@ -432,6 +425,29 @@ msgstr ""
 
 msgid "Manual"
 msgstr ""
+
+#, c-format
+msgid "Round #%d"
+msgstr "Runda #%d"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Ali želiš preklicati trenutno rundo?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Nazaj na prejšno rundo?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "Vsi vnosi trenutne runde bodo preklicani"
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>Zaradi izenačenih mest je kvota prekoračena. Želite dodati odločilno "
+"rundo?</big></b>"
 
 msgid "Pools arrangement"
 msgstr ""
@@ -581,6 +597,21 @@ msgstr ""
 msgid "when unknown"
 msgstr ""
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Number of pools"
+msgstr ""
+
+msgid "Fencers / pools"
+msgstr ""
+
+msgid "Swapping"
+msgstr ""
+
 msgid "Table printing"
 msgstr ""
 
@@ -637,6 +668,9 @@ msgstr ""
 msgid "Next round"
 msgstr ""
 
+msgid "Choose a target file..."
+msgstr "Izberi ciljno datoteko..."
+
 msgid "Export to <b>HTML</b>"
 msgstr ""
 
@@ -646,10 +680,10 @@ msgstr ""
 msgid "Export to <b>PDF</b>"
 msgstr ""
 
-msgid "Winner's place"
+msgid "Place shifting"
 msgstr ""
 
-msgid "Place shifting"
+msgid "Winner's place"
 msgstr ""
 
 msgid "Name"
@@ -723,19 +757,12 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-msgid "Mask or unmask some data type as well as define their display order."
+msgid "Label "
 msgstr ""
 
-msgid "Print"
-msgstr ""
-
-msgid "Number of pools"
-msgstr ""
-
-msgid "Fencers / pools"
-msgstr ""
-
-msgid "Swapping"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
 msgstr ""
 
 msgid ""
@@ -907,6 +934,9 @@ msgid ""
 msgstr ""
 
 msgid "<b>Scores</b>"
+msgstr ""
+
+msgid "New competition"
 msgstr ""
 
 msgid "Event"

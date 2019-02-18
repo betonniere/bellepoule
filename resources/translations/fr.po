@@ -6,16 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2018-09-09 20:14+0000\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-17 17:23+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-09-10 06:04+0000\n"
-"X-Generator: Launchpad (build 18767)\n"
+"X-Launchpad-Export-Date: 2019-02-18 04:37+0000\n"
+"X-Generator: Launchpad (build 18878)\n"
 "X-Poedit-Language: French\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
@@ -74,6 +74,9 @@ msgstr "Fichiers de tireurs"
 msgid "Referee files"
 msgstr "Fichiers d'arbitres"
 
+msgid "The imported FFF file has encoding errors."
+msgstr "Le fichier FFF importé contient des erreurs d'encodage."
+
 msgid "List of registered"
 msgstr "Liste des inscrits"
 
@@ -126,9 +129,6 @@ msgstr "Décochez les tireurs absents de l'équipe."
 
 msgid "General classification"
 msgstr "Classement général"
-
-msgid "Choose a target file..."
-msgstr "Choisissez un fichier de destination..."
 
 msgid "All FFF files (.FFF)"
 msgstr "Tous les fichiers FFF (.FFF)"
@@ -186,6 +186,20 @@ msgstr "Autre"
 
 msgid "Choose a file..."
 msgstr "Choisir un fichier..."
+
+msgid "GREG alert"
+msgstr "Alerte GREG"
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
+"Il est recommandé de renseigner un label en cas de publication sur GREG (www."
+"escrime-info.com).\n"
+"\n"
+"Réafficher la fiche pour le renseigner ?"
 
 msgid "BellePoule files (.cotcot)"
 msgstr "Les fichiers BellePoule (.cotcot)"
@@ -265,8 +279,8 @@ msgstr "Redémarrez BellePoule pour appliquer les changements"
 msgid "Choose a competion file to open... "
 msgstr "Choisissez un fichier de compétition à ouvrir... "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Fichiers de compétition (.cotcot / .xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "Fichiers de compétition (.cotcot / .xml / .frd)"
 
 msgid "Recently opened files"
 msgstr "Fichiers récemment ouverts"
@@ -288,29 +302,6 @@ msgstr "Quitter BellePoule ?"
 
 msgid "All the unsaved competions will be lost."
 msgstr "Toutes les compétitions non sauvegardées seront perdues."
-
-#, c-format
-msgid "Round #%d"
-msgstr "Tour n° %d"
-
-msgid "Formula"
-msgstr "Formule"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Voulez-vous vraiment annuler la phase actuelle ?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Revenir à la phase précédente ?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "Toutes les saisies de cette phase seront annulées."
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>Le quota n'est pas respecté à cause d'égalités.\n"
-"Voulez-vous ajouter un tour de barrage ?</big></b>"
 
 msgid "ref"
 msgstr "réf"
@@ -336,6 +327,9 @@ msgstr "sexe"
 msgid "country"
 msgstr "nation"
 
+msgid "region"
+msgstr "region"
+
 msgid "league"
 msgstr "CID"
 
@@ -356,6 +350,9 @@ msgstr "niveau"
 
 msgid "ranking"
 msgstr "classement"
+
+msgid "rating"
+msgstr "cote"
 
 msgid "presence"
 msgstr "présence"
@@ -434,6 +431,29 @@ msgstr "OK"
 
 msgid "Manual"
 msgstr "Manuelle"
+
+#, c-format
+msgid "Round #%d"
+msgstr "Tour n° %d"
+
+msgid "Formula"
+msgstr "Formule"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Voulez-vous vraiment annuler la phase actuelle ?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Revenir à la phase précédente ?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "Toutes les saisies de cette phase seront annulées."
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>Le quota n'est pas respecté à cause d'égalités.\n"
+"Voulez-vous ajouter un tour de barrage ?</big></b>"
 
 msgid "Pools arrangement"
 msgstr "Composition des poules"
@@ -583,6 +603,23 @@ msgstr "Dérivé des classements individuels"
 msgid "when unknown"
 msgstr "si inconnu"
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+"Permet d'afficher et de masquer certaines données ainsi que de redéfinir "
+"leur ordre d'affichage."
+
+msgid "Print"
+msgstr "Imprimer"
+
+msgid "Number of pools"
+msgstr "Nombre de poules"
+
+msgid "Fencers / pools"
+msgstr "Tireurs / poules"
+
+msgid "Swapping"
+msgstr "Décalage"
+
 msgid "Table printing"
 msgstr "Impression du tableau"
 
@@ -640,6 +677,9 @@ msgstr "Tour précédent"
 msgid "Next round"
 msgstr "Tour suivant"
 
+msgid "Choose a target file..."
+msgstr "Choisissez un fichier de destination..."
+
 msgid "Export to <b>HTML</b>"
 msgstr "Exporter en <b>HTML</b>"
 
@@ -649,11 +689,11 @@ msgstr "Exporter en <b>FFF</b>"
 msgid "Export to <b>PDF</b>"
 msgstr "Exporter en <b>PDF</b>"
 
-msgid "Winner's place"
-msgstr "Place du vainqueur"
-
 msgid "Place shifting"
 msgstr "Décalage du classement"
+
+msgid "Winner's place"
+msgstr "Place du vainqueur"
 
 msgid "Name"
 msgstr "Nom"
@@ -729,22 +769,15 @@ msgstr "Pour la place"
 msgid "Zoom"
 msgstr "Zoom :"
 
-msgid "Mask or unmask some data type as well as define their display order."
+msgid "Label "
+msgstr "Label "
+
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
 msgstr ""
-"Permet d'afficher et de masquer certaines données ainsi que de redéfinir "
-"leur ordre d'affichage."
-
-msgid "Print"
-msgstr "Imprimer"
-
-msgid "Number of pools"
-msgstr "Nombre de poules"
-
-msgid "Fencers / pools"
-msgstr "Tireurs / poules"
-
-msgid "Swapping"
-msgstr "Décalage"
+"Utilisé par GREG pour distinguer\n"
+"les compétitions issues de scission."
 
 msgid ""
 "Fencing tournament management software.\n"
@@ -928,6 +961,9 @@ msgstr ""
 
 msgid "<b>Scores</b>"
 msgstr "<b>Scores</b>"
+
+msgid "New competition"
+msgstr "Nouvelle compétition"
 
 msgid "Event"
 msgstr "Événement"

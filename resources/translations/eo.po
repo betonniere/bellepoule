@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
 "PO-Revision-Date: 2015-04-07 21:49+0000\n"
 "Last-Translator: Eliovir <Unknown>\n"
 "Language-Team: Esperanto <eo@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2019-02-07 05:34+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr ""
@@ -70,6 +70,9 @@ msgstr ""
 msgid "Referee files"
 msgstr ""
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr ""
 
@@ -120,9 +123,6 @@ msgid "Untick the absent players of the team."
 msgstr ""
 
 msgid "General classification"
-msgstr ""
-
-msgid "Choose a target file..."
 msgstr ""
 
 msgid "All FFF files (.FFF)"
@@ -181,6 +181,16 @@ msgstr ""
 
 msgid "Choose a file..."
 msgstr "Elekti dosieron..."
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-"
+"info.com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr ""
@@ -260,7 +270,7 @@ msgstr ""
 msgid "Choose a competion file to open... "
 msgstr ""
 
-msgid "Competition files (.cotcot / .xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
 msgstr ""
 
 msgid "Recently opened files"
@@ -282,27 +292,6 @@ msgid "Quit BellePoule?"
 msgstr ""
 
 msgid "All the unsaved competions will be lost."
-msgstr ""
-
-#, c-format
-msgid "Round #%d"
-msgstr ""
-
-msgid "Formula"
-msgstr "Formulo"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr ""
-
-msgid "Go back to the previous round?"
-msgstr ""
-
-msgid "All the inputs of this round will be cancelled."
-msgstr ""
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
 msgstr ""
 
 msgid "ref"
@@ -329,6 +318,9 @@ msgstr ""
 msgid "country"
 msgstr "lando"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr ""
 
@@ -348,6 +340,9 @@ msgid "level"
 msgstr "nivelo"
 
 msgid "ranking"
+msgstr ""
+
+msgid "rating"
 msgstr ""
 
 msgid "presence"
@@ -427,6 +422,27 @@ msgstr "Bone"
 
 msgid "Manual"
 msgstr "Permane"
+
+#, c-format
+msgid "Round #%d"
+msgstr ""
+
+msgid "Formula"
+msgstr "Formulo"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr ""
+
+msgid "Go back to the previous round?"
+msgstr ""
+
+msgid "All the inputs of this round will be cancelled."
+msgstr ""
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
 
 msgid "Pools arrangement"
 msgstr ""
@@ -576,6 +592,21 @@ msgstr ""
 msgid "when unknown"
 msgstr ""
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Number of pools"
+msgstr ""
+
+msgid "Fencers / pools"
+msgstr ""
+
+msgid "Swapping"
+msgstr ""
+
 msgid "Table printing"
 msgstr ""
 
@@ -632,6 +663,9 @@ msgstr ""
 msgid "Next round"
 msgstr ""
 
+msgid "Choose a target file..."
+msgstr ""
+
 msgid "Export to <b>HTML</b>"
 msgstr ""
 
@@ -641,10 +675,10 @@ msgstr ""
 msgid "Export to <b>PDF</b>"
 msgstr ""
 
-msgid "Winner's place"
+msgid "Place shifting"
 msgstr ""
 
-msgid "Place shifting"
+msgid "Winner's place"
 msgstr ""
 
 msgid "Name"
@@ -718,19 +752,12 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-msgid "Mask or unmask some data type as well as define their display order."
+msgid "Label "
 msgstr ""
 
-msgid "Print"
-msgstr ""
-
-msgid "Number of pools"
-msgstr ""
-
-msgid "Fencers / pools"
-msgstr ""
-
-msgid "Swapping"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
 msgstr ""
 
 msgid ""
@@ -902,6 +929,9 @@ msgid ""
 msgstr ""
 
 msgid "<b>Scores</b>"
+msgstr ""
+
+msgid "New competition"
 msgstr ""
 
 msgid "Event"

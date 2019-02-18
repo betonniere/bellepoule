@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2017-07-17 01:46+0000\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-07 00:36+0000\n"
 "Last-Translator: Ibon Santisteban <LiGNUx@gmx.com>\n"
 "Language-Team: Basque <eu@li.org>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2019-02-08 05:33+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr "Testu luzea"
@@ -73,6 +73,9 @@ msgstr "Esgrimalari-fitxategiak"
 msgid "Referee files"
 msgstr "Epaile-fitxategiak"
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr "Erregistratuen zerrenda"
 
@@ -124,9 +127,6 @@ msgstr "Etorri ez diren taldekideei marka kendu."
 
 msgid "General classification"
 msgstr "Sailkapen orokorra"
-
-msgid "Choose a target file..."
-msgstr "Hautatu helburuko fitxategi bat..."
 
 msgid "All FFF files (.FFF)"
 msgstr "FFF fitxategi guztiak (.FFF)"
@@ -184,6 +184,16 @@ msgstr "Besterik"
 
 msgid "Choose a file..."
 msgstr "Fitxategi bat hautatu..."
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr "BellePoule fitxategiak (.cotcot)"
@@ -263,8 +273,8 @@ msgstr "BellePoule berrabiarazi aldaketak eragina izateko"
 msgid "Choose a competion file to open... "
 msgstr "Hautatu irekitzeko txapelketa-fitxategia... "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Txapelketa fitxategiak (.cotcot / .xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "Txapelketa fitxategiak (.cotcot / .xml / .frd)"
 
 msgid "Recently opened files"
 msgstr "Duela gutxi irekitako fitxategiak"
@@ -286,29 +296,6 @@ msgstr "BellePoule itxi?"
 
 msgid "All the unsaved competions will be lost."
 msgstr "Gorde gabeko txapelketa guztiak galduko dira"
-
-#, c-format
-msgid "Round #%d"
-msgstr "%d. fasea"
-
-msgid "Formula"
-msgstr "Formula"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Ziur zaude uneko fasea ezeztatu nahi duzula?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Aurreko fasera joan?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "Fase honetan sartutako datuak galduko dira."
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>Berdinketak direla eta, kuota gainetsi da.\n"
-"Berdinketa hausteko fase bat gehitu nahi duzu?</big></b>"
 
 msgid "ref"
 msgstr "erref"
@@ -334,6 +321,9 @@ msgstr "sexua"
 msgid "country"
 msgstr "herrialdea"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr "liga"
 
@@ -354,6 +344,9 @@ msgstr "maila"
 
 msgid "ranking"
 msgstr "sailkapena"
+
+msgid "rating"
+msgstr ""
 
 msgid "presence"
 msgstr "presentzia"
@@ -432,6 +425,29 @@ msgstr "Ados"
 
 msgid "Manual"
 msgstr "Eskuzkoa"
+
+#, c-format
+msgid "Round #%d"
+msgstr "%d. fasea"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Ziur zaude uneko fasea ezeztatu nahi duzula?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Aurreko fasera joan?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "Fase honetan sartutako datuak galduko dira."
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>Berdinketak direla eta, kuota gainetsi da.\n"
+"Berdinketa hausteko fase bat gehitu nahi duzu?</big></b>"
 
 msgid "Pools arrangement"
 msgstr "Ligaxken antolaketa"
@@ -581,6 +597,21 @@ msgstr "Esgrimalarien sailkapenetik deribatua"
 msgid "when unknown"
 msgstr "ezezaguna denean"
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr "Datu mota batzuk erakutsi ala izkutatu, hala nola haien ordena aldatu."
+
+msgid "Print"
+msgstr "Inprimatu"
+
+msgid "Number of pools"
+msgstr "Ligaxka kopurua"
+
+msgid "Fencers / pools"
+msgstr "Esgrimalariak ligaxkako"
+
+msgid "Swapping"
+msgstr "Trukaketa"
+
 msgid "Table printing"
 msgstr "Taula inprimaketa"
 
@@ -638,6 +669,9 @@ msgstr "Aurreko fasea"
 msgid "Next round"
 msgstr "Hurrengo fasea"
 
+msgid "Choose a target file..."
+msgstr "Hautatu helburuko fitxategi bat..."
+
 msgid "Export to <b>HTML</b>"
 msgstr "<b>HTML</b>-ra esportatu"
 
@@ -647,10 +681,10 @@ msgstr "<b>FFF</b>-ra esportatu"
 msgid "Export to <b>PDF</b>"
 msgstr "<b>PDF</b>-ra esportatu"
 
-msgid "Winner's place"
+msgid "Place shifting"
 msgstr ""
 
-msgid "Place shifting"
+msgid "Winner's place"
 msgstr ""
 
 msgid "Name"
@@ -726,20 +760,13 @@ msgstr "Postu honetarako"
 msgid "Zoom"
 msgstr "Handipena"
 
-msgid "Mask or unmask some data type as well as define their display order."
-msgstr "Datu mota batzuk erakutsi ala izkutatu, hala nola haien ordena aldatu."
+msgid "Label "
+msgstr ""
 
-msgid "Print"
-msgstr "Inprimatu"
-
-msgid "Number of pools"
-msgstr "Ligaxka kopurua"
-
-msgid "Fencers / pools"
-msgstr "Esgrimalariak ligaxkako"
-
-msgid "Swapping"
-msgstr "Trukaketa"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
+msgstr ""
 
 msgid ""
 "Fencing tournament management software.\n"
@@ -923,6 +950,9 @@ msgstr ""
 
 msgid "<b>Scores</b>"
 msgstr "Puntuazioak"
+
+msgid "New competition"
+msgstr ""
 
 msgid "Event"
 msgstr "Ekitaldia"

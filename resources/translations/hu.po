@@ -2,16 +2,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2017-07-17 01:46+0000\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-07 00:36+0000\n"
 "Last-Translator: betonniere <Unknown>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2019-02-08 05:33+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr "Hosszú szöveg"
@@ -68,6 +68,9 @@ msgstr "Vívó adatfájlok"
 msgid "Referee files"
 msgstr "Zsűri adatfájlok"
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr "Regisztráltak"
 
@@ -119,9 +122,6 @@ msgstr "Szüntesse meg a kijelölést a csapat hiányzó vívóinál"
 
 msgid "General classification"
 msgstr "Végeredmény"
-
-msgid "Choose a target file..."
-msgstr "Válasszon célfájlt"
 
 msgid "All FFF files (.FFF)"
 msgstr "Minden FFF fájl (.FFF)"
@@ -179,6 +179,16 @@ msgstr "Egyéb"
 
 msgid "Choose a file..."
 msgstr "Válasszon fájlt…"
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr "BellePoule fájlok (.cotcot)"
@@ -258,8 +268,8 @@ msgstr "Újra kell indítani a programot a változások érvényesítéséhez"
 msgid "Choose a competion file to open... "
 msgstr "Válasszon egy verseny fájlt megnyitáshoz... "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Verseny fájlok (.cotcot / .xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "Verseny fájlok (.cotcot / .xml / .frd)"
 
 msgid "Recently opened files"
 msgstr "Előzmények"
@@ -281,30 +291,6 @@ msgstr "Kilép a programból?"
 
 msgid "All the unsaved competions will be lost."
 msgstr "A nem mentett adatok elvesznek."
-
-#, c-format
-msgid "Round #%d"
-msgstr "%d. forduló"
-
-msgid "Formula"
-msgstr "Lebonyolítás"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Biztos törölni szeretné a jelenlegi fordulót?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Vissza az előző fordulóhoz?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "A forduló minden adata törlődik"
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>Döntetlen eredmény miatt\n"
-"nem lehet meghatározni a kiesőket!\n"
-"Szeretne egy kiesési fordulót?</big></b>"
 
 msgid "ref"
 msgstr ""
@@ -330,6 +316,9 @@ msgstr "Nem"
 msgid "country"
 msgstr "Ország"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr "Liga"
 
@@ -350,6 +339,9 @@ msgstr "Szint"
 
 msgid "ranking"
 msgstr "Rang"
+
+msgid "rating"
+msgstr ""
 
 msgid "presence"
 msgstr "Jelenlét"
@@ -428,6 +420,30 @@ msgstr "OK"
 
 msgid "Manual"
 msgstr "Kézi"
+
+#, c-format
+msgid "Round #%d"
+msgstr "%d. forduló"
+
+msgid "Formula"
+msgstr "Lebonyolítás"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Biztos törölni szeretné a jelenlegi fordulót?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Vissza az előző fordulóhoz?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "A forduló minden adata törlődik"
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>Döntetlen eredmény miatt\n"
+"nem lehet meghatározni a kiesőket!\n"
+"Szeretne egy kiesési fordulót?</big></b>"
 
 msgid "Pools arrangement"
 msgstr "Csoportbeosztás"
@@ -577,6 +593,21 @@ msgstr "Rang alapján"
 msgid "when unknown"
 msgstr "ha ismeretlen"
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr ""
+
+msgid "Print"
+msgstr "Nyomtatás"
+
+msgid "Number of pools"
+msgstr "Csoportok száma"
+
+msgid "Fencers / pools"
+msgstr "Vívó / csoport"
+
+msgid "Swapping"
+msgstr "Eltolás"
+
 msgid "Table printing"
 msgstr "Tábla nyomtatása"
 
@@ -635,6 +666,9 @@ msgstr "Előző forduló"
 msgid "Next round"
 msgstr "Következő forduló"
 
+msgid "Choose a target file..."
+msgstr "Válasszon célfájlt"
+
 msgid "Export to <b>HTML</b>"
 msgstr "Exportálás <b>HTML</b>-be"
 
@@ -644,10 +678,10 @@ msgstr "Exportálás <b>FFF</b>-be"
 msgid "Export to <b>PDF</b>"
 msgstr "Exportálás <b>PDF</b>-be"
 
-msgid "Winner's place"
+msgid "Place shifting"
 msgstr ""
 
-msgid "Place shifting"
+msgid "Winner's place"
 msgstr ""
 
 msgid "Name"
@@ -723,20 +757,13 @@ msgstr "Melyik helyért?"
 msgid "Zoom"
 msgstr "Nagyítás"
 
-msgid "Mask or unmask some data type as well as define their display order."
+msgid "Label "
 msgstr ""
 
-msgid "Print"
-msgstr "Nyomtatás"
-
-msgid "Number of pools"
-msgstr "Csoportok száma"
-
-msgid "Fencers / pools"
-msgstr "Vívó / csoport"
-
-msgid "Swapping"
-msgstr "Eltolás"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
+msgstr ""
 
 msgid ""
 "Fencing tournament management software.\n"
@@ -915,6 +942,9 @@ msgstr ""
 "kitöltés"
 
 msgid "<b>Scores</b>"
+msgstr ""
+
+msgid "New competition"
 msgstr ""
 
 msgid "Event"

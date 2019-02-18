@@ -189,7 +189,7 @@ namespace People
 
     if (GetState () == OPERATIONAL)
     {
-      Contest             *contest = _contest->Duplicate ();
+      Contest             *contest = _contest->Duplicate (GetName ());
       GSList              *current = _attendees->GetShortList ();
       Player::AttributeId  exported_attr ("exported");
 

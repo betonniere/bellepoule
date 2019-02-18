@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bellepoule\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-23 17:21+0200\n"
-"PO-Revision-Date: 2017-07-17 01:45+0000\n"
+"POT-Creation-Date: 2019-02-06 22:57+0100\n"
+"PO-Revision-Date: 2019-02-07 00:37+0000\n"
 "Last-Translator: Mikael Hiort af Ornäs <lakritslemmel@hotmail.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2018-06-09 05:39+0000\n"
-"X-Generator: Launchpad (build 18684)\n"
+"X-Launchpad-Export-Date: 2019-02-08 05:34+0000\n"
+"X-Generator: Launchpad (build 18872)\n"
 
 msgid "Long text"
 msgstr "Lång text"
@@ -73,6 +73,9 @@ msgstr "Fäktarfiler"
 msgid "Referee files"
 msgstr "Domarfiler"
 
+msgid "The imported FFF file has encoding errors."
+msgstr ""
+
 msgid "List of registered"
 msgstr "Lista över registrerade"
 
@@ -124,9 +127,6 @@ msgstr "Avmarkera de frånvarande fäktarna i laget."
 
 msgid "General classification"
 msgstr "Slutresultat"
-
-msgid "Choose a target file..."
-msgstr "Välj en målfil …"
 
 msgid "All FFF files (.FFF)"
 msgstr "Alla FFF-filer (*.fff)"
@@ -184,6 +184,16 @@ msgstr ""
 
 msgid "Choose a file..."
 msgstr "Välj en fil …"
+
+msgid "GREG alert"
+msgstr ""
+
+msgid ""
+"It's recommended to give a label when publication on GREG (www.escrime-info."
+"com) is intended.\n"
+"\n"
+"Re-open the form to fill it in?"
+msgstr ""
 
 msgid "BellePoule files (.cotcot)"
 msgstr "BellePoule-filer (*.cotcot)"
@@ -263,8 +273,8 @@ msgstr "Starta om BellePoule för att verkställa ändringen"
 msgid "Choose a competion file to open... "
 msgstr "Välj en tävlingsfil att öppna … "
 
-msgid "Competition files (.cotcot / .xml)"
-msgstr "Tävlingsfiler (*.cotcot/*.xml)"
+msgid "Competition files (.cotcot / .xml / .frd)"
+msgstr "Tävlingsfiler (*.cotcot/*.xml/*.frd)"
 
 msgid "Recently opened files"
 msgstr "Nyligen öppnade filer"
@@ -286,29 +296,6 @@ msgstr "Avsluta BellePoule?"
 
 msgid "All the unsaved competions will be lost."
 msgstr "Alla tävlingar som ännu inte sparats kommer att gå förlorade."
-
-#, c-format
-msgid "Round #%d"
-msgstr "Omgång %d"
-
-msgid "Formula"
-msgstr "Tävlingsformat"
-
-msgid "<b><big>Do you really want to cancel the current round?</big></b>"
-msgstr "<b><big>Vill du verkligen stänga den aktuella omgången?</big></b>"
-
-msgid "Go back to the previous round?"
-msgstr "Gå tillbaka till föregående omgång?"
-
-msgid "All the inputs of this round will be cancelled."
-msgstr "All indata för denna omgång kommer att gå förlorad."
-
-msgid ""
-"<b><big>Because of ties, the quota is exceeded.\n"
-"Do you wish to add a barrage round?</big></b>"
-msgstr ""
-"<b><big>På grund av likaresultat är antalet fäktare för stort.\n"
-"Vill du lägga till en utslagningsomgång?</big></b>"
 
 msgid "ref"
 msgstr "Dom."
@@ -334,6 +321,9 @@ msgstr "Kön"
 msgid "country"
 msgstr "Land"
 
+msgid "region"
+msgstr ""
+
 msgid "league"
 msgstr "Förbund"
 
@@ -354,6 +344,9 @@ msgstr "Nivå"
 
 msgid "ranking"
 msgstr "Rankning"
+
+msgid "rating"
+msgstr ""
 
 msgid "presence"
 msgstr "Närvaro"
@@ -432,6 +425,29 @@ msgstr "OK"
 
 msgid "Manual"
 msgstr "Manuell"
+
+#, c-format
+msgid "Round #%d"
+msgstr "Omgång %d"
+
+msgid "Formula"
+msgstr "Tävlingsformat"
+
+msgid "<b><big>Do you really want to cancel the current round?</big></b>"
+msgstr "<b><big>Vill du verkligen stänga den aktuella omgången?</big></b>"
+
+msgid "Go back to the previous round?"
+msgstr "Gå tillbaka till föregående omgång?"
+
+msgid "All the inputs of this round will be cancelled."
+msgstr "All indata för denna omgång kommer att gå förlorad."
+
+msgid ""
+"<b><big>Because of ties, the quota is exceeded.\n"
+"Do you wish to add a barrage round?</big></b>"
+msgstr ""
+"<b><big>På grund av likaresultat är antalet fäktare för stort.\n"
+"Vill du lägga till en utslagningsomgång?</big></b>"
 
 msgid "Pools arrangement"
 msgstr "Pouleindelning"
@@ -581,6 +597,21 @@ msgstr "Härledd från fäktarens resultatställning"
 msgid "when unknown"
 msgstr "om okänd"
 
+msgid "Mask or unmask some data type as well as define their display order."
+msgstr "Dölj eller visa vissa datatyper, eller bestäm deras visningsordning."
+
+msgid "Print"
+msgstr "Skriv ut"
+
+msgid "Number of pools"
+msgstr "Antal pouler"
+
+msgid "Fencers / pools"
+msgstr "Fäktare/poule"
+
+msgid "Swapping"
+msgstr "Sortering"
+
 msgid "Table printing"
 msgstr "Utskrift av tabell"
 
@@ -639,6 +670,9 @@ msgstr "Föregående omgång"
 msgid "Next round"
 msgstr "Nästa omgång"
 
+msgid "Choose a target file..."
+msgstr "Välj en målfil …"
+
 msgid "Export to <b>HTML</b>"
 msgstr "Exportera som <b>HTML</b>"
 
@@ -648,10 +682,10 @@ msgstr "Exportera som <b>FFF</b>"
 msgid "Export to <b>PDF</b>"
 msgstr "Exportera som <b>PDF</b>"
 
-msgid "Winner's place"
+msgid "Place shifting"
 msgstr ""
 
-msgid "Place shifting"
+msgid "Winner's place"
 msgstr ""
 
 msgid "Name"
@@ -727,20 +761,13 @@ msgstr "För placering"
 msgid "Zoom"
 msgstr "Zooma"
 
-msgid "Mask or unmask some data type as well as define their display order."
-msgstr "Dölj eller visa vissa datatyper, eller bestäm deras visningsordning."
+msgid "Label "
+msgstr ""
 
-msgid "Print"
-msgstr "Skriv ut"
-
-msgid "Number of pools"
-msgstr "Antal pouler"
-
-msgid "Fencers / pools"
-msgstr "Fäktare/poule"
-
-msgid "Swapping"
-msgstr "Sortering"
+msgid ""
+"Used by GREG to distinguish\n"
+"the competions created from splitting."
+msgstr ""
 
 msgid ""
 "Fencing tournament management software.\n"
@@ -924,6 +951,9 @@ msgstr ""
 
 msgid "<b>Scores</b>"
 msgstr "<b>Poäng</b>"
+
+msgid "New competition"
+msgstr ""
 
 msgid "Event"
 msgstr "Händelse"

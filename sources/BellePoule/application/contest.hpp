@@ -52,7 +52,7 @@ class Contest : public Module
 
     static Contest *Create ();
 
-    Contest *Duplicate ();
+    Contest *Duplicate (const gchar *label = NULL);
 
     void LoadAskFred (AskFred::Event *askfred,
                       const gchar    *dirname);
@@ -159,6 +159,7 @@ class Contest : public Module
     gchar           *_organizer;
     gchar           *_source;
     gchar           *_location;
+    gchar           *_label;
     gchar           *_web_site;
     Category        *_category;
     guint            _level;
