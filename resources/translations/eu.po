@@ -650,7 +650,7 @@ msgstr "<b>PDF</b>-ra esportatu"
 msgid "Winner's place"
 msgstr ""
 
-msgid "<b>Place shifting</b>"
+msgid "Place shifting"
 msgstr ""
 
 msgid "Name"

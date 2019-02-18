@@ -651,7 +651,7 @@ msgstr "Opslaan als <b>PDF</b>"
 msgid "Winner's place"
 msgstr "Plaats winnaar"
 
-msgid "<b>Place shifting</b>"
+msgid "Place shifting"
 msgstr "plaatsverschuiving"
 
 msgid "Name"

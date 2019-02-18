@@ -649,8 +649,8 @@ msgstr "Exportar a <b>PDF</b>"
 msgid "Winner's place"
 msgstr "Posició del guanyador"
 
-msgid "<b>Place shifting</b>"
-msgstr "<b>Canvi de posició</b>"
+msgid "Place shifting"
+msgstr "Canvi de posició"
 
 msgid "Name"
 msgstr "Nom"

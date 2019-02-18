@@ -651,7 +651,7 @@ msgstr "Export do <b>PDF</b>"
 msgid "Winner's place"
 msgstr ""
 
-msgid "<b>Place shifting</b>"
+msgid "Place shifting"
 msgstr ""
 
 msgid "Name"

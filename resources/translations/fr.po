@@ -652,7 +652,7 @@ msgstr "Exporter en <b>PDF</b>"
 msgid "Winner's place"
 msgstr "Place du vainqueur"
 
-msgid "<b>Place shifting</b>"
+msgid "Place shifting"
 msgstr "Décalage du classement"
 
 msgid "Name"
