@@ -27,7 +27,15 @@ namespace Marshaller
                   guint  stage,
                   gchar *batch);
 
+      void Suspend ();
+
+      void Resume ();
+
+      void Spread () override;
+
     private:
+      gboolean _suspended;
+
       ~EndOfBurst () override;
   };
 }
