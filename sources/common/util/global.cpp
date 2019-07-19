@@ -20,3 +20,4 @@
 
 UserConfig *Global::_user_config = nullptr;
 gchar      *Global::_share_dir   = nullptr;
+gchar      *Global::_binary_dir  = nullptr;
