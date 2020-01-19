@@ -17,23 +17,24 @@
 #pragma once
 
 #include <util/object.hpp>
+#include "../../bonus.hpp"
 
 class Match;
 
 namespace Swiss
 {
-  class Quest : public Object
+  class Quest : public Bonus
   {
     public:
       Quest (Object *owner);
 
-      void EvaluateMatch (Match *match);
+      void EvaluateMatch (Match *match) override;
 
-      void CancelMatch (Match *match);
+      void CancelMatch (Match *match) override;
 
     private:
       Object *_owner;
 
-      ~Quest ();
+      ~Quest () override;
   };
 }
