@@ -23,6 +23,8 @@ class Match;
 
 namespace Quest
 {
+  class MatchFigure;
+
   class DuelScore : public Object
   {
     public:
@@ -33,7 +35,8 @@ namespace Quest
       void CancelMatch (Match *match);
 
     private:
-      Object *_owner;
+      MatchFigure *_score_figure;
+      MatchFigure *_victory_figure;
 
       ~DuelScore () override;
   };
