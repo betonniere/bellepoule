@@ -51,6 +51,8 @@ class Gpio : public Object
     GSourceFunc  _event_handler;
     void        *_context;
 
+    static gboolean _raspberry_not_supported;
+
     void OnEvent ();
 
     void SetPinMode (const gchar *mode);
