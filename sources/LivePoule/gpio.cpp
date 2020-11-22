@@ -25,6 +25,7 @@
 
 #include "gpio.hpp"
 
+gboolean  Gpio::_raspberry_not_supported = FALSE;
 Gpio::Pin Gpio::_wired_pins[9];
 
 // --------------------------------------------------------------------------------
@@ -89,6 +90,22 @@ void Gpio::Init ()
   _wired_pins[8]._callback = OnPin8;
 
 #ifdef WIRING_PI
+  {
+    int model;
+    int rev;
+    int mem;
+    int maker;
+    int warranty;
+
+    piBoardId (&model, &rev, &mem, &maker, &warranty);
+
+    _raspberry_not_supported = (model == 0) && (rev == 0) && (mem == 0) && (maker == 0) && (warranty == 0);
+    if (model >= 17)
+    {
+      _raspberry_not_supported = TRUE;
+    }
+  }
+
   wiringPiSetupSys () ;
 #endif
 }
@@ -107,7 +124,14 @@ void Gpio::GenerateFakeEvent ()
 guint Gpio::GetVoltageState ()
 {
 #ifdef WIRING_PI
-  return digitalRead (_bcm_id);
+  if (_raspberry_not_supported)
+  {
+    return 1;
+  }
+  else
+  {
+    return digitalRead (_bcm_id);
+  }
 #else
   return _fake_voltage;
 #endif
