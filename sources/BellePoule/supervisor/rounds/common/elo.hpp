@@ -22,7 +22,7 @@ class Match;
 
 namespace Generic
 {
-  class Elo : public Object
+  class Elo : public virtual Object
   {
     public:
       Elo ();
@@ -31,13 +31,13 @@ namespace Generic
 
       void CancelBatch ();
 
+    protected:
+      virtual ~Elo ();
+
     private:
       static const guint K = 32;
 
-      GList  *_fencers;
-      GRegex *_table_pattern;
-
-      ~Elo ();
+      GList *_fencers;
 
       void PreserveInitialValue (Match *match);
 
