@@ -100,10 +100,8 @@ void Gpio::Init ()
     piBoardId (&model, &rev, &mem, &maker, &warranty);
 
     _raspberry_not_supported = (model == 0) && (rev == 0) && (mem == 0) && (maker == 0) && (warranty == 0);
-    if (model >= 17)
-    {
-      _raspberry_not_supported = TRUE;
-    }
+    printf ("1 ==> %d, %d, %d, %d, %d : %d\n", model, rev, mem, maker, warranty, _raspberry_not_supported);
+    _raspberry_not_supported = TRUE;
   }
 
   wiringPiSetupSys () ;
@@ -126,13 +124,16 @@ guint Gpio::GetVoltageState ()
 #ifdef WIRING_PI
   if (_raspberry_not_supported)
   {
+    printf ("2 ==> 1\n");
     return 1;
   }
   else
   {
+    printf ("3 ==> %d\n", digitalRead (_bcm_id));
     return digitalRead (_bcm_id);
   }
 #else
+  printf ("4 ==> %d\n", _fake_voltage);
   return _fake_voltage;
 #endif
 }
