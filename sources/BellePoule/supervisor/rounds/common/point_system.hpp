@@ -17,6 +17,7 @@
 #pragma once
 
 #include <util/object.hpp>
+#include <util/anti_cheat_block.hpp>
 
 class Match;
 class Stage;
@@ -29,8 +30,8 @@ namespace Generic
   class PointSystem : public virtual Object
   {
     public:
-      PointSystem (guint32  rand_seed,
-                   gboolean reverse_insertion = FALSE);
+      PointSystem (AntiCheatBlock *anti_cheat_block,
+                   gboolean        reverse_insertion = FALSE);
 
       virtual ~PointSystem ();
 
@@ -47,8 +48,8 @@ namespace Generic
       GList *_matches;
 
     private:
-      Elo      *_elo;
-      guint32   _rand_seed;
-      gboolean  _reverse_insertion;
+      Elo             *_elo;
+      AntiCheatBlock  *_anti_cheat_block;
+      gboolean         _reverse_insertion;
   };
 }
