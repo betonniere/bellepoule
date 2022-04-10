@@ -29,14 +29,20 @@ endif
 PRODUCT      = bellepoule
 OUTPUT       = Release
 #OUTPUT       = Debug
-PACKAGE      = $(HOME)/Project/PPA/$(PRODUCT)
+PACKAGE      = $(HOME)/Perso/PPA/$(PRODUCT)
 VERSION      = $(VERSION_MAJOR).$(VERSION_MINOR)
 RELEASE      = $(PRODUCT)_$(VERSION)
-LONG_VERSION = $(VERSION_MAJOR).$(VERSION_MINOR).$(V)
+ifeq ($(PRODUCT), bellepoulebeta)
+LONG_VERSION = $(VERSION_MAJOR).$(VERSION_MINOR).$(VERSION_MICRO)
+FTP_FOLDER   = unstable
+else
+LONG_VERSION = $(VERSION_MAJOR).$(V)
+FTP_FOLDER   = stable
+endif
 DATE         = $(shell date -R)
-OSX_CROSS_ROOT    = $(HOME)/Project/Cross/Osxcross
+OSX_CROSS_ROOT    = $(HOME)/Perso/Cross/Osxcross
 OSX_CROSS_LOCAL   = $(OSX_CROSS_ROOT)/target/macports/pkgs/opt/local
-INSTALL_NAME_TOOL = $(HOME)/Project/Cross/Osxcross/build/cctools-port/cctools/misc/install_name_tool
+INSTALL_NAME_TOOL = $(HOME)/Perso/Cross/Osxcross/build/cctools-port/cctools/misc/install_name_tool
 
 GTK = gtk+-2.0
 GOO = goocanvas
@@ -48,7 +54,7 @@ GOO = goocanvas
 #----------------------------------------------------
 DWEBKIT    = -DWEBKIT
 WEBKIT_LIB = webkit-1.0
-ifeq ($(DISTRIB),$(filter $(DISTRIB),osx focal))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),osx focal jammy windows))
 	undefine DWEBKIT
 	undefine WEBKIT_LIB
 endif
@@ -59,7 +65,7 @@ endif
 ifeq ($(DISTRIB), windows)
 CC_FAMILY = i686-w64-mingw32-
 EXE       = .exe
-MINGW=$(HOME)/Project/Cross/Xroad/w32/$(PRODUCT)
+MINGW=$(HOME)/.local/share/crossroad/roads/w32/bellepouleV$(VERSION_MAJOR)
 PKG_CONFIG = env PKG_CONFIG_PATH= PKG_CONFIG_LIBDIR=$(MINGW)/lib/pkgconfig $(CC_FAMILY)pkg-config
 else
 CC_FAMILY  =
@@ -120,6 +126,16 @@ endif
 
 ifeq ($(DISTRIB), windows)
 CFLAGS += -I$(MINGW)/include
+CFLAGS += -fpermissive
+CFLAGS += -Wno-deprecated-declarations
+CFLAGS += -Wno-pedantic
+CFLAGS += -Wno-redundant-decls
+CFLAGS += -Wno-undef
+CFLAGS += -Wno-attributes
+CFLAGS += -Wno-shadow
+CFLAGS += -Wno-parentheses
+CFLAGS += -Wno-cast-function-type
+CFLAGS += -fno-exceptions
 else ifeq ($(DISTRIB), osx)
 CFLAGS += -DOSX
 CFLAGS += -Wno-cast-align
@@ -130,6 +146,8 @@ CFLAGS += -Wno-unknown-pragmas
 else
 CFLAGS += -fPIC
 CFLAGS += -Wsuggest-override
+CFLAGS += -Wno-deprecated-declarations
+CFLAGS += -Wno-cast-function-type
 endif
 
 CFLAGS += $(shell $(PKG_CONFIG) --cflags $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0 libzip $(WEBKIT_LIB) libusb-1.0)
@@ -176,7 +194,7 @@ SRC += $(wildcard sources/BellePoule/actors/*.cpp)
 SRC += $(wildcard sources/BellePoule/application/*.cpp)
 OBJ_LIB += $(SRC:.cpp=.o)
 
-ifeq ($(DISTRIB),$(filter $(DISTRIB),bionic focal))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy))
 GOOCANVAS_SOURCES = sources/goocanvas
 GOOCANVAS_LIB     = sources/goocanvas/src/.libs/libgoocanvas.so
 install_goocanvas = install_goocanvas
@@ -248,38 +266,38 @@ output:
 #--
 
 $(SHARED_LIB): $(OBJ_LIB)
-	@echo -e "\e[1;31m" $@ "\e[0m"
+	@echo "\e[1;31m" $@ "\e[0m"
 	@$(CC) $(SHARED_OPT) -o $@ $^ $(LDFLAGS)
 
 $(STATIC_LIB): $(OBJ_LIB)
-	@echo -e "\e[1;31m" $@ "\e[0m"
+	@echo "\e[1;31m" $@ "\e[0m"
 	@$(AR) rcs $@ $^
 
 $(OUTPUT)/$(PRODUCT)-supervisor$(EXE): $(SHARED_LIB) $(STATIC_LIB) $(OBJ_SUPERVISOR)
-	@echo -e "\e[1;31m" $@ "\e[0m"
+	@echo "\e[1;31m" $@ "\e[0m"
 	@$(CC) -o $@ $(OBJ_SUPERVISOR) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(GOOCANVAS_LIB) $(LDFLAGS)
 
 $(OUTPUT)/$(PRODUCT)-marshaller$(EXE): $(SHARED_LIB) $(STATIC_LIB) $(OBJ_MARSHALLER)
-	@echo -e "\e[1;31m" $@ "\e[0m"
+	@echo "\e[1;31m" $@ "\e[0m"
 	@$(CC) -o $@ $(OBJ_MARSHALLER) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(GOOCANVAS_LIB) $(LDFLAGS)
 
 $(OUTPUT)/$(PRODUCT)-backend$(EXE): $(SHARED_LIB) $(STATIC_LIB) $(OBJ_BACKEND)
-	@echo -e "\e[1;31m" $@ "\e[0m"
+	@echo "\e[1;31m" $@ "\e[0m"
 	@$(CC) -o $@ $(OBJ_BACKEND) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(LDFLAGS)
 
 #--
 
 %.o: %.cpp
-	@echo -e "\e[0;0m" $(notdir $@) "\e[0m"
+	@echo "\e[0;0m" $(notdir $@) "\e[0m"
 	@$(CC) -o $@ -c $< $(CFLAGS)
 
 %.o: %.rc
-	@echo -e "\e[1;33m" $@ "\e[0m"
+	@echo "\e[1;33m" $@ "\e[0m"
 	@$(WINDRES) --output=$@ --input=$<
 
 #--
 vars:
-	@echo -e "\e[1;41m**** Variables ****\e[0m"
+	@echo "\e[1;41m**** Variables ****\e[0m"
 	@echo "$(DISTRIB)"
 	@echo "$(V)"
 	@echo "$(VERSION)"
@@ -331,14 +349,14 @@ EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
-ifeq ($(DISTRIB),$(filter $(DISTRIB),bionic focal))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy))
 prepare_goocanvas   = prepare_goocanvas
 GOO                 =
 GOOCANVAS_BUILD_DEP =
 GOOCANVAS_DEP       =
 CFLAGS             += -Isources/goocanvas/src
 endif
-ifeq ($(DISTRIB), focal)
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy))
 WEBKIT_BUILD_DEP =
 WEBKIT_DEP       =
 endif
@@ -482,12 +500,14 @@ prepare_resources:
 	cp -rf ../../resources/translations/zh_CN $(RESOURCES)/translations
 	mkdir -p $(RESOURCES)/glade/images
 	cp -f ../../resources/glade/images/*.png   $(RESOURCES)/glade/images
-	rm $(RESOURCES)/glade/images/BellePouleWarning.png
-	cp -f ../../resources/glade/images/*.gif   $(RESOURCES)/glade/images
-	cp -f ../../resources/glade/images/*.jpg   $(RESOURCES)/glade/images
-	cp -f ../../resources/glade/*.glade $(RESOURCES)/glade
-	cp -rf ../../resources/countries      $(RESOURCES)/countries
-	cp -rf ../../resources/localized_data $(RESOURCES)/localized_data
+ifneq ($(PRODUCT), bellepoulebeta)
+	mv $(RESOURCES)/glade/images/BellePouleWarning.png $(RESOURCES)/glade/images/BellePoule.png
+endif
+	cp -f ../../resources/glade/images/*.gif $(RESOURCES)/glade/images
+	cp -f ../../resources/glade/images/*.jpg $(RESOURCES)/glade/images
+	cp -f ../../resources/glade/*.glade      $(RESOURCES)/glade
+	cp -rf ../../resources/countries         $(RESOURCES)/countries
+	cp -rf ../../resources/localized_data    $(RESOURCES)/localized_data
 	find $(RESOURCES) -type f -exec chmod a-x {} \;
 
 prepare_sources: clean_sources
@@ -553,13 +573,13 @@ build:   $(build_staging)
 publish: $(publish_staging)
 
 build_windows: all
-	cp $(OUTPUT)/$(PRODUCT)*.exe ~/Project/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/exe
-	#echo "cp Debug/$(PRODUCT)-*.exe ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/exe/"
-	#cp ~/Project/Gtk/$(VERSION)/build/BellePoule/windows/exe/$(PRODUCT)-*.exe ~/.wine/drive_c/Program\ Files\ \(x86\)/$(PRODUCT)/bin
-	env WINEPREFIX="$(HOME)/.wine" wine C:\\windows\\command\\start.exe /Unix $(HOME)/.wine/dosdevices/c:/users/Public/Start\ Menu/Programs/Inno\ Setup\ 5/Inno\ Setup\ Compiler.lnk
+	cp $(OUTPUT)/$(PRODUCT)*.exe ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/exe
+	#echo "cp Debug/$(PRODUCT)-*.exe ~/Perso/Gtk/$(VERSION)/build/BellePoule/windows/exe/"
+	#cp ~/Perso/Gtk/$(VERSION)/build/BellePoule/windows/exe/$(PRODUCT)-*.exe ~/.wine/drive_c/Program\ Files\ \(x86\)/$(PRODUCT)/bin
+	env WINEPREFIX="$(HOME)/.wine" wine C:\\windows\\command\\start.exe /Unix $(HOME)/.wine/drive_c/Program\ Files\ \(x86\)\/Inno\ Setup\ 6/Compil32.exe
 
 publish_windows:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/stable ~/Project/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-$(VERSION_MATURITY)-win.exe; quit"
 
 define build_osx_func
 	cp $(OUTPUT)/$(1) $(2).app/Contents/MacOS/$(2)
@@ -581,18 +601,18 @@ build_osx: all
 	$(call build_osx_func,$(PRODUCT)-marshaller,bellepoule2D)
 
 publish_osx:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/stable $(PRODUCT)-$(subst .,-,$(LONG_VERSION))-osx.zip; quit"
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/stable $(PRODUCT)2D-$(subst .,-,$(LONG_VERSION))-osx.zip; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(PRODUCT)-$(subst .,-,$(LONG_VERSION))-osx.zip; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(PRODUCT)2D-$(subst .,-,$(LONG_VERSION))-osx.zip; quit"
 
 build_ubuntu:
 	debuild -us -uc --lintian-opts --color always
 
 publish_ubuntu:
-	debuild -S -sa -k`gpg -K | grep "sec " | sed 's/.*\///' | sed 's/ .*//'`
-	dput ppa:betonniere/bellepoule ../$(PRODUCT)*_source.changes
+	debuild -S -sa -k2D42F6EFB83A4FF3
+	dput ppa:bettonescrime/bellepoule ../$(PRODUCT)*_source.changes
 
 publish_debian:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/stable ../$(PRODUCT)_$(VERSION_MAJOR).$(VERSION_MINOR)ubuntu1~stretch1_amd64.deb; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ../$(PRODUCT)_$(VERSION_MAJOR).$(VERSION_MINOR)ubuntu1~stretch1_amd64.deb; quit"
 
 build_fedora:
 	cd .. && tar cf $(PRODUCT)_$(VERSION).tar.gz --exclude="$(PRODUCT)_$(VERSION).tar.gz" .
@@ -602,7 +622,7 @@ build_fedora:
 	cp $(HOME)/rpmbuild/SRPMS/$(PRODUCT)-$(VERSION)-$(VERSION_MICRO).fc28.src.rpm .
 
 publish_fedora:
-	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/stable $(PRODUCT)-$(VERSION)-$(VERSION_MICRO).fc28.src.rpm; quit"
+	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(PRODUCT)-$(VERSION)-$(VERSION_MICRO).fc28.src.rpm; quit"
 
 build_arch:
 	python arch/make_archlinux.py $(VERSION_MAJOR) $(VERSION_MINOR) $(V) $(VERSION_MICRO)
@@ -658,28 +678,27 @@ clean_sources:
 #-- Help --------------------------------------------
 #----------------------------------------------------
 help: vars
-	@echo -e "\e[1;44m**** Ubuntu ****\e[0m"
-	@echo -e "make -s DISTRIB=xenial V=1 package"
-	@echo -e "make -s DISTRIB=bionic V=1 package"
-	@echo -e "make -s DISTRIB=focal V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;42m**** Windows ****\e[0m"
-	@echo -e "make -s DISTRIB=windows V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;45m**** MacOs ****\e[0m"
-	@echo -e "make -s DISTRIB=osx V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;46m**** Archlinux ****\e[0m"
-	@echo -e "make -s DISTRIB=archlinux V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;41m**** Fedora (VirtualBox) ****\e[0m"
-	@echo -e "make -s DISTRIB=fedora V=1 package"
-	@echo -e ""
-	@echo -e "\e[1;43m**** Debian (VirtualBox) ****\e[0m"
-	@echo -e "make -s DISTRIB=stretch V=1 package"
-	@echo -e ""
-	@echo -e "cd $(PACKAGE)/$(RELEASE)"
-	@echo -e "make -s build"
-	@echo -e "make -s publish"
-	@echo -e ""
+	@echo "\e[1;44m**** Ubuntu ****\e[0m"
+	@echo "make -s DISTRIB=focal V=1 package"
+	@echo "make -s DISTRIB=jammy V=1 package"
+	@echo ""
+	@echo "\e[1;42m**** Windows ****\e[0m"
+	@echo "make -s DISTRIB=windows V=1 package"
+	@echo ""
+	@echo "\e[1;45m**** MacOs ****\e[0m"
+	@echo "make -s DISTRIB=osx V=1 package"
+	@echo ""
+	@echo "\e[1;46m**** Archlinux ****\e[0m"
+	@echo "make -s DISTRIB=archlinux V=1 package"
+	@echo ""
+	@echo "\e[1;41m**** Fedora (VirtualBox) ****\e[0m"
+	@echo "make -s DISTRIB=fedora V=1 package"
+	@echo ""
+	@echo "\e[1;43m**** Debian (VirtualBox) ****\e[0m"
+	@echo "make -s DISTRIB=stretch V=1 package"
+	@echo ""
+	@echo "cd $(PACKAGE)/$(RELEASE)"
+	@echo "make -s build"
+	@echo "make -s publish"
+	@echo ""
 	@#echo "ftp /~betonniere/bellepoule/ubuntu packagename_version.tar.gz, packagename_version_source.changes, packagename_version.dsc"
