@@ -7,3 +7,6 @@
 [submodule "build/BellePoule/snap"]
 	path = build/BellePoule/snap
 	url = git@github.com:betonniere/bellepoulebeta.git
+[submodule "build/BellePoule/windows/crossroad/packages/goocanvas"]
+	path = build/BellePoule/windows/crossroad/packages/goocanvas
+	url = github.com:betonniere/goocanvas.git
