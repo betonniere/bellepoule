@@ -35,13 +35,14 @@ Match::Match (Data     *max_score,
               gboolean  overflow_allowed)
   : Object ("Match")
 {
-  _referee_list  = nullptr;
-  _start_time    = nullptr;
-  _duration_sec  = 0;
-  _duration_span = 1;
-  _piste         = 0;
-  _dirty         = TRUE;
-  _falsified     = FALSE;
+  _referee_list     = nullptr;
+  _start_time       = nullptr;
+  _duration_sec     = 0;
+  _duration_span    = 1;
+  _piste            = 0;
+  _dirty            = TRUE;
+  _falsified        = FALSE;
+  _overflow_allowed = overflow_allowed;
 
   _max_score = max_score;
 
@@ -60,10 +61,10 @@ Match::Match (Data     *max_score,
 }
 
 // --------------------------------------------------------------------------------
-Match::Match  (Player  *A,
-               Player  *B,
-               Data    *max_score,
-              gboolean  overflow_allowed)
+Match::Match  (Player   *A,
+               Player   *B,
+               Data     *max_score,
+               gboolean  overflow_allowed)
   : Match (max_score, overflow_allowed)
 {
   _opponents[0]._fencer   = A;
@@ -390,7 +391,8 @@ gboolean Match::SetScore (Player *fencer,
         {
           result = TRUE;
         }
-        else if ((guint) atoi (one_digit_more) > _max_score->GetValue ())
+        else if (!_overflow_allowed &&
+                 ((guint) atoi (one_digit_more) > _max_score->GetValue ()))
         {
           result = TRUE;
         }
