@@ -207,52 +207,10 @@ namespace People
   void Checkin::RegisterPlayer (Player *player,
                                 Player *owner)
   {
-    // FFE issue
-    GuessPlayerOrganization (player,
-                             "league");
-    GuessPlayerOrganization (player,
-                             "region");
-
     OnPlayerLoaded (player,
                     owner);
     Add (player);
     player->Release ();
-  }
-
-  // --------------------------------------------------------------------------------
-  void Checkin::GuessPlayerOrganization (Player      *player,
-                                         const gchar *organization)
-  {
-    Player::AttributeId  country_attr_id ("country");
-    Attribute           *country_attr = player->GetAttribute (&country_attr_id);
-
-    if (country_attr && (g_ascii_strcasecmp  (country_attr->GetStrValue (), "FRA") == 0))
-    {
-      Player::AttributeId  licence_attr_id ("licence");
-      Attribute           *licence_attr = player->GetAttribute (&licence_attr_id);
-
-      if (licence_attr)
-      {
-        gchar *licence_string = g_strdup (licence_attr->GetStrValue ());
-
-        if (strlen (licence_string) == 12)
-        {
-          licence_string[2] = 0;
-
-          AttributeDesc *organization_desc   = AttributeDesc::GetDescFromCodeName (organization);
-          gchar         *player_organization = organization_desc->GetDiscreteUserImage (atoi (licence_string));
-
-          if (organization)
-          {
-            Player::AttributeId  organization_attr_id (organization);
-
-            player->SetAttributeValue (&organization_attr_id, player_organization);
-            g_free (player_organization);
-          }
-        }
-        g_free (licence_string);
-      }
-    }
   }
 
   // --------------------------------------------------------------------------------
@@ -687,11 +645,6 @@ namespace People
 
               g_strfreev (tokens);
             }
-
-            GuessPlayerOrganization (player,
-                                     "league");
-            GuessPlayerOrganization (player,
-                                     "region");
           }
 
           if (line)

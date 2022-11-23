@@ -304,13 +304,13 @@ void Application::Prepare ()
     desc->AddDiscreteValueSelector ("countries");
     AttributeDesc::AddSwappable (desc);
 
-    desc = AttributeDesc::Declare (G_TYPE_STRING, "region", "Region", gettext ("region"));
+    desc = AttributeDesc::Declare (G_TYPE_STRING, "region", "CR", gettext ("region"));
     desc->_favorite_look = AttributeDesc::GRAPHICAL;
     desc->_uniqueness = AttributeDesc::Uniqueness::NOT_SINGULAR;
     desc->AddLocalizedDiscreteValues ("regions");
     AttributeDesc::AddSwappable (desc);
 
-    desc = AttributeDesc::Declare (G_TYPE_STRING, "league", "Ligue", gettext ("league"));
+    desc = AttributeDesc::Declare (G_TYPE_STRING, "league", "CID", gettext ("league"));
     desc->_favorite_look = AttributeDesc::GRAPHICAL;
     desc->_uniqueness = AttributeDesc::Uniqueness::NOT_SINGULAR;
     desc->AddLocalizedDiscreteValues ("ligues");

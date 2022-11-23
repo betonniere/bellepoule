@@ -148,8 +148,5 @@ namespace People
       gchar *GetFileContent (const gchar *filename);
 
       gchar *GetPrintName () override;
-
-      void GuessPlayerOrganization (Player      *player,
-                                    const gchar *organization);
   };
 }
