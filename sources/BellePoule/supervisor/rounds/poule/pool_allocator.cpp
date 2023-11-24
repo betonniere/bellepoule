@@ -522,7 +522,7 @@ namespace Pool
       target_pool_zone = (PoolZone *) target_zone;
       source_pool_zone = (PoolZone *) source_zone;
 
-      if (floating_object->Is ("Fencer"))
+      if (floating_object->Is ("Fencer") || floating_object->Is ("Team"))
       {
         if (source_pool_zone)
         {
@@ -566,7 +566,7 @@ namespace Pool
 
     if (player)
     {
-      if (player->Is ("Fencer"))
+      if (player->Is ("Fencer") || player->Is ("Team"))
       {
         return Locked ();
       }
