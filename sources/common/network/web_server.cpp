@@ -58,7 +58,7 @@ namespace Net
 #ifndef G_OS_WIN32
     {
       gchar   *working_dir = g_build_filename (Global::_www, "..", nullptr);
-      gchar   *cmd_line    = g_strdup_printf ("php7.0 -S %s%s", Ring::_broker->GetIpV4Address (), Global::_www_port);
+      gchar   *cmd_line    = g_strdup_printf ("php7.4 -S %s%s", Ring::_broker->GetIpV4Address (), Global::_www_port);
       GError  *error       = nullptr;
       gchar  **argvp;
 
