@@ -624,6 +624,37 @@ void Player::Load (xmlNode *xml_node)
         }
       }
 
+      // Old attribute names vs new attribute name
+      {
+         if (g_strcmp0 (desc->_code_name, "Region") == 0)
+         {
+            Attribute *attr = GetAttribute (&attr_id);
+
+            if (attr)
+            {
+               AttributeId region_attr_id ("region");
+
+               SetAttributeValue (&region_attr_id,
+                                  attr->GetStrValue ());
+               RemoveAttribute (&attr_id);
+            }
+         }
+
+         if (g_strcmp0 (desc->_code_name, "Ligue") == 0)
+         {
+            Attribute *attr = GetAttribute (&attr_id);
+
+            if (attr)
+            {
+               AttributeId region_attr_id ("league");
+
+               SetAttributeValue (&region_attr_id,
+                                  attr->GetStrValue ());
+               RemoveAttribute (&attr_id);
+            }
+         }
+      }
+
       if (g_strcmp0 (desc->_code_name, "birth_date") == 0)
       {
         Attribute *attr = GetAttribute (&attr_id);
