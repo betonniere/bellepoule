@@ -24,6 +24,7 @@
 
 #include "players_store.hpp"
 #include "players_list.hpp"
+#include "team.hpp"
 
 namespace People
 {
@@ -1633,11 +1634,24 @@ namespace People
   {
     for (GList *current = _clipboard; current; current = g_list_next (current))
     {
-      Player *player     = (Player *) current->data;
-      Player *duplicated = (Player *) player->Duplicate ();
+      Team   *team   = dynamic_cast<Team *> ((Player *) current->data);
+      GSList *clones = g_slist_append (nullptr, current->data);
 
-      players_list->Add (duplicated);
-      duplicated->Release ();
+      if (team)
+      {
+         for (GSList *members = team->GetMemberList (); members != nullptr; members = g_slist_next (members))
+         {
+            clones = g_slist_append (clones, members->data);
+         }
+      }
+
+      for (GSList *clone = clones; clone != nullptr; clone = g_slist_next (clone))
+      {
+         Player *duplicated = ((Player *) clone->data)->Duplicate ();
+
+         players_list->Add (duplicated);
+         duplicated->Release ();
+      }
     }
 
     FreeFullGList (Player,
