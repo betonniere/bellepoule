@@ -20,6 +20,7 @@
 #include <goocanvas.h>
 #include <cairo.h>
 #include <cairo-pdf.h>
+#include <libxml/parser.h>
 
 #include "util/global.hpp"
 #include "util/fie_time.hpp"

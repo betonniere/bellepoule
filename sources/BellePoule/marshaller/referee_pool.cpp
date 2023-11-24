@@ -14,6 +14,8 @@
 //   You should have received a copy of the GNU General Public License
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
+#include <libxml/parser.h>
+
 #include "util/dnd_config.hpp"
 #include "util/attribute.hpp"
 #include "util/attribute_desc.hpp"
