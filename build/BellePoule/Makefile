@@ -54,7 +54,7 @@ GOO = goocanvas
 #----------------------------------------------------
 DWEBKIT    = -DWEBKIT
 WEBKIT_LIB = webkit-1.0
-ifeq ($(DISTRIB),$(filter $(DISTRIB),osx focal jammy windows))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),osx focal jammy noble windows))
 	undefine DWEBKIT
 	undefine WEBKIT_LIB
 endif
@@ -63,10 +63,10 @@ endif
 #-- Compilers ---------------------------------------
 #----------------------------------------------------
 ifeq ($(DISTRIB), windows)
-CC_FAMILY = i686-w64-mingw32-
+CC_FAMILY = x86_64-w64-mingw32-
 EXE       = .exe
-MINGW=$(HOME)/.local/share/crossroad/roads/w32/bellepouleV$(VERSION_MAJOR)
-PKG_CONFIG = env PKG_CONFIG_PATH= PKG_CONFIG_LIBDIR=$(MINGW)/lib/pkgconfig $(CC_FAMILY)pkg-config
+MINGW=$(HOME)/Perso/Gtk/5.0/build/BellePoule/windows/msys2/root/mingw64
+PKG_CONFIG = env PKG_CONFIG_PATH=$(MINGW)/lib/pkgconfig pkg-config --define-prefix --prefix-variable=$(MINGW)
 else
 CC_FAMILY  =
 EXE        =
@@ -125,7 +125,6 @@ CFLAGS += -DDEBUG=1
 endif
 
 ifeq ($(DISTRIB), windows)
-CFLAGS += -I$(MINGW)/include
 CFLAGS += -fpermissive
 CFLAGS += -Wno-deprecated-declarations
 CFLAGS += -Wno-pedantic
@@ -135,6 +134,8 @@ CFLAGS += -Wno-attributes
 CFLAGS += -Wno-shadow
 CFLAGS += -Wno-parentheses
 CFLAGS += -Wno-cast-function-type
+CFLAGS += -Wno-missing-include-dirs
+CFLAGS += -Wno-unused-result
 CFLAGS += -fno-exceptions
 else ifeq ($(DISTRIB), osx)
 CFLAGS += -DOSX
@@ -150,7 +151,7 @@ CFLAGS += -Wno-deprecated-declarations
 CFLAGS += -Wno-cast-function-type
 endif
 
-CFLAGS += $(shell $(PKG_CONFIG) --cflags $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0 libzip $(WEBKIT_LIB) libusb-1.0)
+CFLAGS += $(shell $(PKG_CONFIG) --cflags $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0 libzip libusb-1.0)
 
 CFLAGS += -Isources/common
 CFLAGS += -Isources/common/network
@@ -172,7 +173,7 @@ ifeq ($(OUTPUT), Release)
 LDFLAGS += -mwindows
 endif
 endif
-LDFLAGS += $(shell $(PKG_CONFIG) --libs $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0 libzip $(WEBKIT_LIB) libusb-1.0)
+LDFLAGS += $(shell $(PKG_CONFIG) --libs $(GTK) glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 $(GOO) libcurl libmicrohttpd libqrencode json-glib-1.0 libzip libusb-1.0)
 
 ifeq ($(DISTRIB), osx)
 LDFLAGS += -headerpad_max_install_names
@@ -192,7 +193,7 @@ SRC += $(wildcard sources/BellePoule/actors/*.cpp)
 SRC += $(wildcard sources/BellePoule/application/*.cpp)
 OBJ_LIB += $(SRC:.cpp=.o)
 
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
 GOOCANVAS_SOURCES = sources/goocanvas
 GOOCANVAS_LIB     = sources/goocanvas/src/.libs/libgoocanvas.so
 install_goocanvas = install_goocanvas
@@ -347,14 +348,15 @@ EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
 prepare_goocanvas   = prepare_goocanvas
 GOO                 =
 GOOCANVAS_BUILD_DEP =
 GOOCANVAS_DEP       =
 CFLAGS             += -Isources/goocanvas/src
 endif
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy))
+
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
 WEBKIT_BUILD_DEP =
 WEBKIT_DEP       =
 endif
@@ -606,8 +608,8 @@ build_ubuntu:
 	debuild -us -uc --lintian-opts --color always
 
 publish_ubuntu:
-	debuild -S -sa -k2D42F6EFB83A4FF3
-	dput ppa:bettonescrime/bellepoule ../$(PRODUCT)*_source.changes
+	debuild -S -sa -k3B0296E95BCAFDE10FC998D75C3B38860C75CE1B
+	dput ppa:betonniere/bellepoule ../$(PRODUCT)*_source.changes
 
 publish_debian:
 	lftp ftp://betton.escrime:`ssh-askpass`@ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ../$(PRODUCT)_$(VERSION_MAJOR).$(VERSION_MINOR)ubuntu1~stretch1_amd64.deb; quit"
@@ -679,6 +681,7 @@ help: vars
 	@echo "\e[1;44m**** Ubuntu ****\e[0m"
 	@echo "make -s DISTRIB=focal V=1 package"
 	@echo "make -s DISTRIB=jammy V=1 package"
+	@echo "make -s DISTRIB=noble V=1 package"
 	@echo ""
 	@echo "\e[1;42m**** Windows ****\e[0m"
 	@echo "make -s DISTRIB=windows V=1 package"
