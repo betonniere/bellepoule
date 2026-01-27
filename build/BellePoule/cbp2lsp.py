@@ -6,10 +6,10 @@ from lxml import etree
 
 # -------------------------------------------------
 if __name__ == '__main__':
-    if getattr (sys, 'frozen', False):
-        build_dir = os.path.dirname (sys.executable)
+    if getattr(sys, 'frozen', False):
+        build_dir = os.path.dirname(sys.executable)
     else:
-        build_dir = os.path.dirname (os.path.realpath (__file__))
+        build_dir = os.path.dirname(os.path.realpath(__file__))
 
     tree = etree.parse('BellePoule.cbp')
 

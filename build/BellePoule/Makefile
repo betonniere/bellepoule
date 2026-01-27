@@ -186,8 +186,6 @@ endif
 #----------------------------------------------------
 SRC  = $(wildcard sources/common/network/*.cpp)
 SRC += $(wildcard sources/common/network/oauth/*.cpp)
-SRC += $(wildcard sources/common/network/twitter/*.cpp)
-SRC += $(wildcard sources/common/network/facebook/*.cpp)
 SRC += $(wildcard sources/common/network/console/*.cpp)
 SRC += $(wildcard sources/common/util/*.cpp)
 SRC += $(wildcard sources/BellePoule/actors/*.cpp)
