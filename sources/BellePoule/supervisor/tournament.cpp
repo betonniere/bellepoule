@@ -35,8 +35,6 @@
 #include "application/weapon.hpp"
 #include "actors/form.hpp"
 #include "network/http_server.hpp"
-#include "twitter/twitter.hpp"
-#include "facebook/facebook.hpp"
 #include "contest.hpp"
 #include "publication.hpp"
 #include "match.hpp"
@@ -51,22 +49,6 @@ Tournament::Tournament ()
 {
   _contest_list = nullptr;
   _advertisers  = nullptr;
-
-  {
-    Net::Advertiser *twitter = new Net::Twitter ();
-
-    twitter->Plug (GTK_TABLE (_glade->GetWidget ("advertiser_table")));
-    _advertisers = g_list_append (_advertisers,
-                                  twitter);
-  }
-
-  {
-    Net::Advertiser *facebook = new Net::Facebook ();
-
-    facebook->Plug (GTK_TABLE (_glade->GetWidget ("advertiser_table")));
-    _advertisers = g_list_append (_advertisers,
-                                  facebook);
-  }
 }
 
 // --------------------------------------------------------------------------------

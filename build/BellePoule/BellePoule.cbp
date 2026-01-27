@@ -129,7 +129,7 @@
 			<Add library="json-glib-1.0" />
 			<Add library="zip" />
 			<Add library="usb-1.0" />
-			<Add library="websockets" />
+			<Add directory="/usr/local/lib" />
 		</Linker>
 		<Unit filename="../../sources/BellePoule/actors/checkin.cpp">
 			<Option target="Lib_Debug" />
@@ -647,42 +647,6 @@
 		<Unit filename="../../sources/common/network/downloader.hpp">
 			<Option target="Lib_Debug" />
 		</Unit>
-		<Unit filename="../../sources/common/network/facebook/debug_token_request.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/debug_token_request.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/facebook.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/facebook.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/feed_request.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/feed_request.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/me_request.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/me_request.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/revoke_request.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/revoke_request.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/session.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/facebook/session.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
 		<Unit filename="../../sources/common/network/file_uploader.cpp">
 			<Option target="Lib_Debug" />
 		</Unit>
@@ -778,24 +742,6 @@
 		</Unit>
 		<Unit filename="../../sources/common/network/ring.hpp">
 			<Option target="Lib_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/twitter/statuses_update_request.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/twitter/statuses_update_request.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/twitter/twitter.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/twitter/twitter.hpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/twitter/verify_credentials_request.cpp">
-			<Option target="Supervisor_Debug" />
-		</Unit>
-		<Unit filename="../../sources/common/network/twitter/verify_credentials_request.hpp">
-			<Option target="Supervisor_Debug" />
 		</Unit>
 		<Unit filename="../../sources/common/network/uploader.cpp">
 			<Option target="Lib_Debug" />
@@ -971,10 +917,6 @@
 		<Unit filename="../../sources/common/util/xml_scheme.hpp">
 			<Option target="Lib_Debug" />
 		</Unit>
-		<Extensions>
-			<code_completion />
-			<debugger />
-			<envvars />
-		</Extensions>
+		<Extensions />
 	</Project>
 </CodeBlocks_project_file>
