@@ -4,6 +4,8 @@
 *.o
 *.layout
 *.depend
+compile_commands.json
+.ccls-cache/
 build/BellePoule/debug
 build/LivePoule/Debug
 PKGBUILD
