@@ -5,7 +5,7 @@
 
 #define MINGW     "msys2\root\mingw64"
 #define WEBSERVER "..\..\..\..\webserver"
-#define ICONS     ".\icons"
+#define LOOK     ".\look"
 ;#define PRODUCT   "bellepoulebeta"
 #define PRODUCT   "bellepoule"
 #define PUBLIC_VERSION
@@ -309,9 +309,9 @@ Source: "{#MINGW}\bin\zlib1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 
 ; theme
 #ifdef MINGW
-;Source: "{#MINGW}\etc\gtk-2.0\gtkrc"; DestDir: "{app}\etc\gtk-2.0"; Flags: ignoreversion
-Source: "{#ICONS}\share\themes\Aurora\gtk-2.0\gtkrc"; DestDir: "{app}\share\themes\Aurora\gtk-2.0"; Flags: ignoreversion
-Source: "{#ICONS}\lib\gtk-2.0\2.10.0\engines\libaurora.dll"; DestDir: "{app}\lib\gtk-2.0\2.10.0\engines\"; Flags: ignoreversion
+Source: "{#LOOK}\share\themes\Aurora\gtk-2.0\gtkrc"; DestDir: "{app}\share\themes\Aurora\gtk-2.0"; Flags: ignoreversion
+Source: "{#LOOK}\etc\gtk-2.0\gtkrc"; DestDir: "{app}\etc\gtk-2.0"; Flags: ignoreversion
+Source: "{#MINGW}\lib\gtk-2.0\2.10.0\engines\libmurrine.dll"; DestDir: "{app}\lib\gtk-2.0\2.10.0\engines\"; Flags: ignoreversion
 #endif
 
 #ifdef MINGW

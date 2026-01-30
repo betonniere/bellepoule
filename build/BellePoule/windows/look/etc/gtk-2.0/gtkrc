@@ -1,0 +1,29 @@
+# Configuration pour le moteur Murrine
+gtk-theme-name = "Murrine-Theme"
+
+style "murrine-default" {
+    engine "murrine" {
+        # Propreté des widgets
+        rgba = TRUE
+        listviewstyle = 2
+        menubarstyle = 2
+        toolbarstyle = 2
+        animation = TRUE
+        
+        # Look arrondi type Adwaita
+        roundness = 3
+        contrast = 1.0
+        
+        # Couleurs (optionnel, Murrine utilise les couleurs du thème par défaut)
+        focus_color = "#4a90d9"
+    }
+}
+
+# Appliquer le style à TOUS les widgets
+class "GtkWidget" style "murrine-default"
+
+# Forcer la police système pour éviter le flou
+style "win32-font" {
+    font_name = "Segoe UI 9"
+}
+widget_class "*" style "win32-font"
