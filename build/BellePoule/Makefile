@@ -50,16 +50,6 @@ GOO = goocanvas
 #GOO = goocanvas-2.0
 
 #----------------------------------------------------
-#-- WEBKIT  -----------------------------------------
-#----------------------------------------------------
-DWEBKIT    = -DWEBKIT
-WEBKIT_LIB = webkit-1.0
-ifeq ($(DISTRIB),$(filter $(DISTRIB),osx focal jammy noble windows))
-	undefine DWEBKIT
-	undefine WEBKIT_LIB
-endif
-
-#----------------------------------------------------
 #-- Compilers ---------------------------------------
 #----------------------------------------------------
 ifeq ($(DISTRIB), windows)
@@ -99,7 +89,6 @@ CFLAGS += -std=c++11
 CFLAGS += -DGTK_DISABLE_SINGLE_INCLUDES
 CFLAGS += -DGDK_PIXBUF_DISABLE_SINGLE_INCLUDES
 CFLAGS += -DGSEAL_ENABLE
-CFLAGS += $(DWEBKIT)
 #CFLAGS += -DGDK_DISABLE_DEPRECATED
 #CFLAGS += -DGTK_DISABLE_DEPRECATED
 
@@ -304,8 +293,6 @@ valgrind:
 #----------------------------------------------------
 GOOCANVAS_BUILD_DEP = libgoocanvas-dev\,
 GOOCANVAS_DEP       = libgoocanvas3\,
-WEBKIT_BUILD_DEP    = libwebkitgtk-dev\,
-WEBKIT_DEP          = libwebkitgtk-1.0-0\,
 ifeq ($(DISTRIB), windows)
 prepare_resources = prepare_windows_resources
 build_staging     = build_windows
@@ -338,11 +325,6 @@ ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
 GOO                 =
 GOOCANVAS_BUILD_DEP =
 GOOCANVAS_DEP       =
-endif
-
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
-WEBKIT_BUILD_DEP =
-WEBKIT_DEP       =
 endif
 
 ifeq ($(DISTRIB), stretch)
@@ -520,8 +502,6 @@ prepare_control:
 	sed -i 's/__PRODUCT__/$(PRODUCT)/g' $(PACKAGE)/$(RELEASE)/debian/control
 	sed -i 's/__GOOCANVAS_BUILD_DEP__/$(GOOCANVAS_BUILD_DEP)/g' $(PACKAGE)/$(RELEASE)/debian/control
 	sed -i 's/__GOOCANVAS_DEP__/$(GOOCANVAS_DEP)/g' $(PACKAGE)/$(RELEASE)/debian/control
-	sed -i 's/__WEBKIT_BUILD_DEP__/$(WEBKIT_BUILD_DEP)/g' $(PACKAGE)/$(RELEASE)/debian/control
-	sed -i 's/__WEBKIT_DEP__/$(WEBKIT_DEP)/g' $(PACKAGE)/$(RELEASE)/debian/control
 ifeq ($(PRODUCT), bellepoulebeta)
 	sed -i 's/Replaces/#Replaces/' $(PACKAGE)/$(RELEASE)/debian/control
 endif

@@ -2,38 +2,39 @@
 
 import os
 import sys
-import re
 import argparse
 import subprocess
 
 checks = ''
 args   = None
 
+
 class Color:
-  RED     ='\033[1;31m'
-  GREEN   ='\033[1;32m'
-  YELLOW  ='\033[1;33m'
-  BLUE    ='\033[1;34m'
-  MAGENTA ='\033[1;35m'
-  CYAN    ='\033[1;36m'
-  WHITE   ='\033[0;37m'
-  END     ='\033[0m'
-  KO = RED   + 'KO' + END
-  OK = GREEN + 'OK' + END
+    RED     = '\033[1;31m'
+    GREEN   = '\033[1;32m'
+    YELLOW  = '\033[1;33m'
+    BLUE    = '\033[1;34m'
+    MAGENTA = '\033[1;35m'
+    CYAN    = '\033[1;36m'
+    WHITE   = '\033[0;37m'
+    END     = '\033[0m'
+    KO = RED   + 'KO' + END
+    OK = GREEN + 'OK' + END
+
 
 # -------------------------------------------------
-def parse_args ():
+def parse_args():
     global checks
     global args
 
-    parser = argparse.ArgumentParser ()
-    parser.add_argument ('-o', '--override', action='store_true', help='modernize-use-override');
-    parser.add_argument ('-n', '--null',     action='store_true', help='modernize-use-nullptr')
-    parser.add_argument ('-d', '--default',  action='store_true', help='modernize-use-default')
-    parser.add_argument ('-f', '--fix',      action='store_true', help='fix')
-    parser.add_argument ('-s', '--source',   action='store')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('-o', '--override', action='store_true', help='modernize-use-override')
+    parser.add_argument('-n', '--null',     action='store_true', help='modernize-use-nullptr')
+    parser.add_argument('-d', '--default',  action='store_true', help='modernize-use-default')
+    parser.add_argument('-f', '--fix',      action='store_true', help='fix')
+    parser.add_argument('-s', '--source',   action='store')
 
-    args = parser.parse_args ()
+    args = parser.parse_args()
 
     checks    = " -checks='"
     separator = ''
@@ -51,8 +52,9 @@ def parse_args ():
     if args.fix:
         checks += ' -fix'
 
+
 # -------------------------------------------------
-def tidy (source):
+def tidy(source):
     global checks
 
     cmd = 'clang-tidy'
@@ -60,7 +62,7 @@ def tidy (source):
     cmd += checks
     cmd += ' ' + source
     cmd += ' -- -std=c++11'
-    cmd += ' -DDEBUG -DCODE_BLOCKS=1 -DGTK_DISABLE_SINGLE_INCLUDES -DGDK_PIXBUF_DISABLE_SINGLE_INCLUDES -DGSEAL_ENABLE -DWEBKIT'
+    cmd += ' -DDEBUG -DCODE_BLOCKS=1 -DGTK_DISABLE_SINGLE_INCLUDES -DGDK_PIXBUF_DISABLE_SINGLE_INCLUDES -DGSEAL_ENABLE'
     cmd += ' -I/usr/include/libxml2'
     cmd += ' -I/usr/include/goocanvas-2.0'
     cmd += ' -I/usr/include/gtk-3.0'
@@ -90,26 +92,27 @@ def tidy (source):
     cmd += ' -I/usr/include/json-glib-1.0'
     cmd += ' -I../../sources/common/network'
 
-    p = subprocess.Popen (cmd, shell=True, stdout=subprocess.PIPE)
-    stdout = p.stdout.read ()
-    print stdout
+    p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE)
+    stdout = p.stdout.read()
+    print(stdout)
+
 
 # -------------------------------------------------
 if __name__ == '__main__':
-    parse_args ()
+    parse_args()
 
-    if getattr (sys, 'frozen', False):
-        os.chdir (os.path.dirname (sys.executable) + '/../build/BellePoule')
+    if getattr(sys, 'frozen', False):
+        os.chdir(os.path.dirname(sys.executable) + '/../build/BellePoule')
     else:
-        os.chdir (os.path.dirname (os.path.realpath (__file__)) + '/../build/BellePoule')
+        os.chdir(os.path.dirname(os.path.realpath(__file__)) + '/../build/BellePoule')
 
     if args.source:
-        tidy (args.source)
+        tidy(args.source)
     else:
-        for path, dirs, files in os.walk ('../../sources'):
-            if path.endswith ('LivePoule') is False:
-                print '\n' + Color.BLUE + path + Color.END
+        for path, dirs, files in os.walk('../../sources'):
+            if path.endswith('LivePoule') is False:
+                print('\n' + Color.BLUE + path + Color.END)
                 for f in files:
-                    if f.endswith ('.cpp') or f.endswith ('.hpp'):
-                        print '   ' + f
-                        tidy (path + '/' + f)
+                    if f.endswith('.cpp') or f.endswith('.hpp'):
+                        print('   ' + f)
+                        tidy(path + '/' + f)
