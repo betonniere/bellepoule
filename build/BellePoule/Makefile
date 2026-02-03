@@ -93,7 +93,7 @@ endif
 #----------------------------------------------------
 #-- CFLAGS ------------------------------------------
 #----------------------------------------------------
-CFLAGS  =
+CFLAGS  = $(EXTRA_CFLAGS)
 CFLAGS += -pedantic
 CFLAGS += -std=c++11
 CFLAGS += -DGTK_DISABLE_SINGLE_INCLUDES
@@ -160,7 +160,8 @@ CFLAGS += -Isources/BellePoule
 #----------------------------------------------------
 #-- LDFLAGS -----------------------------------------
 #----------------------------------------------------
-LDFLAGS  = -lstdc++
+LDFLAGS  = $(EXTRA_LDFLAGS)
+LDFLAGS += -lstdc++
 LDFLAGS += -lssl
 LDFLAGS += -lcrypto
 LDFLAGS += -L$(OUTPUT)
@@ -192,16 +193,6 @@ SRC += $(wildcard sources/common/util/*.cpp)
 SRC += $(wildcard sources/BellePoule/actors/*.cpp)
 SRC += $(wildcard sources/BellePoule/application/*.cpp)
 OBJ_LIB += $(SRC:.cpp=.o)
-
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
-GOOCANVAS_SOURCES = sources/goocanvas
-GOOCANVAS_LIB     = sources/goocanvas/src/.libs/libgoocanvas.so
-install_goocanvas = install_goocanvas
-else
-GOOCANVAS_SOURCES =
-GOOCANVAS_LIB     =
-install_goocanvas =
-endif
 
 ifeq ($(DISTRIB), windows)
 	SRC_BACKEND = $(wildcard sources/BellePoule/backend/main-win.cpp)
@@ -253,11 +244,7 @@ endif
 #----------------------------------------------------
 #-- Targets -----------------------------------------
 #----------------------------------------------------
-all: output $(GOOCANVAS_SOURCES) $(OUTPUT)/$(PRODUCT)-backend$(EXE) $(OUTPUT)/$(PRODUCT)-marshaller$(EXE) $(OUTPUT)/$(PRODUCT)-supervisor$(EXE)
-
-sources/goocanvas:
-	tar xvjf goocanvas.tgz
-	cd sources/goocanvas && make
+all: output $(OUTPUT)/$(PRODUCT)-backend$(EXE) $(OUTPUT)/$(PRODUCT)-marshaller$(EXE) $(OUTPUT)/$(PRODUCT)-supervisor$(EXE)
 
 output:
 	@mkdir -p $(OUTPUT)
@@ -274,11 +261,11 @@ $(STATIC_LIB): $(OBJ_LIB)
 
 $(OUTPUT)/$(PRODUCT)-supervisor$(EXE): $(SHARED_LIB) $(STATIC_LIB) $(OBJ_SUPERVISOR)
 	@echo "\e[1;31m" $@ "\e[0m"
-	@$(CC) -o $@ $(OBJ_SUPERVISOR) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(GOOCANVAS_LIB) $(LDFLAGS)
+	@$(CC) -o $@ $(OBJ_SUPERVISOR) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(LDFLAGS)
 
 $(OUTPUT)/$(PRODUCT)-marshaller$(EXE): $(SHARED_LIB) $(STATIC_LIB) $(OBJ_MARSHALLER)
 	@echo "\e[1;31m" $@ "\e[0m"
-	@$(CC) -o $@ $(OBJ_MARSHALLER) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(GOOCANVAS_LIB) $(LDFLAGS)
+	@$(CC) -o $@ $(OBJ_MARSHALLER) $(RPATH) $(STATIC_LIB) -l$(PRODUCT) $(LDFLAGS)
 
 $(OUTPUT)/$(PRODUCT)-backend$(EXE): $(SHARED_LIB) $(STATIC_LIB) $(OBJ_BACKEND)
 	@echo "\e[1;31m" $@ "\e[0m"
@@ -319,7 +306,6 @@ GOOCANVAS_BUILD_DEP = libgoocanvas-dev\,
 GOOCANVAS_DEP       = libgoocanvas3\,
 WEBKIT_BUILD_DEP    = libwebkitgtk-dev\,
 WEBKIT_DEP          = libwebkitgtk-1.0-0\,
-prepare_goocanvas   = prepare_fake_goocanvas
 ifeq ($(DISTRIB), windows)
 prepare_resources = prepare_windows_resources
 build_staging     = build_windows
@@ -349,11 +335,9 @@ RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
 ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
-prepare_goocanvas   = prepare_goocanvas
 GOO                 =
 GOOCANVAS_BUILD_DEP =
 GOOCANVAS_DEP       =
-CFLAGS             += -Isources/goocanvas/src
 endif
 
 ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
@@ -376,7 +360,8 @@ package: prepare_staging $(prepare_linux) $(prepare_osx) prepare_sources $(prepa
 	rm -rf `find $(PACKAGE) -name "*~*"`
 	rm -rf `find $(PACKAGE) -name "*.swp"`
 	rm -rf `find $(PACKAGE) -name ".*.swp"`
-	find $(PACKAGE)/$(RELEASE) -type f -exec chmod a-x {} \;
+	find $(PACKAGE)/$(RELEASE) -path "$(PACKAGE)/$(RELEASE)/libs/goocanvas" -prune -o -type f -exec chmod a-x {} \;
+	cd $(PACKAGE) && tar -czf $(PRODUCT)_$(VERSION).orig.tar.gz --exclude='debian' bellepoule_5.5
 
 define prepare_osx_func
 	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)/$(1).app
@@ -524,21 +509,11 @@ prepare_staging:
 
 prepare_debian:
 	cp -rf debian $(PACKAGE)/$(RELEASE)
-	cp bionic/goocanvas.tgz $(PACKAGE)/$(RELEASE)
-
-prepare_goocanvas:
-	cp bionic/goocanvas.tgz $(PACKAGE)/$(RELEASE)
-
-prepare_fake_goocanvas:
-	touch $(PACKAGE)/$(RELEASE)/sources/goocanvas
+	mkdir -p $(PACKAGE)/$(RELEASE)/libs/goocanvas
+	git -C ../OpenSources/goocanvas archive BellePoule | tar -x -C $(PACKAGE)/$(RELEASE)/libs/goocanvas
 
 prepare_changelog:
-	rm -f $(PACKAGE)/$(RELEASE)/debian/changelog
-	@echo "$(PRODUCT) ($(VERSION)ubuntu$(VERSION_MICRO)~$(DISTRIB)$(V)) $(DISTRIB); urgency=low" > $(PACKAGE)/$(RELEASE)/debian/changelog
-	@echo "" >> $(PACKAGE)/$(RELEASE)/debian/changelog
-	@echo "  * Miscellaneous improvements" >> $(PACKAGE)/$(RELEASE)/debian/changelog
-	@echo "" >> $(PACKAGE)/$(RELEASE)/debian/changelog
-	@echo " -- betonniere <bellepoule.dev@free.fr>  $(DATE)" >> $(PACKAGE)/$(RELEASE)/debian/changelog
+	cd $(PACKAGE)/$(RELEASE) && DEBEMAIL="bellepoule.dev@free.fr" DEBFULLNAME="betonniere" dch --create --package $(PRODUCT) -v $(VERSION)-0ubuntu~$(DISTRIB)$(V) --distribution $(DISTRIB) "Miscellaneous improvements."
 
 prepare_control:
 	# language-pack-gnome-fr-base  ...
@@ -579,7 +554,7 @@ build_windows: all
 	env WINEPREFIX="$(HOME)/.wine" wine C:\\windows\\command\\start.exe /Unix $(HOME)/.wine/drive_c/Program\ Files\ \(x86\)\/Inno\ Setup\ 6/Compil32.exe
 
 publish_windows:
-	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-$(VERSION_MATURITY)-win.exe; quit"
+	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe; quit"
 
 define build_osx_func
 	cp $(OUTPUT)/$(1) $(2).app/Contents/MacOS/$(2)
@@ -665,10 +640,6 @@ install: $(install_goocanvas)
 		do \
 		install --mode=644 $$file '$(DESTDIR)/usr/share/$(PRODUCT)/'$$file ;\
 		done
-
-install_goocanvas:
-	mkdir -p $(DESTDIR)$(LIB_FOLDER)/$(PRODUCT)
-	install $(GOOCANVAS_LIB)   $(DESTDIR)$(LIB_FOLDER)/$(PRODUCT)/libgoocanvas.so.3
 
 clean_sources:
 	rm -f `find ../../sources -name "*.o"`

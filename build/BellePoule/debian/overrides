@@ -1,4 +1,5 @@
-__PRODUCT__ binary: setuid-binary usr/bin/__PRODUCT__-backend 4755 root/root
-__PRODUCT__ binary: binary-without-manpage usr/bin/__PRODUCT__-backend
-__PRODUCT__ binary: binary-without-manpage usr/bin/__PRODUCT__-marshaller
-__PRODUCT__ binary: binary-without-manpage usr/bin/__PRODUCT__-supervisor
+__PRODUCT__: setuid-binary usr/bin/__PRODUCT__-backend 4755 root/root
+__PRODUCT__: elevated-privileges 4755 root/root [usr/bin/__PRODUCT__-backend]
+__PRODUCT__: binary-without-manpage [usr/bin/__PRODUCT__-backend]
+__PRODUCT__: binary-without-manpage [usr/bin/__PRODUCT__-marshaller]
+__PRODUCT__: binary-without-manpage [usr/bin/__PRODUCT__-supervisor]
