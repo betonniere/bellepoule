@@ -343,7 +343,7 @@ package: prepare_staging $(prepare_linux) $(prepare_osx) prepare_sources $(prepa
 	rm -rf `find $(PACKAGE) -name "*.swp"`
 	rm -rf `find $(PACKAGE) -name ".*.swp"`
 	find $(PACKAGE)/$(RELEASE) -path "$(PACKAGE)/$(RELEASE)/libs/goocanvas" -prune -o -type f -exec chmod a-x {} \;
-	cd $(PACKAGE) && tar -czf $(PRODUCT)_$(VERSION).orig.tar.gz --exclude='debian' bellepoule_5.5
+	cd $(PACKAGE) && tar -czf $(PRODUCT)_$(VERSION).orig.tar.gz --exclude='debian' bellepoule_$(VERSION)
 
 define prepare_osx_func
 	cp -rf osx/$(PRODUCT).app $(PACKAGE)/$(RELEASE)/$(1).app
