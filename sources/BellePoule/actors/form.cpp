@@ -840,6 +840,18 @@ namespace People
   }
 
   // --------------------------------------------------------------------------------
+  extern "C" G_MODULE_EXPORT gboolean on_delete_event (GtkWidget *widget,
+                                                       GdkEvent  *event,
+                                                       Object    *owner)
+  {
+    Form *f = dynamic_cast <Form *> (owner);
+
+    f->OnCloseButtonClicked ();
+
+    return TRUE;
+  }
+
+  // --------------------------------------------------------------------------------
   extern "C" G_MODULE_EXPORT gboolean on_FillInForm_unmap_event (GtkWidget *widget,
                                                                  GdkEvent  *event,
                                                                  Object    *owner)
