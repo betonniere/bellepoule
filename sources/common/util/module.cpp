@@ -616,6 +616,12 @@ void Module::Print (const gchar             *job_name,
 
     if (operation_print_settings)
     {
+      // Do not feed the driver private DEVMODE data back to GTK on the next print
+      gtk_print_settings_unset (operation_print_settings,
+                                GTK_PRINT_SETTINGS_WIN32_DRIVER_EXTRA);
+      gtk_print_settings_unset (operation_print_settings,
+                                GTK_PRINT_SETTINGS_WIN32_DRIVER_VERSION);
+
       if (page_setup)
       {
         g_object_unref (_page_setup_print_settings);
