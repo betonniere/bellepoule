@@ -531,7 +531,7 @@ build_windows: all
 	cp $(OUTPUT)/$(PRODUCT)*.exe ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/exe
 	#echo "cp Debug/$(PRODUCT)-*.exe ~/Perso/Gtk/$(VERSION)/build/BellePoule/windows/exe/"
 	#cp ~/Perso/Gtk/$(VERSION)/build/BellePoule/windows/exe/$(PRODUCT)-*.exe ~/.wine/drive_c/Program\ Files\ \(x86\)/$(PRODUCT)/bin
-	env WINEPREFIX="$(HOME)/.wine" wine C:\\windows\\command\\start.exe /Unix $(HOME)/.wine/drive_c/Program\ Files\ \(x86\)\/Inno\ Setup\ 6/Compil32.exe
+	cd ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows && env WINEPREFIX="$(HOME)/.wine" WINEDEBUG=-all wine "$(HOME)/.wine/drive_c/Program Files (x86)/Inno Setup 6/ISCC.exe" BellePoule.iss
 
 publish_windows:
 	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe; quit"
