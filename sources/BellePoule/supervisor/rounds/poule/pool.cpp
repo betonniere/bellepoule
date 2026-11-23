@@ -2970,8 +2970,13 @@ namespace Pool
                                      GdkEvent  *event,
                                      gpointer   user_data)
   {
-    gtk_widget_event (gtk_widget_get_parent (widget),
-                      event);
+    GtkWidget *parent = gtk_widget_get_parent (widget);
+
+    if (parent && gtk_widget_get_realized (parent))
+    {
+      gtk_widget_event (parent,
+                        event);
+    }
     return TRUE;
   }
 }

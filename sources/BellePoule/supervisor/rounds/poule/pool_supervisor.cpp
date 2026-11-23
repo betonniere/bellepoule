@@ -646,10 +646,15 @@ namespace Pool
                                  pool);
         }
       }
-      else
+      else if (_displayed_pool)
       {
         pools = g_list_append (pools,
                                _displayed_pool);
+      }
+
+      if (pools == nullptr)
+      {
+        return;
       }
 
       {
@@ -787,7 +792,7 @@ rendering:
   // --------------------------------------------------------------------------------
   void Supervisor::SetPrintPoolDensity ()
   {
-    guint size = _allocator->GetBiggestPoolSize ();
+    guint size = MAX (_allocator->GetBiggestPoolSize (), 1);
 
     _pool_v_density = MIN (MAX (21 / size, 1), 4);
     _pool_h_density = MIN (MAX (14 / size, 1), 2);
