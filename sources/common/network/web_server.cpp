@@ -125,9 +125,9 @@ namespace Net
 
 #ifdef G_OS_WIN32
     {
-      guint windows_result;
+      guintptr windows_result;
 
-      windows_result = (guint32) ShellExecute (NULL,
+      windows_result = (guintptr) ShellExecute (NULL,
                                                "open",
                                                cmd,
                                                NULL,

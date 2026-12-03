@@ -3,3 +3,5 @@ root/
 .INSTALL
 .MTREE
 .PKGINFO
+cache/
+.winpkg-env

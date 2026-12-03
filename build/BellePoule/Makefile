@@ -53,9 +53,18 @@ GOO = goocanvas
 #-- Compilers ---------------------------------------
 #----------------------------------------------------
 ifeq ($(DISTRIB), windows)
+WINPKG_DIR=$(HOME)/Perso/Gtk/5.0/build/BellePoule/windows/msys2
+-include $(WINPKG_DIR)/.winpkg-env
+WINPKG_ENV ?= mingw64
+# ucrt64 needs a UCRT cross-toolchain (the distribution one links with msvcrt)
+LLVM_MINGW ?= $(HOME)/Perso/llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64
+ifeq ($(WINPKG_ENV), mingw64)
 CC_FAMILY = x86_64-w64-mingw32-
+else
+CC_FAMILY = $(LLVM_MINGW)/bin/x86_64-w64-mingw32-
+endif
 EXE       = .exe
-MINGW=$(HOME)/Perso/Gtk/5.0/build/BellePoule/windows/msys2/root/mingw64
+MINGW=$(WINPKG_DIR)/root/$(WINPKG_ENV)
 PKG_CONFIG = env PKG_CONFIG_PATH=$(MINGW)/lib/pkgconfig pkg-config --define-prefix --prefix-variable=$(MINGW)
 else
 CC_FAMILY  =
@@ -529,9 +538,10 @@ publish: $(publish_staging)
 
 build_windows: all
 	cp $(OUTPUT)/$(PRODUCT)*.exe ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/exe
+	cd $(WINPKG_DIR) && ./winpkg.py --env $(WINPKG_ENV) dlls ../exe/*.exe -o ../dlls.iss $(if $(filter-out mingw64,$(WINPKG_ENV)),--toolchain $(LLVM_MINGW))
 	#echo "cp Debug/$(PRODUCT)-*.exe ~/Perso/Gtk/$(VERSION)/build/BellePoule/windows/exe/"
 	#cp ~/Perso/Gtk/$(VERSION)/build/BellePoule/windows/exe/$(PRODUCT)-*.exe ~/.wine/drive_c/Program\ Files\ \(x86\)/$(PRODUCT)/bin
-	cd ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows && env WINEPREFIX="$(HOME)/.wine" WINEDEBUG=-all wine "$(HOME)/.wine/drive_c/Program Files (x86)/Inno Setup 6/ISCC.exe" BellePoule.iss
+	cd ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows && env WINEPREFIX="$(HOME)/.wine" WINEDEBUG=-all wine "$(HOME)/.wine/drive_c/Program Files (x86)/Inno Setup 6/ISCC.exe" /DMINGW_ENV=$(WINPKG_ENV) BellePoule.iss
 
 publish_windows:
 	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) ~/Perso/Gtk/$(VERSION_MAJOR).0/build/BellePoule/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe; quit"

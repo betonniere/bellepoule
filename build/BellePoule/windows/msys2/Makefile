@@ -1,15 +1,29 @@
 .SILENT:
 
+# Selected environment, stored by "make mingw64" / "make ucrt64" (default: mingw64)
+-include .winpkg-env
+WINPKG_ENV ?= mingw64
+WINPKG = ./winpkg.py --env $(WINPKG_ENV)
+
 PACKAGES = gtk2 curl libmicrohttpd qrencode json-glib libzip libusb gtk-engine-murrine
 
-clean:
-	git clean -fdx
+.PHONY: mingw64 ucrt64 clang64 env
+
+mingw64 ucrt64 clang64:
+	echo "WINPKG_ENV := $@" > .winpkg-env
+	echo "Environment: $@ (run \"make install\" to populate root/)"
+
+env:
+	echo "Environment: $(WINPKG_ENV)"
 
 browse:
-	./winpkg.py browse
+	$(WINPKG) browse
 
 init:
-	./winpkg.py init
+	$(WINPKG) init
+
+lock:
+	$(WINPKG) lock $(PACKAGES)
 
 install:
-	./winpkg.py install $(PACKAGES)
+	$(WINPKG) install
