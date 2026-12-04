@@ -330,7 +330,7 @@ EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble resolute))
 GOO                 =
 GOOCANVAS_BUILD_DEP =
 GOOCANVAS_DEP       =
@@ -504,7 +504,7 @@ prepare_debian:
 	git -C ../OpenSources/goocanvas archive BellePoule | tar -x -C $(PACKAGE)/$(RELEASE)/libs/goocanvas
 
 prepare_changelog:
-	cd $(PACKAGE)/$(RELEASE) && DEBEMAIL="bellepoule.dev@free.fr" DEBFULLNAME="betonniere" dch --create --package $(PRODUCT) -v $(VERSION)-0ubuntu~$(DISTRIB)$(V) --distribution $(DISTRIB) "Miscellaneous improvements."
+	cd $(PACKAGE)/$(RELEASE) && DEBEMAIL="bellepoule.dev@free.fr" DEBFULLNAME="betonniere" dch --create --package $(PRODUCT) -v $(VERSION)-$(V)~$(DISTRIB) --distribution $(DISTRIB) "Miscellaneous improvements."
 
 prepare_control:
 	# language-pack-gnome-fr-base  ...
@@ -643,6 +643,7 @@ help: vars
 	@echo "make -s DISTRIB=focal V=1 package"
 	@echo "make -s DISTRIB=jammy V=1 package"
 	@echo "make -s DISTRIB=noble V=1 package"
+	@echo "make -s DISTRIB=resolute V=1 package"
 	@echo ""
 	@echo "\e[1;42m**** Windows ****\e[0m"
 	@echo "make -s DISTRIB=windows V=1 package"
