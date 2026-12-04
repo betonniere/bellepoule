@@ -4,6 +4,7 @@
 *.o
 *.layout
 *.depend
+out/
 compile_commands.json
 .ccls-cache/
 build/BellePoule/debug

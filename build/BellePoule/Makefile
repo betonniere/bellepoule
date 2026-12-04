@@ -330,7 +330,7 @@ EXAMPLES          = $(PACKAGE)/$(RELEASE)/Exemples
 RESOURCES         = $(PACKAGE)/$(RELEASE)/resources
 endif
 
-ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble))
+ifeq ($(DISTRIB),$(filter $(DISTRIB),focal jammy noble resolute))
 GOO                 =
 GOOCANVAS_BUILD_DEP =
 GOOCANVAS_DEP       =
@@ -643,6 +643,7 @@ help: vars
 	@echo "make -s DISTRIB=focal V=1 package"
 	@echo "make -s DISTRIB=jammy V=1 package"
 	@echo "make -s DISTRIB=noble V=1 package"
+	@echo "make -s DISTRIB=resolute V=1 package"
 	@echo ""
 	@echo "\e[1;42m**** Windows ****\e[0m"
 	@echo "make -s DISTRIB=windows V=1 package"

@@ -1,0 +1,87 @@
+name: Debian packages
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distrib: [jammy, noble, resolute]
+    container:
+      image: ubuntu:${{ matrix.distrib }}
+    steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: .github/scripts/build-deb.sh ${{ matrix.distrib }} out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb-${{ matrix.distrib }}
+          path: out/*.deb
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: apt-repository
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          path: src
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: debs
+
+      - name: Checkout APT repository branch
+        run: |
+          git clone --branch gh-pages --depth 1 \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apt \
+            || { git init -b gh-pages apt; git -C apt remote add origin \
+                 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+
+      - name: Install reprepro
+        run: sudo apt-get update && sudo apt-get install -y reprepro
+
+      - name: Import signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --list-secret-keys --keyid-format long
+
+      - name: Update repository
+        run: |
+          cd apt
+          mkdir -p conf
+          cp ../src/.github/apt/distributions conf/distributions
+          for distrib in jammy noble resolute; do
+            for deb in ../debs/deb-$distrib/*.deb; do
+              # Rebuilt package with same version: drop the old one first
+              reprepro -b . remove $distrib "$(dpkg-deb -f "$deb" Package)" || true
+              reprepro -b . --ignore=wrongdistribution includedeb $distrib "$deb"
+            done
+          done
+          gpg --export --armor > bellepoule.asc
+          touch .nojekyll
+
+      - name: Publish
+        run: |
+          cd apt
+          git config user.name  "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Packages for ${{ github.ref_name }}"
+          git push origin gh-pages
