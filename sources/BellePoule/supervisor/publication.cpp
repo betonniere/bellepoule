@@ -56,7 +56,7 @@ Publication::Publication (Glade *glade)
                         FTPColumn::FTP_str,    "escrime-info.com",
                         FTPColumn::USER_str,   "GREG",
                         FTPColumn::PASSWD_str, "cul qui gratte au couché doigt qui sent au levé",
-                        FTPColumn::WWW_str,    "https://www.escrime-info.com",
+                        FTPColumn::WWW_str,    "https://greg.escrime-info.com",
                         -1);
     g_object_unref (pixbuf);
   }
