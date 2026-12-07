@@ -71,9 +71,9 @@ namespace Net
                                                nullptr,
                                                FALSE);
 
-        _job_url[0] = g_strdup_printf ("http://www.escrime-info.com/gregxml/Greg/envoyer.php?fichier=%s",
+        _job_url[0] = g_strdup_printf ("https://greg.escrime-info.com/envoyer.php?fichier=%s",
                                        escaped);
-        _job_url[1] = g_strdup_printf ("http://www.escrime-info.com/gregxml/Greg/envoyer.php?fichier=./temp/%s&valide=1",
+        _job_url[1] = g_strdup_printf ("https://greg.escrime-info.com/envoyer.php?fichier=./temp/%s&valide=1",
                                        escaped);
 
         g_free (escaped);
