@@ -1,0 +1,5 @@
+Component: main
+Origin: BellePoule
+Label: BellePoule
+Architecture: amd64
+Description: BellePoule packages for Ubuntu 22.04

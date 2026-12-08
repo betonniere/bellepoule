@@ -1,0 +1,19 @@
+Origin: BellePoule
+Label: BellePoule
+Codename: jammy
+Date: Tue, 08 Dec 2026 21:23:23 UTC
+Architectures: amd64
+Components: main
+Description: BellePoule packages for Ubuntu 22.04
+MD5Sum:
+ 100c7d78d53e6a12ef3b4b92f62af202 1187 main/binary-amd64/Packages
+ 860fb1c7081ba8729d078c0ad9f80b1f 686 main/binary-amd64/Packages.gz
+ 079defdde0d4f46199338e9bef0603f9 123 main/binary-amd64/Release
+SHA1:
+ 61f16e3ff1895679b168f48b7ae42541dc71b2c4 1187 main/binary-amd64/Packages
+ 6d82e98bd9ef0de1ab35f1260f10d4283241184d 686 main/binary-amd64/Packages.gz
+ 5051bf37002f6747faf29f2f9465292c861393b0 123 main/binary-amd64/Release
+SHA256:
+ f59d6a80e696c87d28faf4f03e8acc853d642362879bd05b6d143b7f4b460a6a 1187 main/binary-amd64/Packages
+ ea89bfefc1525ea6e6c5807beb44084b36c910cbf4ebc5aac80aa4435ff14a41 686 main/binary-amd64/Packages.gz
+ 1068452e1c04db55e57bd62039367f6885a19e6488febb01e4db49094b5066a0 123 main/binary-amd64/Release

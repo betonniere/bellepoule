@@ -1,0 +1,15 @@
+Origin: BellePoule
+Label: BellePoule
+Codename: jammy
+Architectures: amd64
+Components: main
+Description: BellePoule packages for Ubuntu 22.04
+SignWith: yes
+
+Origin: BellePoule
+Label: BellePoule
+Codename: noble
+Architectures: amd64
+Components: main
+Description: BellePoule packages for Ubuntu 24.04
+SignWith: yes

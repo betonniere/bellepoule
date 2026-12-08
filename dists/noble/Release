@@ -1,0 +1,19 @@
+Origin: BellePoule
+Label: BellePoule
+Codename: noble
+Date: Tue, 08 Dec 2026 21:23:23 UTC
+Architectures: amd64
+Components: main
+Description: BellePoule packages for Ubuntu 24.04
+MD5Sum:
+ 7524ff58ce95d31b02b89e627acb4a51 1340 main/binary-amd64/Packages
+ e7ce62060d6de52f0b305c1e537798ac 722 main/binary-amd64/Packages.gz
+ 8e8ae9dd3c127c6cd56b2b56c806bdab 123 main/binary-amd64/Release
+SHA1:
+ 4fcd0d0f10ba850df5ae1d1bad874e69aaefcdd9 1340 main/binary-amd64/Packages
+ 16c40f1eaa63908352a5274d46561594b38c5593 722 main/binary-amd64/Packages.gz
+ 3686922f060f21e29787be6e37c7abe29966ccd5 123 main/binary-amd64/Release
+SHA256:
+ 65acb04471a699e2c9c79fbadc0183953847a3e5857dba5a99f06cc135edb9f3 1340 main/binary-amd64/Packages
+ 20e184ac46e5af52ecf3112cabe4bbbbc674c0a2e7eb39bb0b7c55a3d50fc6f2 722 main/binary-amd64/Packages.gz
+ 320dc7ae6cc08c1745a37d3f72af7a5b6325e690ddcac330f7f06936c0ec1eff 123 main/binary-amd64/Release

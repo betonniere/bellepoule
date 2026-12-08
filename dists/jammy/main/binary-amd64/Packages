@@ -1,0 +1,19 @@
+Package: bellepoule
+Version: 5.7-0ubuntu~jammy
+Architecture: amd64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 9491
+Depends: libatk1.0-0 (>= 1.12.4), libc6 (>= 2.34), libcairo2 (>= 1.4.10), libcurl4 (>= 7.16.2), libgcc-s1 (>= 3.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.41.1), libgtk2.0-0 (>= 2.24.0), libjson-glib-1.0-0 (>= 1.5.2), libmicrohttpd12 (>= 0.9.50), libpango-1.0-0 (>= 1.14.0), libpangocairo-1.0-0 (>= 1.14.0), libqrencode4 (>= 3.2.0), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 4.1.1), libusb-1.0-0 (>= 2:1.0.16), libxml2 (>= 2.7.4), libzip4 (>= 1.0), gamin, php, php-xml
+Replaces: bellepoulebeta
+Homepage: http://betton.escrime.free.fr/index.php/bellepoule
+Priority: optional
+Section: misc
+Filename: pool/main/b/bellepoule/bellepoule_5.7-0ubuntu~jammy_amd64.deb
+Size: 6007788
+SHA256: 51bfeb433442d1cde0b7aa8873ea9b222da8332e91c9b16b60a44c33340e263b
+SHA1: 78431b186499528ec0fac94bc7032e3103fd5745
+MD5sum: 91568b07ba19169fb6d9d078e9c1cc3a
+Description: Fencing tournament management
+ This software can help you efficiently in the management of your tournaments.
+Original-Maintainer: betonniere <bellepoule.dev@free.fr>
+
