@@ -1,0 +1,19 @@
+Origin: BellePoule
+Label: BellePoule
+Codename: resolute
+Date: Wed, 09 Dec 2026 21:34:12 UTC
+Architectures: amd64
+Components: main
+Description: BellePoule packages for Ubuntu 26.04
+MD5Sum:
+ 1a71629f69573b1d4e99c8bd60d9ecad 1337 main/binary-amd64/Packages
+ e8e5730d5d9767848aeec417db6c627a 720 main/binary-amd64/Packages.gz
+ 9386f23d7fd472a44bddd55bf34bce02 123 main/binary-amd64/Release
+SHA1:
+ fc2e5a68343de14feb2292a90cc5a89381a8b183 1337 main/binary-amd64/Packages
+ 8893938cc6b832899c429e7950b5097ca59b2699 720 main/binary-amd64/Packages.gz
+ 7ad37c116c6444421f39c6be8a393f656b961f4c 123 main/binary-amd64/Release
+SHA256:
+ c01fa2b678b1e6bce2468c4e159a64f72ca0434e8139109cb117833920de7758 1337 main/binary-amd64/Packages
+ 3a56ff70e822161fe3f6b489ef48b60c97e73d16302e1263c11f4e508e183304 720 main/binary-amd64/Packages.gz
+ aa6b232b94da3bfa5168571e77e74a456e68bf0df77d39a2bec3e96a52865078 123 main/binary-amd64/Release

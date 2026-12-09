@@ -9,10 +9,10 @@ Homepage: http://betton.escrime.free.fr/index.php/bellepoule
 Priority: optional
 Section: misc
 Filename: pool/main/b/bellepoule/bellepoule_5.7-0ubuntu~noble_amd64.deb
-Size: 5979652
-SHA256: 0086dbebab7facb156c00b4ace34c8dbc58f5445660b6307ae9b4b2b51dec285
-SHA1: 296401472e9a396620ebbc02ca0ff6dacbbfbf08
-MD5sum: 8c16020d6eba4bcfebb3d31db42d6bae
+Size: 5979680
+SHA256: ed3154678cebd2fdfaa5fb300ff6027ed6c46d4e1a923963352bf1a5c1c53687
+SHA1: 31f69bfe47e69d387d16ab50e38ac52b99b8c4e6
+MD5sum: 44c985d044bcaea425e0c6139ec4e0e2
 Description: Fencing tournament management
  This software can help you efficiently in the management of your tournaments.
 Original-Maintainer: betonniere <bellepoule.dev@free.fr>

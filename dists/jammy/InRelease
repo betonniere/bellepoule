@@ -4,35 +4,35 @@ Hash: SHA512
 Origin: BellePoule
 Label: BellePoule
 Codename: jammy
-Date: Tue, 08 Dec 2026 21:23:23 UTC
+Date: Wed, 09 Dec 2026 21:34:11 UTC
 Architectures: amd64
 Components: main
 Description: BellePoule packages for Ubuntu 22.04
 MD5Sum:
- 100c7d78d53e6a12ef3b4b92f62af202 1187 main/binary-amd64/Packages
- 860fb1c7081ba8729d078c0ad9f80b1f 686 main/binary-amd64/Packages.gz
+ 0402003f86f72c8f7ca658117f39b4e0 1187 main/binary-amd64/Packages
+ a065a352ea7578d85eab01707ad81710 686 main/binary-amd64/Packages.gz
  079defdde0d4f46199338e9bef0603f9 123 main/binary-amd64/Release
 SHA1:
- 61f16e3ff1895679b168f48b7ae42541dc71b2c4 1187 main/binary-amd64/Packages
- 6d82e98bd9ef0de1ab35f1260f10d4283241184d 686 main/binary-amd64/Packages.gz
+ fb392b9d24717e3c35a45ea6ff5b9977df1ee3ee 1187 main/binary-amd64/Packages
+ c8aad4f5b2e108e84b35260be1f6a317f4aa39c8 686 main/binary-amd64/Packages.gz
  5051bf37002f6747faf29f2f9465292c861393b0 123 main/binary-amd64/Release
 SHA256:
- f59d6a80e696c87d28faf4f03e8acc853d642362879bd05b6d143b7f4b460a6a 1187 main/binary-amd64/Packages
- ea89bfefc1525ea6e6c5807beb44084b36c910cbf4ebc5aac80aa4435ff14a41 686 main/binary-amd64/Packages.gz
+ e449499eee29bbc755d79c254b8d5ee59b6cff996700e5d4f784bf4006783c68 1187 main/binary-amd64/Packages
+ 8c6c5cf6ef45cf9dd5deb2e5bee5ca0ed2cc4140841bf5dc59e1e3ba68c0fd89 686 main/binary-amd64/Packages.gz
  1068452e1c04db55e57bd62039367f6885a19e6488febb01e4db49094b5066a0 123 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEMa1bemtM1fPBxjDIPi4ZKq0RD4cFAmsYdUsACgkQPi4ZKq0R
-D4fQ7xAAsNbUbW6Ewy+lDKU7SX2E0Eb7A0CiuqJ8fGRPpDFxfvKh6XO9HAb/OO3n
-kp9mtcCDnwdA02yu9LHRRU794gSrYQaYKLr0LCGjYv4Vh5/18s5DBY7KJkM8IIVW
-lFFFHYdYbaMqD+bUtfTfXr+QNMxfZ5f1WCV0mKeDukbugl7ykA5L9acCikLaUPzZ
-OQEPFqFJJ+NTwMWYXu7+rSpilhlQ6zvKANG18r4MTfts5R3CTxGexW68BBbI5BlS
-Up55iHzzipqtSUJuTZQwcByPvSRXa5QKsmBVNXBV/nGGeollMZXRDC7V4r4KVelb
-YwvXCkUu1v5LM2+V3/xgkHfhaL04BwDqOD2F3VrJdwn9L9rHcP7P5bOO+yRmBddu
-57XH1vk14GtsINQG0X+084I26+tuREAU+WzUw81Lp7UxlptECK5vrZ0dLhb8U3sV
-NoySVVkJ+u2ULzWFX1TBMiaiNf8XumXI0xZaW8sveUwJFxUJ4WWlJ7kCR5FFAMx3
-6XUvB8RLdqDAKtJf6LuI19wSsDIC603vSKRL7xDiVP67Ndl7g9UFxCaxLA1Nhcgr
-lGxba1SyxrxjoE8q97UhHhz+3qNQoCk97NuIgXdLUxbo+efl4XLO5C9UiRTbch0T
-Px9GS72gAqyAtKuoMcmqkJtUK5ZEM9rBHo04lH9hZ7BbDd1aeTs=
-=686T
+iQIzBAEBCgAdFiEEMa1bemtM1fPBxjDIPi4ZKq0RD4cFAmsZyVMACgkQPi4ZKq0R
+D4c1Wg/9HCJds8Raol2vNmRECL7Z7iCdtfKyJbEBEf8PrcDzFipNB170G4ogOW4D
+T+Urh9nMJcI7E+xEwTMbW5urEDBCuv5S0X7Nc0hGD06rQ14mb9e6d5x9GsUaoEGf
+7+DMSRfYKUZ7CpQRotbcop/PiGpQ7XLAD9qSBYoTYKFPV3EWIYcTNXhiZIVi7Zw4
+Zu6hWjQpzxNSCl9MSIitofoGTMeLgqZG6z9997uwcijw+kICml4sFHVv/RX2eI2w
+SyagadIRG1BErlc3N5qbgVQ7t4X7d5ITY4QmhPKvb27FGeJqJEatxqvW03KfhIEW
+BsrXNiKKK+ZCdRnQJJm2l9nUw5sSDd7VMyDjYI2QOOdW6AncGmSnaAMwMgAgVRw3
+MVIfpLEYPLX45oFXyaABe7v/aPOWDTFDHt5qqrxI/rYdv/JwqqjyawMYGjyYH38t
+jL2/Rf0xcM0gFhVdYkryxJTW2aUQR3cdSHTzTfl50zIL5lze1CWBwm+n1kIiVqPp
+tG4i7UMHbwZ8eq+S0HDAyDdG6ea+Rf3BU3rw2orPE/eXlJAcuh+lteG3J226JNCV
+QOOpoQjiu7ETvs3wBYK2RW8B480BQ7KnWKapAGoUncSoI/aaNRhYnpdTAipP0X7H
+94xMruOMw9oIPgmFQc9KBB8DDm/ih3C9rYMa8NAWDN/VTZv+luc=
+=hhQe
 -----END PGP SIGNATURE-----
