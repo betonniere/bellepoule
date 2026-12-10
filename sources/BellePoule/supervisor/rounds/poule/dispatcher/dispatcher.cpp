@@ -184,17 +184,17 @@ namespace Pool
       // Lock by affinity
       {
         GHashTableIter  iter;
-        GSList         *affinity_list;
-        GQuark          quark;
+        gpointer        key;
+        gpointer        value;
 
         g_hash_table_iter_init (&iter,
                                 affinity_distribution);
         while (g_hash_table_iter_next (&iter,
-                                       (gpointer *) &quark,
-                                       (gpointer *) &affinity_list))
+                                       &key,
+                                       &value))
         {
-          LockOpponents (quark,
-                         g_slist_length (affinity_list));
+          LockOpponents ((GQuark) GPOINTER_TO_UINT (key),
+                         g_slist_length ((GSList *) value));
         }
       }
 
