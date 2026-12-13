@@ -16,6 +16,7 @@
 
 #include <string.h>
 
+#include "util/global.hpp"
 #include "uploader.hpp"
 
 //#define UPLOADER_DEBUG
@@ -200,6 +201,18 @@ namespace Net
   {
     curl_easy_setopt (curl, CURLOPT_URL,  GetUrl ());
     curl_easy_setopt (curl, CURLOPT_PROXY, "");
+
+#ifdef G_OS_WIN32
+    {
+      gchar *ca_bundle = g_build_filename (Global::_share_dir, "resources", "cacert.pem", NULL);
+
+      if (g_file_test (ca_bundle, G_FILE_TEST_EXISTS))
+      {
+        curl_easy_setopt (curl, CURLOPT_CAINFO, ca_bundle);
+      }
+      g_free (ca_bundle);
+    }
+#endif
 
     if (_body_out->GetSize () > 0)
     {

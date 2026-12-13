@@ -129,16 +129,6 @@ namespace Oauth
 
     curl_easy_setopt (curl, CURLOPT_SSL_VERIFYPEER, 1L);
 
-    {
-      gchar *ca_bundle = g_build_filename (Global::_share_dir, "resources", "cacert.pem", NULL);
-
-      if (g_file_test (ca_bundle, G_FILE_TEST_EXISTS))
-      {
-        curl_easy_setopt (curl, CURLOPT_CAINFO, ca_bundle);
-      }
-      g_free (ca_bundle);
-    }
-
     curl_easy_setopt (curl, CURLOPT_HEADERFUNCTION, OnResponseHeader);
     curl_easy_setopt (curl, CURLOPT_HEADERDATA,     this);
 
