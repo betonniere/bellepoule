@@ -99,6 +99,8 @@ void CanvasModule::OnUnPlugged ()
 {
   if (_canvas)
   {
+    gtk_widget_set_scroll_adjustments (GTK_WIDGET (_canvas), nullptr, nullptr);
+
     gtk_widget_destroy (GTK_WIDGET (_canvas));
     _canvas          = nullptr;
     _scrolled_window = nullptr;
