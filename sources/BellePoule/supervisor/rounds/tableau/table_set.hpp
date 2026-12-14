@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <map>
 #include <gtk/gtk.h>
 
 #include "util/canvas_module.hpp"
@@ -160,6 +161,7 @@ namespace Table
       static const gdouble _score_rect_h;
 
       static const gdouble _table_spacing;
+      std::map<guint, gdouble> _column_widths;
 
       gchar               *_short_name;
       Supervisor          *_supervisor;
@@ -236,6 +238,18 @@ namespace Table
 
       static gboolean UpdateTableStatus (GNode    *node,
                                          TableSet *table_set);
+
+      static gboolean DrawMatchFrame (GNode    *node,
+                                      TableSet *table_set);
+
+      static gboolean ResetColumnWidth (GNode    *node,
+                                        TableSet *table_set);
+
+      static gboolean ApplyColumnWidth (GNode    *node,
+                                        TableSet *table_set);
+
+      static gboolean MeasureColumn (GNode    *node,
+                                     TableSet *table_set);
 
       static gboolean DrawConnector (GNode    *node,
                                      TableSet *table_set);

@@ -51,7 +51,7 @@ namespace Table
 {
   const gdouble TableSet::_score_rect_w  = 45.0;
   const gdouble TableSet::_score_rect_h  = 20.0;
-  const gdouble TableSet::_table_spacing = 10.0;
+  const gdouble TableSet::_table_spacing = 40.0;
 
   enum class QuickMatchSearchColumnId
   {
@@ -114,7 +114,7 @@ namespace Table
       g_object_ref_sink (image);
       _printer_pixbuf = gtk_widget_render_icon (image,
                                                 GTK_STOCK_PRINT,
-                                                GTK_ICON_SIZE_BUTTON,
+                                                GTK_ICON_SIZE_MENU,
                                                 nullptr);
       g_object_unref (image);
     }
@@ -435,7 +435,9 @@ namespace Table
     {
       Wipe ();
 
+      // Left margin so that the match frames of the first column are not clipped
       _main_table = goo_canvas_table_new (GetRootItem (),
+                                          "x",                    14.0,
                                           "column-spacing",       _table_spacing,
                                           //"homogeneous-rows",     TRUE,
                                           //"stroke-color",         "red",
@@ -832,11 +834,38 @@ namespace Table
   {
     if (_tree_root)
     {
+      // Each pass either only reads or only writes sizes, to avoid
+      // forcing a canvas relayout for every node.
+      _column_widths.clear ();
+      g_node_traverse (_tree_root,
+                       G_POST_ORDER,
+                       G_TRAVERSE_ALL,
+                       -1,
+                       (GNodeTraverseFunc) ResetColumnWidth,
+                       this);
+      g_node_traverse (_tree_root,
+                       G_POST_ORDER,
+                       G_TRAVERSE_ALL,
+                       -1,
+                       (GNodeTraverseFunc) MeasureColumn,
+                       this);
+      g_node_traverse (_tree_root,
+                       G_POST_ORDER,
+                       G_TRAVERSE_ALL,
+                       -1,
+                       (GNodeTraverseFunc) ApplyColumnWidth,
+                       this);
       g_node_traverse (_tree_root,
                        G_POST_ORDER,
                        G_TRAVERSE_ALL,
                        -1,
                        (GNodeTraverseFunc) DrawConnector,
+                       this);
+      g_node_traverse (_tree_root,
+                       G_POST_ORDER,
+                       G_TRAVERSE_NON_LEAVES,
+                       -1,
+                       (GNodeTraverseFunc) DrawMatchFrame,
                        this);
     }
   }
@@ -901,6 +930,9 @@ namespace Table
     WipeItem (data->_connector);
     data->_connector = nullptr;
 
+    WipeItem (data->_match_frame);
+    data->_match_frame = nullptr;
+
     WipeItem (data->_fencer_goo_table);
     WipeItem (data->_match_goo_table);
 
@@ -911,7 +943,14 @@ namespace Table
     data->_score_goo_text   = nullptr;
     data->_score_goo_image  = nullptr;
     data->_fencer_goo_image = nullptr;
-    data->_print_goo_icon   = nullptr;
+    if (node->parent && (g_node_child_position (node->parent, node) == 0))
+    {
+      // The icon lives in the main table, between the two fencers
+      NodeData *parent_data = (NodeData *) node->parent->data;
+
+      WipeItem (parent_data->_print_goo_icon);
+      parent_data->_print_goo_icon = nullptr;
+    }
 
     return FALSE;
   }
@@ -974,12 +1013,187 @@ namespace Table
   }
 
   // --------------------------------------------------------------------------------
+  gboolean TableSet::DrawMatchFrame (GNode    *node,
+                                     TableSet *table_set)
+  {
+    NodeData *data = (NodeData *) node->data;
+
+    WipeItem (data->_match_frame);
+    data->_match_frame = nullptr;
+
+    if (data->_match && (g_node_n_children (node) == 2))
+    {
+      NodeData *first  = (NodeData *) g_node_nth_child (node, 0)->data;
+      NodeData *second = (NodeData *) g_node_nth_child (node, 1)->data;
+
+      if (   first->_fencer_goo_table
+          || second->_fencer_goo_table)
+      {
+        GooCanvasBounds b1;
+        GooCanvasBounds b2;
+        gdouble         width = table_set->_column_widths[first->_table->GetColumn ()];
+
+        if (first->_fencer_goo_table && second->_fencer_goo_table)
+        {
+          goo_canvas_item_get_bounds (first->_fencer_goo_table,  &b1);
+          goo_canvas_item_get_bounds (second->_fencer_goo_table, &b2);
+        }
+        else
+        {
+          // Only one fencer (exempted): the missing slot is reserved below or above him
+          gdouble slot_gap = 16.0;
+          gdouble slot_h;
+
+          if (first->_fencer_goo_table)
+          {
+            goo_canvas_item_get_bounds (first->_fencer_goo_table, &b1);
+            slot_h = b1.y2 - b1.y1;
+            b2     = b1;
+            b2.y1  = b1.y2 + slot_gap;
+            b2.y2  = b2.y1 + slot_h;
+          }
+          else
+          {
+            goo_canvas_item_get_bounds (second->_fencer_goo_table, &b2);
+            slot_h = b2.y2 - b2.y1;
+            b1     = b2;
+            b1.y2  = b2.y1 - slot_gap;
+            b1.y1  = b1.y2 - slot_h;
+          }
+        }
+
+        data->_match_frame = goo_canvas_group_new (table_set->GetRootItem (),
+                                                   "pointer-events", GOO_CANVAS_EVENTS_NONE,
+                                                   NULL);
+        goo_canvas_rect_new (data->_match_frame,
+                             b1.x1 - 12.0,
+                             MIN (b1.y1, b2.y1) - 10.0,
+                             width + 24.0,
+                             MAX (b1.y2, b2.y2) - MIN (b1.y1, b2.y1) + 20.0,
+                             "radius-x",     10.0,
+                             "radius-y",     10.0,
+                             "fill-color",   "white",
+                             "stroke-color", "#b4c4d6",
+                             "line-width",   2.0,
+                             NULL);
+        goo_canvas_item_lower (data->_match_frame, nullptr);
+      }
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
+  gboolean TableSet::ResetColumnWidth (GNode    *node,
+                                       TableSet *)
+  {
+    NodeData *data = (NodeData *) node->data;
+
+    if (data->_fencer_goo_table)
+    {
+      g_object_set (data->_fencer_goo_table,
+                    "width", -1.0,
+                    NULL);
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
+  gboolean TableSet::ApplyColumnWidth (GNode    *node,
+                                       TableSet *table_set)
+  {
+    NodeData *data = (NodeData *) node->data;
+
+    if (   data->_table->IsDisplayed ()
+        && data->_match
+        && data->_fencer_goo_table)
+    {
+      g_object_set (data->_fencer_goo_table,
+                    "width", table_set->_column_widths[data->_table->GetColumn ()],
+                    NULL);
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
+  gboolean TableSet::MeasureColumn (GNode    *node,
+                                    TableSet *table_set)
+  {
+    NodeData *data = (NodeData *) node->data;
+
+    if (data->_table->IsDisplayed () && data->_match && data->_fencer_goo_table)
+    {
+      GooCanvasBounds bounds;
+      guint           column = data->_table->GetColumn ();
+      gdouble         width;
+
+      goo_canvas_item_get_bounds (data->_fencer_goo_table,
+                                  &bounds);
+      width = bounds.x2 - bounds.x1;
+
+      if (width > table_set->_column_widths[column])
+      {
+        table_set->_column_widths[column] = width;
+      }
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
+  static gboolean IsInMatchFrame (GNode *node)
+  {
+    if (node->parent && (g_node_n_children (node->parent) == 2))
+    {
+      NodeData *first  = (NodeData *) g_node_nth_child (node->parent, 0)->data;
+      NodeData *second = (NodeData *) g_node_nth_child (node->parent, 1)->data;
+
+      return (   first->_fencer_goo_table
+              || second->_fencer_goo_table);
+    }
+
+    return FALSE;
+  }
+
+  // --------------------------------------------------------------------------------
+  static GooCanvasItem *MakeConnector (GooCanvasItem *root,
+                                       const gdouble *xy,
+                                       guint          nb_points)
+  {
+    GooCanvasPoints *points = goo_canvas_points_new (nb_points);
+    GooCanvasItem   *line;
+
+    for (guint i = 0; i < nb_points; i++)
+    {
+      points->coords[2*i]     = xy[2*i];
+      points->coords[2*i + 1] = xy[2*i + 1];
+    }
+
+    line = goo_canvas_polyline_new (root,
+                                    FALSE,
+                                    0,
+                                    "points",       points,
+                                    "line-width",   1.0,
+                                    "stroke-color", "#dde4ec",
+                                    "line-cap",     CAIRO_LINE_CAP_ROUND,
+                                    "line-join",    CAIRO_LINE_JOIN_ROUND,
+                                    NULL);
+    goo_canvas_points_unref (points);
+
+    return line;
+  }
+
+  // --------------------------------------------------------------------------------
   gboolean TableSet::DrawConnector (GNode    *node,
                                     TableSet *table_set)
   {
     NodeData *data = (NodeData *) node->data;
 
-    if (data->_table->IsDisplayed () && data->_match)
+    if (   data->_table->IsDisplayed ()
+        && data->_match
+        && data->_fencer_goo_table)
     {
       GooCanvasBounds  bounds;
 
@@ -988,67 +1202,94 @@ namespace Table
 
       goo_canvas_item_get_bounds (data->_fencer_goo_table,
                                   &bounds);
+      bounds.x2 = bounds.x1 + table_set->_column_widths[data->_table->GetColumn ()];
 
-      if (G_NODE_IS_ROOT (node) || (data->_table->IsHeaderDisplayed () == FALSE))
       {
-        data->_connector = goo_canvas_polyline_new (table_set->GetRootItem (),
-                                                    FALSE,
-                                                    2,
-                                                    bounds.x1 - _table_spacing/2, bounds.y2,
-                                                    bounds.x2, bounds.y2,
-                                                    "line-width", 1.7,
-                                                    NULL);
-      }
-      else if (   (G_NODE_IS_LEAF (node) == FALSE)
-               || data->_match->IsOver ())
-      {
-        GNode    *parent      = node->parent;
-        NodeData *parent_data = (NodeData *) parent->data;
+        gboolean framed = IsInMatchFrame (node);
+        gdouble  start  = framed ? bounds.x2 + 12.0 : bounds.x1 - _table_spacing/2;
 
-        if (parent_data->_fencer_goo_table)
+        if (G_NODE_IS_ROOT (node) || (data->_table->IsHeaderDisplayed () == FALSE))
         {
-          GooCanvasBounds parent_bounds;
-
-          goo_canvas_item_get_bounds (parent_data->_fencer_goo_table,
-                                      &parent_bounds);
-
-          data->_connector = goo_canvas_polyline_new (table_set->GetRootItem (),
-                                                      FALSE,
-                                                      3,
-                                                      bounds.x1 - _table_spacing/2, bounds.y2,
-                                                      parent_bounds.x1 - _table_spacing/2, bounds.y2,
-                                                      parent_bounds.x1 - _table_spacing/2, parent_bounds.y2,
-                                                      "line-width", 1.7,
-                                                      NULL);
-          table_set->_html_table->Connect (data->_match,
-                                           parent_data->_match);
-        }
-        else
-        {
-          GNode           *sibling;
-          NodeData        *sibling_data;
-          GooCanvasBounds  sibling_bound;
-
-          sibling = g_node_next_sibling (node);
-          if (sibling == nullptr)
+          if (framed == FALSE)
           {
-            sibling = g_node_prev_sibling (node);
+            gdouble xy[] = {start, bounds.y2, bounds.x2, bounds.y2};
+
+            data->_connector = MakeConnector (table_set->GetRootItem (), xy, 2);
           }
-          sibling_data = (NodeData *) sibling->data;
+        }
+        else if (   (G_NODE_IS_LEAF (node) == FALSE)
+                 || data->_match->IsOver ())
+        {
+          GNode    *parent      = node->parent;
+          NodeData *parent_data = (NodeData *) parent->data;
 
-          if (sibling_data->_fencer_goo_table)
+          GooCanvasBounds parent_bounds = {0.0, 0.0, 0.0, 0.0};
+
+          // An empty table has no bounds (the winner of a final not yet played)
+          if (   parent_data->_fencer_goo_table
+              && parent_data->_table->IsDisplayed ())
           {
-            goo_canvas_item_get_bounds (sibling_data->_fencer_goo_table,
-                                        &sibling_bound);
+            goo_canvas_item_get_bounds (parent_data->_fencer_goo_table,
+                                        &parent_bounds);
+          }
 
-            data->_connector = goo_canvas_polyline_new (table_set->GetRootItem (),
-                                                        FALSE,
-                                                        3,
-                                                        bounds.x1 - _table_spacing/2, bounds.y2,
-                                                        bounds.x2, bounds.y2,
-                                                        bounds.x2, sibling_bound.y2,
-                                                        "line-width", 2.0,
-                                                        NULL);
+          if (   (parent_bounds.x2 > parent_bounds.x1)
+              && (parent_bounds.y2 > parent_bounds.y1))
+          {
+            gdouble         vx = 0.0;
+            gdouble         xy[8];
+            guint           nb = 0;
+
+            vx = parent_bounds.x1 - _table_spacing/2;
+
+            xy[nb++] = start;
+            xy[nb++] = bounds.y2;
+            xy[nb++] = vx;
+            xy[nb++] = bounds.y2;
+            xy[nb++] = vx;
+            xy[nb++] = parent_bounds.y2;
+            if (IsInMatchFrame (parent))
+            {
+              xy[nb++] = parent_bounds.x1 - 12.0;
+              xy[nb++] = parent_bounds.y2;
+            }
+
+            data->_connector = MakeConnector (table_set->GetRootItem (), xy, nb/2);
+            table_set->_html_table->Connect (data->_match,
+                                             parent_data->_match);
+          }
+          else
+          {
+            GNode           *sibling;
+            NodeData        *sibling_data;
+            GooCanvasBounds  sibling_bound;
+
+            sibling = g_node_next_sibling (node);
+            if (sibling == nullptr)
+            {
+              sibling = g_node_prev_sibling (node);
+            }
+            sibling_data = sibling ? (NodeData *) sibling->data : nullptr;
+
+            if (   sibling_data
+                && sibling_data->_fencer_goo_table
+                && sibling_data->_table->IsDisplayed ())
+            {
+              gdouble xy[6];
+              gdouble vx = framed ? bounds.x2 + 22.0 : bounds.x2;
+
+              goo_canvas_item_get_bounds (sibling_data->_fencer_goo_table,
+                                          &sibling_bound);
+
+              xy[0] = start;
+              xy[1] = bounds.y2;
+              xy[2] = vx;
+              xy[3] = bounds.y2;
+              xy[4] = vx;
+              xy[5] = sibling_bound.y2;
+
+              data->_connector = MakeConnector (table_set->GetRootItem (), xy, 3);
+            }
           }
         }
       }
@@ -1072,10 +1313,11 @@ namespace Table
       // _fencer_goo_table
       {
         guint row;
+        guint grid_row;
         guint column;
 
         data->_fencer_goo_table = goo_canvas_table_new (table_set->_main_table,
-                                                        "column-spacing",       table_set->_table_spacing,
+                                                        "column-spacing",       6.0,
                                                         //"stroke-color",         "blue",
                                                         //"horz-grid-line-width", 1.0,
                                                         //"vert-grid-line-width", 1.0,
@@ -1084,10 +1326,35 @@ namespace Table
 
         row    = data->_table->GetRow (data->_table_index);
         column = data->_table->GetColumn ();
+
+        // The fencers of a match are always one row away from the row of their match,
+        // whatever the column, so that all the matches have the same height
+        grid_row = row + 1;
+        if (node->parent)
+        {
+          // The parent table may be hidden, so its row is deduced from this node
+          if (g_node_child_position (node->parent, node) == 0)
+          {
+            grid_row = row + (1u << column);
+          }
+          else
+          {
+            grid_row = row - (1u << column) + 2;
+          }
+        }
+
         Canvas::PutInTable (table_set->_main_table,
                             data->_fencer_goo_table,
-                            row + 1,
+                            grid_row,
                             column);
+
+        // Room around each match for its frame, so that pages can be cut between matches
+        if (node->parent)
+        {
+          Canvas::SetTableItemAttribute (data->_fencer_goo_table,
+                                         (g_node_child_position (node->parent, node) == 1) ? "bottom-padding" : "top-padding",
+                                         12.0);
+        }
 
         table_set->_html_table->Put (data->_match,
                                      row,
@@ -1156,14 +1423,52 @@ namespace Table
       }
 
       // print_item
+      // The icon prints the match of the parent node, it is displayed next to the first fencer.
+      // Every fencer reserves the same room on the left so that the names stay aligned.
+      if (parent)
       {
-        data->_print_goo_icon = Canvas::PutStockIconInTable (data->_fencer_goo_table,
-                                                             GTK_STOCK_PRINT,
-                                                             1,
-                                                             0);
-        g_object_set_data (G_OBJECT (data->_print_goo_icon), "match_to_print", data->_match);
-        g_signal_connect (data->_print_goo_icon, "button-release-event",
-                          G_CALLBACK (OnPrintMatch), table_set);
+        NodeData *parent_data = (NodeData *) parent->data;
+        gint      icon_w      = 20;
+        gint      icon_h      = 20;
+
+        gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &icon_w, &icon_h);
+
+        if (   parent_data->_match
+            && parent_data->_table->IsDisplayed ()
+            && (g_node_child_position (parent, node) == 0))
+        {
+          GooCanvasItem *icon = Canvas::CreateIcon (table_set->_main_table,
+                                                    GTK_STOCK_PRINT,
+                                                    0.0,
+                                                    0.0);
+
+          // Centered vertically between the two fencers
+          Canvas::PutInTable (table_set->_main_table,
+                              icon,
+                              data->_table->GetRow (data->_table_index) + (1u << data->_table->GetColumn ()) + 1,
+                              data->_table->GetColumn ());
+          Canvas::SetTableItemAttribute (icon, "x-align", 0.0);
+          Canvas::SetTableItemAttribute (icon, "y-align", 0.5);
+          g_object_set_data (G_OBJECT (icon), "match_to_print", parent_data->_match);
+          g_signal_connect (icon, "button-release-event",
+                            G_CALLBACK (OnPrintMatch), table_set);
+          parent_data->_print_goo_icon = icon;
+        }
+
+        {
+          GooCanvasItem *spacer = goo_canvas_rect_new (data->_fencer_goo_table,
+                                                       0.0, 0.0,
+                                                       icon_w, icon_h,
+                                                       "fill-pattern",   NULL,
+                                                       "stroke-pattern", NULL,
+                                                       "pointer-events", GOO_CANVAS_EVENTS_NONE,
+                                                       NULL);
+
+          Canvas::PutInTable (data->_fencer_goo_table,
+                              spacer,
+                              0,
+                              0);
+        }
       }
 
       // _fencer_goo_image
@@ -1184,6 +1489,7 @@ namespace Table
                             0,
                             2);
         Canvas::SetTableItemAttribute (data->_score_goo_table, "x-align", 1.0);
+        Canvas::SetTableItemAttribute (data->_score_goo_table, "left-padding", table_set->_table_spacing - 6.0);
         Canvas::SetTableItemAttribute (data->_score_goo_table, "x-expand", 1u);
         Canvas::SetTableItemAttribute (data->_score_goo_table, "y-align", 0.5);
 
@@ -1356,11 +1662,14 @@ namespace Table
         else
         {
           // Workaround. Visibility makes issues!
-          GdkPixbuf *empty_pixbuf = gdk_pixbuf_new_subpixbuf (table_set->_printer_pixbuf,
-                                                              0,
-                                                              0,
-                                                              1,
-                                                              1);
+          // The icon keeps its size to not move the names
+          GdkPixbuf *empty_pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB,
+                                                    TRUE,
+                                                    8,
+                                                    gdk_pixbuf_get_width  (table_set->_printer_pixbuf),
+                                                    gdk_pixbuf_get_height (table_set->_printer_pixbuf));
+
+          gdk_pixbuf_fill (empty_pixbuf, 0x00000000);
           g_object_set (data->_print_goo_icon,
                         "pixbuf", empty_pixbuf,
                         NULL);
@@ -1383,16 +1692,29 @@ namespace Table
             display_filter = table_set->_right_filter;
           }
 
+          const gchar *name_markup = "font_weight=\"bold\" foreground=\"#243449\"";
+
+          if (node->parent && node->parent->data)
+          {
+            NodeData *parent_data   = (NodeData *) node->parent->data;
+            Player   *parent_winner = parent_data->_match ? parent_data->_match->GetWinner () : nullptr;
+
+            if (parent_winner && (parent_winner != winner))
+            {
+              name_markup = "font_weight=\"normal\" foreground=\"#243449\"";
+            }
+          }
+
           data->_fencer_goo_image = table_set->GetPlayerImage (data->_fencer_goo_table,
                                                                "font_desc=\"" BP_FONT "14.0px\"",
                                                                winner,
                                                                display_filter,
-                                                               "name",       "font_weight=\"bold\" foreground=\"darkblue\"",
-                                                               "first_name", "foreground=\"darkblue\"",
-                                                               "club",       "style=\"italic\" foreground=\"dimgrey\"",
-                                                               "league",     "style=\"italic\" foreground=\"dimgrey\"",
-                                                               "region",     "style=\"italic\" foreground=\"dimgrey\"",
-                                                               "country",    "style=\"italic\" foreground=\"dimgrey\"",
+                                                               "name",       name_markup,
+                                                               "first_name", "foreground=\"#243449\"",
+                                                               "club",       "style=\"italic\" foreground=\"#718096\"",
+                                                               "league",     "style=\"italic\" foreground=\"#718096\"",
+                                                               "region",     "style=\"italic\" foreground=\"#718096\"",
+                                                               "country",    "style=\"italic\" foreground=\"#718096\"",
                                                                NULL);
           Canvas::PutInTable (data->_fencer_goo_table,
                               data->_fencer_goo_image,
@@ -1603,6 +1925,7 @@ namespace Table
     data->_fencer_goo_image = nullptr;
     data->_print_goo_icon   = nullptr;
     data->_connector        = nullptr;
+    data->_match_frame      = nullptr;
     data->_match = new Match (_max_score);
 
     {
@@ -1947,7 +2270,7 @@ namespace Table
       _from_table = table;
       _to_table   = _from_table;
 
-      for (guint i = 0; i < 3; i++)
+      for (guint i = 0; i < 2; i++)
       {
         Table *right_table = _to_table->GetRightTable ();
 
@@ -1977,7 +2300,7 @@ namespace Table
           for (gint t = _nb_tables-from-1; t >= (gint) (_nb_tables-to); t--)
           {
             _tables[t]->Show (column,
-                              t > (gint) (_nb_tables-to));
+                              _tables[t]->GetSize () > 1);
             column++;
           }
         }
@@ -2951,6 +3274,12 @@ namespace Table
           bounds.x2 = E_node_bounds.x2;
           bounds.y2 = W_node_bounds.y2;
 
+          // Include the card and match frame margins
+          bounds.x1 -= 13.0;
+          bounds.x2 += 13.0;
+          bounds.y1 -= 11.0;
+          bounds.y2 += 11.0;
+
           print_session->SetPageBounds (i,
                                         &bounds);
         }
@@ -3592,12 +3921,12 @@ namespace Table
                                              common_markup,
                                              player,
                                              nullptr,
-                                             "name",       "font_weight=\"bold\" foreground=\"darkblue\"",
-                                             "first_name", "foreground=\"darkblue\"",
-                                             "club",       "style=\"italic\" foreground=\"dimgrey\"",
-                                             "league",     "style=\"italic\" foreground=\"dimgrey\"",
-                                             "region",     "style=\"italic\" foreground=\"dimgrey\"",
-                                             "country",    "style=\"italic\" foreground=\"dimgrey\"",
+                                             "name",       "font_weight=\"bold\" foreground=\"#243449\"",
+                                             "first_name", "foreground=\"#243449\"",
+                                             "club",       "style=\"italic\" foreground=\"#718096\"",
+                                             "league",     "style=\"italic\" foreground=\"#718096\"",
+                                             "region",     "style=\"italic\" foreground=\"#718096\"",
+                                             "country",    "style=\"italic\" foreground=\"#718096\"",
                                              NULL);
       Canvas::PutInTable (table,
                           image,

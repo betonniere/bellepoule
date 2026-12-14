@@ -44,6 +44,7 @@ namespace Table
     GooCanvasItem *_fencer_goo_image;
     GooCanvasItem *_print_goo_icon;
     GooCanvasItem *_connector;
+    GooCanvasItem *_match_frame;
   };
 
   class TableZone : public Object
