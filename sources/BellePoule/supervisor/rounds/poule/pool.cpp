@@ -39,6 +39,32 @@
 
 namespace Pool
 {
+
+  // --------------------------------------------------------------------------------
+  // Width of an item, expressed in the coordinate space of another one
+  static gdouble GetWidthInSpaceOf (GooCanvasItem *item,
+                                    GooCanvasItem *space_item)
+  {
+    GooCanvasBounds bounds;
+    gdouble         x1;
+    gdouble         x2;
+    gdouble         y = 0.0;
+
+    goo_canvas_item_get_bounds (item, &bounds);
+
+    x1 = bounds.x1;
+    x2 = bounds.x2;
+    goo_canvas_convert_to_item_space (goo_canvas_item_get_canvas (space_item),
+                                      space_item,
+                                      &x1,
+                                      &y);
+    goo_canvas_convert_to_item_space (goo_canvas_item_get_canvas (space_item),
+                                      space_item,
+                                      &x2,
+                                      &y);
+
+    return x2 - x1;
+  }
   gboolean Pool::_match_id_watermarked = FALSE;
 
   // --------------------------------------------------------------------------------
@@ -946,12 +972,12 @@ namespace Pool
                                   "font_desc=\"" BP_FONT "14.0px\"",
                                   GetPlayer (i, _sorted_fencer_list),
                                   nullptr,
-                                  "name",       "font_weight=\"bold\" foreground=\"darkblue\"",
-                                  "first_name", "foreground=\"darkblue\"",
-                                  "club",       "style=\"italic\" foreground=\"dimgrey\"",
-                                  "league",     "style=\"italic\" foreground=\"dimgrey\"",
-                                  "region",     "style=\"italic\" foreground=\"dimgrey\"",
-                                  "country",    "style=\"italic\" foreground=\"dimgrey\"",
+                                  "name",       "font_weight=\"bold\" foreground=\"#243449\"",
+                                  "first_name", "foreground=\"#243449\"",
+                                  "club",       "style=\"italic\" foreground=\"#718096\"",
+                                  "league",     "style=\"italic\" foreground=\"#718096\"",
+                                  "region",     "style=\"italic\" foreground=\"#718096\"",
+                                  "country",    "style=\"italic\" foreground=\"#718096\"",
                                   NULL);
           Canvas::PutInTable (player_table,
                               image,
@@ -1237,6 +1263,7 @@ namespace Pool
         GooCanvasItem *match_main_table;
         GooCanvasItem *text_item;
         guint          nb_column = 1;
+        GList         *match_table_list = nullptr;
 
         match_main_table = goo_canvas_table_new (root_item,
                                                  "row-spacing",    (gdouble) cell_h/2.0,
@@ -1296,12 +1323,12 @@ namespace Pool
                                                    "font_desc=\"" BP_FONT "14.0px\"",
                                                    player,
                                                    nullptr,
-                                                   "name",       "font_weight=\"bold\" foreground=\"darkblue\"",
-                                                   "first_name", "foreground=\"darkblue\"",
-                                                   "club",       "style=\"italic\" foreground=\"dimgrey\"",
-                                                   "league",     "style=\"italic\" foreground=\"dimgrey\"",
-                                                   "region",     "style=\"italic\" foreground=\"dimgrey\"",
-                                                   "country",    "style=\"italic\" foreground=\"dimgrey\"",
+                                                   "name",       "font_weight=\"bold\" foreground=\"#243449\"",
+                                                   "first_name", "foreground=\"#243449\"",
+                                                   "club",       "style=\"italic\" foreground=\"#718096\"",
+                                                   "league",     "style=\"italic\" foreground=\"#718096\"",
+                                                   "region",     "style=\"italic\" foreground=\"#718096\"",
+                                                   "country",    "style=\"italic\" foreground=\"#718096\"",
                                                    NULL);
 
             {
@@ -1349,12 +1376,12 @@ namespace Pool
                                                           "font_desc=\"" BP_FONT "14.0px\"",
                                                           player,
                                                           nullptr,
-                                                          "name",       "font_weight=\"bold\" foreground=\"darkblue\"",
-                                                          "first_name", "foreground=\"darkblue\"",
-                                                          "club",       "style=\"italic\" foreground=\"dimgrey\"",
-                                                          "league",     "style=\"italic\" foreground=\"dimgrey\"",
-                                                          "region",     "style=\"italic\" foreground=\"dimgrey\"",
-                                                          "country",    "style=\"italic\" foreground=\"dimgrey\"",
+                                                          "name",       "font_weight=\"bold\" foreground=\"#243449\"",
+                                                          "first_name", "foreground=\"#243449\"",
+                                                          "club",       "style=\"italic\" foreground=\"#718096\"",
+                                                          "league",     "style=\"italic\" foreground=\"#718096\"",
+                                                          "region",     "style=\"italic\" foreground=\"#718096\"",
+                                                          "country",    "style=\"italic\" foreground=\"#718096\"",
                                                           NULL);
 
             {
@@ -1398,6 +1425,8 @@ namespace Pool
             }
           }
 
+          match_table_list = g_list_append (match_table_list, match_table);
+
           Canvas::PutInTable (match_main_table,
                               match_table,
                               m/nb_column,
@@ -1422,6 +1451,40 @@ namespace Pool
               nb_column++;
             }
           }
+        }
+
+        // Same width for all the matchs of a column, and use the
+        // remaining grid width if any, so that the score boxes
+        // are right aligned
+        {
+          gdouble *widths = g_new0 (gdouble, nb_column);
+          gdouble  extra;
+          guint    index = 0;
+
+          for (GList *t = match_table_list; t; t = g_list_next (t))
+          {
+            gdouble width = GetWidthInSpaceOf (GOO_CANVAS_ITEM (t->data),
+                                               GOO_CANVAS_ITEM (t->data));
+
+            widths[index % nb_column] = MAX (widths[index % nb_column], width);
+            index++;
+          }
+
+          extra = GetWidthInSpaceOf (grid_group, match_main_table)
+                - GetWidthInSpaceOf (match_main_table, match_main_table);
+          extra = MAX (extra, 0.0) / nb_column;
+
+          index = 0;
+          for (GList *t = match_table_list; t; t = g_list_next (t))
+          {
+            g_object_set (t->data,
+                          "width", widths[index % nb_column] + extra,
+                          NULL);
+            index++;
+          }
+
+          g_free (widths);
+          g_list_free (match_table_list);
         }
 
         Canvas::Anchor (match_main_table,
