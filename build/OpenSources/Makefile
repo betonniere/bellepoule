@@ -1,6 +1,6 @@
 .SILENT:
 
-WINPKG_DIR = $(HOME)/Perso/Gtk/5.0/build/BellePoule/windows/msys2
+WINPKG_DIR = $(HOME)/Perso/Gtk/5.0/build/BellePoule/distributions/windows/msys2
 -include $(WINPKG_DIR)/.winpkg-env
 WINPKG_ENV ?= mingw64
 MSYS2_SYSROOT = $(WINPKG_DIR)/root

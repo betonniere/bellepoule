@@ -110,7 +110,7 @@ Application::Application (Net::Ring::Role     role,
 #endif
 
 #ifdef CODE_BLOCKS
-      Global::_share_dir = g_build_filename (Global::_binary_dir, "..", "..", "..", NULL);
+      Global::_share_dir = g_build_filename (Global::_binary_dir, "..", "..", "..", "..", NULL);
 #else
       {
         gchar  *basename = g_path_get_basename ((*argv)[0]);

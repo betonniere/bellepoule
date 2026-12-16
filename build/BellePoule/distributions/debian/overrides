@@ -1,0 +1,5 @@
+@PRODUCT@: setuid-binary usr/bin/@PRODUCT@-backend 4755 root/root
+@PRODUCT@: elevated-privileges 4755 root/root [usr/bin/@PRODUCT@-backend]
+@PRODUCT@: binary-without-manpage [usr/bin/@PRODUCT@-backend]
+@PRODUCT@: binary-without-manpage [usr/bin/@PRODUCT@-marshaller]
+@PRODUCT@: binary-without-manpage [usr/bin/@PRODUCT@-supervisor]
