@@ -653,7 +653,7 @@ void Module::Print (const gchar             *job_name,
     g_error_free (error);
 
     g_signal_connect (dialog, "response",
-                      G_CALLBACK (gtk_widget_destroy), NULL);
+                      G_CALLBACK (gtk_widget_destroy), nullptr);
 
     gtk_widget_show (dialog);
   }

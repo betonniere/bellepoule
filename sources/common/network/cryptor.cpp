@@ -116,7 +116,7 @@ namespace Net
         gsize           iv_len;
         guchar         *iv          = g_base64_decode (iv_b64, &iv_len);
         guchar         *plaintext   = g_new (guchar, cipher_len+1); // Including provision for
-                                                                    // the missing NULL char
+                                                                    // the missing nullptr char
 
         EVP_CIPHER_CTX_init (cipher);
 

@@ -85,7 +85,7 @@ namespace Table
 
       void OnPrint ();
 
-      void OnPrintScoreSheets (Table *table = NULL);
+      void OnPrintScoreSheets (Table *table = nullptr);
 
       GList *GetBookSections (Stage::StageView view);
 
@@ -175,7 +175,6 @@ namespace Table
       Data                *_max_score;
       ScoreCollector      *_score_collector;
       ScoreCollector      *_quick_score_collector;
-      xmlNode             *_xml_node;
       Table              **_tables;
       GSList              *_result_list;
       SheetCompositor     *_sheet_compositor;

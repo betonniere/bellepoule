@@ -102,7 +102,7 @@ namespace People
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -136,7 +136,7 @@ namespace People
 #endif
                                           "name",
                                           "ranking",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -961,7 +961,7 @@ namespace People
       team_desc->AddDiscreteValues (name,
                                     name,
                                     nullptr,
-                                    NULL);
+                                    nullptr);
     }
 
     team->SetDefaultClassification (_default_classification);
@@ -1182,7 +1182,7 @@ namespace People
         // the new team is really set.
         player->SetData (owner,
                          "attending_to_restore",
-                         (void *) attending_attr->GetUIntValue ());
+                         GUINT_TO_POINTER (attending_attr->GetUIntValue ()));
 
         player->SetAttributeValue (&attending_attr_id,
                                    (guint) 0);
@@ -1449,13 +1449,13 @@ namespace People
         {
           g_object_set (cell,
                         "weight", PANGO_WEIGHT_BOLD,
-                        NULL);
+                        nullptr);
         }
         else
         {
           g_object_set (cell,
                         "weight", PANGO_WEIGHT_NORMAL,
-                        NULL);
+                        nullptr);
         }
       }
     }

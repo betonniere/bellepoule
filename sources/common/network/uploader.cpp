@@ -204,7 +204,7 @@ namespace Net
 
 #ifdef G_OS_WIN32
     {
-      gchar *ca_bundle = g_build_filename (Global::_share_dir, "resources", "cacert.pem", NULL);
+      gchar *ca_bundle = g_build_filename (Global::_share_dir, "resources", "cacert.pem", nullptr);
 
       if (g_file_test (ca_bundle, G_FILE_TEST_EXISTS))
       {

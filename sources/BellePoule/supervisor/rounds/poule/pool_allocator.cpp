@@ -154,7 +154,7 @@ namespace Pool
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -228,7 +228,7 @@ namespace Pool
                                             "victories_count",
                                             "bouts_count",
                                             "victories_ratio",
-                                            NULL);
+                                            nullptr);
         filter = new Filter (GetKlassName (),
                              attr_list);
 
@@ -668,7 +668,7 @@ namespace Pool
       if (root)
       {
         _main_table = goo_canvas_group_new (root,
-                                            NULL);
+                                            nullptr);
 
         for (GSList *current = _drop_zones; current; current = g_slist_next (current))
         {
@@ -1003,7 +1003,7 @@ namespace Pool
                                      "competition", _contest->GetNetID (),
                                      "stage",       _parcel->GetNetID (),
                                      "batch",       _parcel->GetNetID (),
-                                     NULL);
+                                     nullptr);
             current_pool->SetStrengthContributors (_selected_config->_size - _selected_config->_size%2);
 
             {
@@ -1297,7 +1297,7 @@ namespace Pool
                                   "competition", _contest->GetNetID (),
                                   "stage",       _parcel->GetNetID (),
                                   "batch",       _parcel->GetNetID (),
-                                  NULL);
+                                  nullptr);
         pool_table[i]->SetStrengthContributors (_selected_config->_size - _selected_config->_size%2);
 
         {
@@ -1345,7 +1345,7 @@ namespace Pool
 
           player->SetData (this,
                            "original_pool",
-                           (void *) pool->GetNumber ());
+                           GINT_TO_POINTER (pool->GetNumber ()));
           player->RemoveData (this,
                               "status_item");
 #ifdef DEBUG
@@ -1494,7 +1494,7 @@ namespace Pool
           {
             g_object_set (G_OBJECT (status_item),
                           "pixbuf", _warning_pixbuf,
-                          NULL);
+                          nullptr);
           }
           else
           {
@@ -1505,14 +1505,14 @@ namespace Pool
                 || (fencer->GetUIntData (this, "original_pool") == pool->GetNumber ()))
             {
               g_object_set (G_OBJECT (status_item),
-                            "pixbuf", NULL,
-                            NULL);
+                            "pixbuf", nullptr,
+                            nullptr);
             }
             else
             {
               g_object_set (G_OBJECT (status_item),
                             "pixbuf", _moved_pixbuf,
-                            NULL);
+                            nullptr);
             }
           }
         }
@@ -1528,27 +1528,17 @@ namespace Pool
         GooCanvasBounds  bounds;
 
         {
-          guint nb_columns = 2;
-          guint nb_rows    = _selected_config->_nb_pool / nb_columns;
+          guint column = (pool->GetNumber () - 1) % 2;
+          guint row    = (pool->GetNumber () - 1) / 2;
 
-          if (_selected_config->_nb_pool % nb_columns != 0)
-          {
-            nb_rows++;
-          }
-
-          {
-            guint column = (pool->GetNumber () - 1) % 2;
-            guint row    = (pool->GetNumber () - 1) / 2;
-
-            goo_canvas_item_get_bounds (table,
-                                        &bounds);
-            goo_canvas_item_translate (table,
-                                       -bounds.x1,
-                                       -bounds.y1);
-            goo_canvas_item_translate (table,
-                                       column * (_max_w + 40.0),
-                                       row * (_max_h + 20.0));
-          }
+          goo_canvas_item_get_bounds (table,
+                                      &bounds);
+          goo_canvas_item_translate (table,
+                                     -bounds.x1,
+                                     -bounds.y1);
+          goo_canvas_item_translate (table,
+                                     column * (_max_w + 40.0),
+                                     row * (_max_h + 20.0));
         }
 
         goo_canvas_item_get_bounds (table,
@@ -1589,7 +1579,7 @@ namespace Pool
       table = goo_canvas_table_new (_main_table,
                                     "row-spacing",    2.0,
                                     "column-spacing", 4.0,
-                                    NULL);
+                                    nullptr);
       zone->SetData (this, "table",
                      table);
     }
@@ -1599,7 +1589,7 @@ namespace Pool
       guint          column_count = 0;
       GooCanvasItem *header_table = goo_canvas_table_new (table,
                                                           "column-spacing", 8.0,
-                                                          NULL);
+                                                          nullptr);
 
       // Status icon
       if (_selected_config)
@@ -1632,7 +1622,7 @@ namespace Pool
                                        0, column_count++);
         g_object_set (G_OBJECT (item),
                       "font", BP_FONT "bold 18px",
-                      NULL);
+                      nullptr);
         Canvas::SetTableItemAttribute (item, "y-align", 1.0);
       }
 
@@ -1647,7 +1637,7 @@ namespace Pool
         g_object_set (G_OBJECT (item),
                       "font", BP_FONT "Bold Italic 14px",
                       "fill_color", "blue",
-                      NULL);
+                      nullptr);
         g_free (strength);
       }
 #endif
@@ -1669,7 +1659,7 @@ namespace Pool
           g_object_set (G_OBJECT (item),
                         "font",       BP_FONT "bold italic 14px",
                         "fill-color", "DarkGreen",
-                        NULL);
+                        nullptr);
           Canvas::SetTableItemAttribute (item, "y-align", 1.0);
           g_free (label);
         }
@@ -1687,7 +1677,7 @@ namespace Pool
           g_object_set (G_OBJECT (item),
                         "font",       BP_FONT "bold italic 14px",
                         "fill-color", "DarkGreen",
-                        NULL);
+                        nullptr);
           Canvas::SetTableItemAttribute (item, "y-align", 1.0);
         }
       }
@@ -1701,11 +1691,11 @@ namespace Pool
       //g_object_set (G_OBJECT (header_table),
                     //"horz-grid-line-width", 2.0,
                     //"vert-grid-line-width", 2.0,
-                    //NULL);
+                    //nullptr);
       //g_object_set (G_OBJECT (table),
                     //"horz-grid-line-width", 2.0,
                     //"vert-grid-line-width", 2.0,
-                    //NULL);
+                    //nullptr);
     }
 
     if (layout_list)
@@ -1773,7 +1763,7 @@ namespace Pool
 
         if (referee_icon == nullptr)
         {
-          referee_icon = g_build_filename (Global::_share_dir, "resources/glade/images/referee.png", NULL);
+          referee_icon = g_build_filename (Global::_share_dir, "resources/glade/images/referee.png", nullptr);
         }
         Canvas::PutIconInTable (table,
                                 referee_icon,
@@ -1796,7 +1786,7 @@ namespace Pool
             g_object_set (G_OBJECT (item),
                           "font", BP_FONT "Bold Italic 14px",
                           "fill_color", "blue",
-                          NULL);
+                          nullptr);
             g_free (swapped_from_text);
           }
         }
@@ -1864,7 +1854,7 @@ namespace Pool
 
               g_object_set (G_OBJECT (item),
                             "use-markup", use_markup,
-                            NULL);
+                            nullptr);
 
               g_string_free (text, TRUE);
               g_free (image);
@@ -1886,14 +1876,14 @@ namespace Pool
             g_object_set (G_OBJECT (item),
                           "font", BP_FONT "Bold Italic 14px",
                           "fill_color", "black",
-                          NULL);
+                          nullptr);
           }
           else
           {
             g_object_set (G_OBJECT (item),
                           "font", BP_FONT "14px",
                           "fill_color", "black",
-                          NULL);
+                          nullptr);
 
             SetObjectDropZone (player,
                                item,
@@ -2066,7 +2056,7 @@ namespace Pool
 
         g_object_get (G_OBJECT (GetCanvas ()),
                       "resolution-x", &canvas_dpi,
-                      NULL);
+                      nullptr);
         printer_dpi = gtk_print_context_get_dpi_x (context);
 
         _print_scale = printer_dpi/canvas_dpi;
@@ -2122,7 +2112,7 @@ namespace Pool
                            -1.0,
                            GTK_ANCHOR_SE,
                            "fill-color", "black",
-                           "font", BP_FONT "Bold 2px", NULL);
+                           "font", BP_FONT "Bold 2px", nullptr);
       g_free (text);
 
       goo_canvas_render (canvas,
@@ -2589,7 +2579,7 @@ namespace Pool
           {
             attendee->SetData (from,
                                from->GetRevertContext (),
-                               (void *) pool->GetNumber ());
+                               GINT_TO_POINTER (pool->GetNumber ()));
           }
 
           _attendees->Toggle (attendee);

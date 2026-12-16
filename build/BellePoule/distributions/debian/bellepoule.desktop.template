@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Terminal=false
-Exec=/usr/bin/__PRODUCT__-__EXE__ %F
-Icon=/usr/share/__PRODUCT__/resources/glade/images/__EXE__.png
-Name=__NAME__
+Exec=/usr/bin/@PRODUCT@-@EXE@ %F
+Icon=/usr/share/@PRODUCT@/resources/glade/images/@EXE@.png
+Name=@NAME@
 Comment=Fencing Management Software
 Categories=Utility
 MimeType=application/x-bellepoule

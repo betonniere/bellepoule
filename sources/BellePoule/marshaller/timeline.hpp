@@ -101,12 +101,12 @@ namespace Marshaller
                                   GdkEventMotion *event,
                                   Timeline       *tl);
 
-      static gboolean OnButtonPress (GooCanvasItem  *item,
+      static gboolean OnButtonPressCbk (GooCanvasItem  *item,
                                      GooCanvasItem  *target,
                                      GdkEventButton *event,
                                      Timeline       *tl);
 
-      static gboolean OnButtonRelease (GooCanvasItem  *item,
+      static gboolean OnButtonReleaseCbk (GooCanvasItem  *item,
                                        GooCanvasItem  *target,
                                        GdkEventButton *event,
                                        Timeline       *tl);

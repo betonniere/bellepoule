@@ -20,12 +20,8 @@ override_dh_auto_configure:
 	mkdir -p $(CURDIR)/build_deps
 	cd libs/goocanvas && ./autogen.sh --prefix=$(CURDIR)/build_deps --enable-static --disable-shared --disable-demo --with-pic
 	cd libs/goocanvas && $(MAKE) SUBDIRS="src" install
-
-override_dh_auto_build:
 	PKG_CONFIG_PATH=$(CURDIR)/build_deps/lib/pkgconfig:$(PKG_CONFIG_PATH) \
-	dh_auto_build -- \
-		EXTRA_CFLAGS="-I$(CURDIR)/build_deps/include/goocanvas-1.0" \
-		EXTRA_LDFLAGS="-L$(CURDIR)/build_deps/lib -lgoocanvas"
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DPRODUCT=__PRODUCT__
 
 override_dh_auto_clean:
 	dh_auto_clean

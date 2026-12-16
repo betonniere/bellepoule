@@ -51,7 +51,7 @@ namespace Marshaller
     g_datalist_init (&_properties);
 
     {
-      gchar              *gif       = g_build_filename (Global::_share_dir, "resources", "glade", "images", "apply.gif", NULL);
+      gchar              *gif       = g_build_filename (Global::_share_dir, "resources", "glade", "images", "apply.gif", nullptr);
       GdkPixbufAnimation *animation = gdk_pixbuf_animation_new_from_file (gif, nullptr);
 
       gtk_image_set_from_animation (GTK_IMAGE (_glade->GetWidget ("apply_animation")),

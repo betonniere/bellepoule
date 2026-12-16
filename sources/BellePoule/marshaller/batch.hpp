@@ -114,7 +114,6 @@ namespace Marshaller
       JobBoard     *_job_board;
       GtkWidget    *_assign_button;
       GtkWidget    *_cancel_button;
-      guint         _expected_jobs;
       EndOfBurst   *_eob;
       Status        _status;
 

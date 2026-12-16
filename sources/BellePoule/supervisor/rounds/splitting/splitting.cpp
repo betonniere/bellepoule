@@ -81,7 +81,7 @@ namespace People
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 

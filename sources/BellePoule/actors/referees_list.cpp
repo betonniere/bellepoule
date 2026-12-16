@@ -44,7 +44,7 @@ namespace People
 
     g_object_set (_tree_view,
                   "rules-hint", FALSE,
-                  NULL);
+                  nullptr);
 
     {
       GSList *attr_list;
@@ -75,7 +75,7 @@ namespace People
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
 
       {
         _collapsed_filter = new Filter (GetKlassName (),
@@ -329,7 +329,7 @@ namespace People
   {
     g_object_set (_tree_view,
                   "rules-hint", TRUE,
-                  NULL);
+                  nullptr);
 
     {
       GtkWidget *panel = _glade->GetWidget ("edit_panel");
@@ -356,7 +356,7 @@ namespace People
   {
     g_object_set (_tree_view,
                   "rules-hint", FALSE,
-                  NULL);
+                  nullptr);
 
     {
       GtkWidget *panel = _glade->GetWidget ("edit_panel");
@@ -417,7 +417,7 @@ namespace People
                            GTK_ANCHOR_NORTH,
                            "alignment", PANGO_ALIGN_CENTER,
                            "fill-color", "black",
-                           "font", BP_FONT "Bold 5px", NULL);
+                           "font", BP_FONT "Bold 5px", nullptr);
 
       goo_canvas_render (canvas,
                          gtk_print_context_get_cairo_context (context),
@@ -457,14 +457,14 @@ namespace People
                       "weight-set",     TRUE,
                       "foreground-gdk", color,
                       "foreground-set", TRUE,
-                      NULL);
+                      nullptr);
       }
       else
       {
         g_object_set (cell,
                       "weight-set",     FALSE,
                       "foreground-set", FALSE,
-                      NULL);
+                      nullptr);
       }
 
       {
@@ -480,14 +480,14 @@ namespace People
             {
               g_object_set (cell,
                             "strikethrough-set", FALSE,
-                            NULL);
+                            nullptr);
             }
             else
             {
               g_object_set (cell,
                             "strikethrough-set", TRUE,
                             "strikethrough",     TRUE,
-                            NULL);
+                            nullptr);
             }
             break;
           }

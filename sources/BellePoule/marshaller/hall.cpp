@@ -141,7 +141,7 @@ namespace Marshaller
                       this);
     g_signal_connect (GetRootItem (),
                       "button_press_event",
-                      G_CALLBACK (OnButtonPress),
+                      G_CALLBACK (OnButtonPressCbk),
                       this);
     g_signal_connect (GetRootItem (),
                       "button_release_event",
@@ -813,7 +813,7 @@ namespace Marshaller
   }
 
   // --------------------------------------------------------------------------------
-  gboolean Hall::OnButtonPress (GooCanvasItem  *item,
+  gboolean Hall::OnButtonPressCbk (GooCanvasItem  *item,
                                 GooCanvasItem  *target,
                                 GdkEventButton *event,
                                 Hall           *hall)
@@ -1889,7 +1889,7 @@ namespace Marshaller
       {
         Piste *piste = (Piste *) current->data;
 
-        piste->Redraw ();
+        piste->RedrawPiste ();
 
         current = g_list_next (current);
       }

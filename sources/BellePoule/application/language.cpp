@@ -67,7 +67,7 @@ Language::Language ()
 
   // Countries
   {
-    gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "countries", "translations", NULL);
+    gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "countries", "translations", nullptr);
 
     bindtextdomain ("countries", translation_path);
     bind_textdomain_codeset ("countries", "UTF-8");
@@ -77,7 +77,7 @@ Language::Language ()
 
   // Items
   {
-    gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "translations", NULL);
+    gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "translations", nullptr);
 
     bindtextdomain ("BellePoule", translation_path);
     bind_textdomain_codeset ("BellePoule", "UTF-8");
@@ -87,7 +87,7 @@ Language::Language ()
 
 #ifdef OSX
   {
-    gchar *gtk_locale_path = g_build_filename (Global::_share_dir, "..", "locale", NULL);
+    gchar *gtk_locale_path = g_build_filename (Global::_share_dir, "..", "locale", nullptr);
 
     bindtextdomain ("gtk20r", gtk_locale_path);
     bind_textdomain_codeset ("gtk20r", "UTF-8");
@@ -105,11 +105,11 @@ Language::Language ()
     gtk_stock_set_translate_func ("gtk20",
                                   (GtkTranslateFunc) GetRelocatedLocale,
                                   (gpointer) "gtk20r",
-                                  NULL);
+                                  nullptr);
   }
 
   {
-    gchar        *gtk_icons_path = g_build_filename (Global::_share_dir, "..", "icons", NULL);
+    gchar        *gtk_icons_path = g_build_filename (Global::_share_dir, "..", "icons", nullptr);
     GtkIconTheme *icon_theme     = gtk_icon_theme_get_default ();
 
     gtk_icon_theme_prepend_search_path (icon_theme,
@@ -145,7 +145,7 @@ void Language::Populate (GtkMenuItem  *menu_item,
                          GtkMenuShell *menu_shell)
 {
   gchar  *contents;
-  gchar  *filename = g_build_filename (Global::_share_dir, "resources", "translations", "index.txt", NULL);
+  gchar  *filename = g_build_filename (Global::_share_dir, "resources", "translations", "index.txt", nullptr);
 
   if (g_file_get_contents (filename,
                            &contents,

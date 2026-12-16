@@ -74,7 +74,7 @@ namespace Marshaller
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -268,7 +268,7 @@ namespace Marshaller
                                                                     "affinities");
     g_object_set (cell,
                   "cell-background-set", FALSE,
-                  NULL);
+                  nullptr);
 
     while (paired_list)
     {
@@ -291,7 +291,7 @@ namespace Marshaller
               g_object_set (cell,
                             "cell-background-gdk", Affinities::GetColor (cell_attribute->_code_name),
                             "cell-background-set", TRUE,
-                            NULL);
+                            nullptr);
             }
           }
           affinity_names = g_list_next (affinity_names);

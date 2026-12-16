@@ -156,7 +156,7 @@ namespace Table
       AttributeDesc::CreateIncludingList (&attr_list,
                                           "name",
                                           "first_name",
-                                          NULL);
+                                          nullptr);
       _right_filter = new Filter (GetKlassName (),
                                   attr_list);
 
@@ -303,7 +303,7 @@ namespace Table
                                                  iter);
     }
 
-    g_object_set(cell, "sensitive", sensitive, NULL);
+    g_object_set(cell, "sensitive", sensitive, nullptr);
   }
 
   // --------------------------------------------------------------------------------
@@ -321,9 +321,9 @@ namespace Table
     goo_rect = goo_canvas_rect_new (goo_canvas_get_root_item (canvas),
                                     0, 0,
                                     _score_rect_w, _score_rect_h,
-                                    "stroke-pattern", NULL,
+                                    "stroke-pattern", nullptr,
                                     "pointer-events", GOO_CANVAS_EVENTS_VISIBLE,
-                                    NULL);
+                                    nullptr);
 
     score_text = goo_canvas_text_new (goo_canvas_item_get_parent (goo_rect),
                                       "",
@@ -331,7 +331,7 @@ namespace Table
                                       -1,
                                       GTK_ANCHOR_CENTER,
                                       "font", BP_FONT "bold 14px",
-                                      NULL);
+                                      nullptr);
 
     _quick_score_collector->AddCollectingPoint (goo_rect,
                                                 score_text,
@@ -443,7 +443,7 @@ namespace Table
                                           //"stroke-color",         "red",
                                           //"horz-grid-line-width", 1.0,
                                           //"vert-grid-line-width", 1.0,
-                                          NULL);
+                                          nullptr);
 
       // Header
       for (guint t = 0; t < _nb_tables; t++)
@@ -453,7 +453,7 @@ namespace Table
         if (table->IsHeaderDisplayed ())
         {
           table->_header_item = goo_canvas_table_new (_main_table,
-                                                      NULL);
+                                                      nullptr);
 
           {
             GooCanvasItem *text_item;
@@ -465,7 +465,7 @@ namespace Table
                                                 1);
             g_object_set (G_OBJECT (text_item),
                           "font", BP_FONT "bold 18px",
-                          NULL);
+                          nullptr);
             g_free (text);
           }
 
@@ -516,7 +516,7 @@ namespace Table
                                                                  0.0, 0.0,
                                                                  -1.0,
                                                                  GTK_ANCHOR_NW,
-                                                                 "fill-pattern", NULL, NULL);
+                                                                 "fill-pattern", nullptr, nullptr);
             Canvas::PutInTable (_main_table,
                                 vertical_space,
                                 i+1,
@@ -783,7 +783,7 @@ namespace Table
                                 "I", "competition", competition->GetNetID (),
                                 "I", "stage",       _supervisor->GetNetID (),
                                 "S", "batch",       _id,
-                                NULL);
+                                nullptr);
 
         if (size <= nb_players)
         {
@@ -1064,7 +1064,7 @@ namespace Table
 
         data->_match_frame = goo_canvas_group_new (table_set->GetRootItem (),
                                                    "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                                   NULL);
+                                                   nullptr);
         goo_canvas_rect_new (data->_match_frame,
                              b1.x1 - 12.0,
                              MIN (b1.y1, b2.y1) - 10.0,
@@ -1075,7 +1075,7 @@ namespace Table
                              "fill-color",   "white",
                              "stroke-color", "#b4c4d6",
                              "line-width",   2.0,
-                             NULL);
+                             nullptr);
         goo_canvas_item_lower (data->_match_frame, nullptr);
       }
     }
@@ -1093,7 +1093,7 @@ namespace Table
     {
       g_object_set (data->_fencer_goo_table,
                     "width", -1.0,
-                    NULL);
+                    nullptr);
     }
 
     return FALSE;
@@ -1111,7 +1111,7 @@ namespace Table
     {
       g_object_set (data->_fencer_goo_table,
                     "width", table_set->_column_widths[data->_table->GetColumn ()],
-                    NULL);
+                    nullptr);
     }
 
     return FALSE;
@@ -1179,7 +1179,7 @@ namespace Table
                                     "stroke-color", "#dde4ec",
                                     "line-cap",     CAIRO_LINE_CAP_ROUND,
                                     "line-join",    CAIRO_LINE_JOIN_ROUND,
-                                    NULL);
+                                    nullptr);
     goo_canvas_points_unref (points);
 
     return line;
@@ -1321,7 +1321,7 @@ namespace Table
                                                         //"stroke-color",         "blue",
                                                         //"horz-grid-line-width", 1.0,
                                                         //"vert-grid-line-width", 1.0,
-                                                        NULL);
+                                                        nullptr);
         Canvas::SetTableItemAttribute (data->_fencer_goo_table, "x-fill", 1U);
 
         row    = data->_table->GetRow (data->_table_index);
@@ -1372,7 +1372,7 @@ namespace Table
         {
           data->_match_goo_table = goo_canvas_table_new (table_set->_main_table,
                                                          "column-spacing", table_set->_table_spacing,
-                                                         NULL);
+                                                         nullptr);
           Canvas::PutInTable (table_set->_main_table,
                               data->_match_goo_table,
                               data->_table->GetRow (data->_table_index) + 1,
@@ -1403,7 +1403,7 @@ namespace Table
             g_object_set (number_item,
                           "fill-color", "Grey",
                           "font",       BP_FONT "Bold 14px",
-                          NULL);
+                          nullptr);
           }
         }
 
@@ -1459,10 +1459,10 @@ namespace Table
           GooCanvasItem *spacer = goo_canvas_rect_new (data->_fencer_goo_table,
                                                        0.0, 0.0,
                                                        icon_w, icon_h,
-                                                       "fill-pattern",   NULL,
-                                                       "stroke-pattern", NULL,
+                                                       "fill-pattern",   nullptr,
+                                                       "stroke-pattern", nullptr,
                                                        "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                                       NULL);
+                                                       nullptr);
 
           Canvas::PutInTable (data->_fencer_goo_table,
                               spacer,
@@ -1483,7 +1483,7 @@ namespace Table
       if (   parent
           && data->_table->IsHeaderDisplayed ())
       {
-        data->_score_goo_table = goo_canvas_table_new (data->_fencer_goo_table, NULL);
+        data->_score_goo_table = goo_canvas_table_new (data->_fencer_goo_table, nullptr);
         Canvas::PutInTable (data->_fencer_goo_table,
                             data->_score_goo_table,
                             0,
@@ -1499,9 +1499,9 @@ namespace Table
             data->_score_goo_rect = goo_canvas_rect_new (data->_score_goo_table,
                                                          0, 0,
                                                          _score_rect_w, _score_rect_h,
-                                                         "stroke-pattern", NULL,
+                                                         "stroke-pattern", nullptr,
                                                          "pointer-events", GOO_CANVAS_EVENTS_VISIBLE,
-                                                         NULL);
+                                                         nullptr);
 
             Canvas::PutInTable (data->_score_goo_table,
                                 data->_score_goo_rect,
@@ -1516,7 +1516,7 @@ namespace Table
 
             if (arrow_icon == nullptr)
             {
-              arrow_icon = g_build_filename (Global::_share_dir, "resources/glade/images/arrow.png", NULL);
+              arrow_icon = g_build_filename (Global::_share_dir, "resources/glade/images/arrow.png", nullptr);
             }
             goo_item = Canvas::PutIconInTable (data->_score_goo_table,
                                                arrow_icon,
@@ -1538,7 +1538,7 @@ namespace Table
                                                          -1,
                                                          GTK_ANCHOR_CENTER,
                                                          "font", BP_FONT "bold 14px",
-                                                         NULL);
+                                                         nullptr);
 
             Canvas::PutInTable (data->_score_goo_table,
                                 data->_score_goo_text,
@@ -1657,7 +1657,7 @@ namespace Table
         {
           g_object_set (data->_print_goo_icon,
                         "pixbuf", table_set->_printer_pixbuf,
-                        NULL);
+                        nullptr);
         }
         else
         {
@@ -1672,7 +1672,7 @@ namespace Table
           gdk_pixbuf_fill (empty_pixbuf, 0x00000000);
           g_object_set (data->_print_goo_icon,
                         "pixbuf", empty_pixbuf,
-                        NULL);
+                        nullptr);
           g_object_unref (empty_pixbuf);
         }
       }
@@ -1715,7 +1715,7 @@ namespace Table
                                                                "league",     "style=\"italic\" foreground=\"#718096\"",
                                                                "region",     "style=\"italic\" foreground=\"#718096\"",
                                                                "country",    "style=\"italic\" foreground=\"#718096\"",
-                                                               NULL);
+                                                               nullptr);
           Canvas::PutInTable (data->_fencer_goo_table,
                               data->_fencer_goo_image,
                               0,
@@ -1757,7 +1757,7 @@ namespace Table
 
               g_object_set (data->_score_goo_text,
                             "text", score_image,
-                            NULL);
+                            nullptr);
 
               g_free (score_image);
             }
@@ -1766,7 +1766,7 @@ namespace Table
             {
               g_object_set (data->_score_goo_image,
                             "visibility", GOO_CANVAS_ITEM_HIDDEN,
-                            NULL);
+                            nullptr);
               if (winner)
               {
                 Score *score = parent_data->_match->GetScore (winner);
@@ -1780,7 +1780,7 @@ namespace Table
                   g_object_set (data->_score_goo_image,
                                 "pixbuf",     pixbuf,
                                 "visibility", GOO_CANVAS_ITEM_VISIBLE,
-                                NULL);
+                                nullptr);
                   if (pixbuf)
                   {
                     g_object_unref (pixbuf);
@@ -1812,13 +1812,13 @@ namespace Table
 
             g_object_set (data->_score_goo_table,
                           "visibility", GOO_CANVAS_ITEM_VISIBLE,
-                          NULL);
+                          nullptr);
             return FALSE;
           }
         }
         g_object_set (data->_score_goo_table,
                       "visibility", GOO_CANVAS_ITEM_HIDDEN,
-                      NULL);
+                      nullptr);
       }
     }
     return FALSE;
@@ -1993,7 +1993,7 @@ namespace Table
                                  "competition", contest->GetNetID (),
                                  "stage",       _supervisor->GetNetID (),
                                  "batch",       left_table->GetNetID (),
-                                 NULL);
+                                 nullptr);
       }
 
       data->_match->SetData (this,
@@ -2692,9 +2692,9 @@ namespace Table
         else
         {
           gtk_tree_store_set (_quick_search_treestore, &iter,
-                              QuickMatchSearchColumnId::MATCH_PATH_str,        NULL,
-                              QuickMatchSearchColumnId::MATCH_NAME_str,        NULL,
-                              QuickMatchSearchColumnId::MATCH_ptr,             NULL,
+                              QuickMatchSearchColumnId::MATCH_PATH_str,        nullptr,
+                              QuickMatchSearchColumnId::MATCH_NAME_str,        nullptr,
+                              QuickMatchSearchColumnId::MATCH_ptr,             nullptr,
                               QuickMatchSearchColumnId::MATCH_VISIBILITY_bool, 0,
                               -1);
         }
@@ -3011,7 +3011,7 @@ namespace Table
     {
       g_object_set (G_OBJECT (_last_search),
                     "fill-color", "white",
-                    NULL);
+                    nullptr);
 
       _last_search = nullptr;
     }
@@ -3069,7 +3069,7 @@ namespace Table
 
                 g_object_set (G_OBJECT (_last_search),
                               "fill-color", "yellow",
-                              NULL);
+                              nullptr);
                 goo_canvas_item_get_bounds (((NodeData*) (first_child->data))->_fencer_goo_table,
                                             &bounds);
                 Swipe (0,
@@ -3219,7 +3219,7 @@ namespace Table
 
         g_object_get (G_OBJECT (GetCanvas ()),
                       "resolution-x", &canvas_dpi,
-                      NULL);
+                      nullptr);
         printer_dpi = gtk_print_context_get_dpi_x (context);
 
         print_session->SetResolutions (canvas_dpi,
@@ -3338,7 +3338,7 @@ namespace Table
 
       g_object_get (G_OBJECT (GetCanvas ()),
                     "resolution-x", &canvas_dpi,
-                    NULL);
+                    nullptr);
 
       gtk_print_context_set_cairo_context (context,
                                            cr,
@@ -3396,7 +3396,7 @@ namespace Table
       g_object_set (G_OBJECT (drawing_layout),
                     "width",  drawing_w,
                     "height", print_session->GetNbPages () * (drawing_h+spacing),
-                    NULL);
+                    nullptr);
     }
 
     // Draw a white rectangle for each page to print
@@ -3419,7 +3419,7 @@ namespace Table
                       0,
                       y*(drawing_h+spacing));
 
-      g_object_set_data (G_OBJECT (drawing_area), "page_number", (void *) (y + 1));
+      g_object_set_data (G_OBJECT (drawing_area), "page_number", GINT_TO_POINTER (y + 1));
       g_signal_connect (drawing_area, "expose_event",
                         G_CALLBACK (on_preview_expose),
                         this);
@@ -3481,7 +3481,7 @@ namespace Table
 
     g_object_get (G_OBJECT (GetCanvas ()),
                   "resolution-x", &canvas_dpi,
-                  NULL);
+                  nullptr);
 
     if (   (gtk_page_setup_get_orientation (page_setup) == GTK_PAGE_ORIENTATION_LANDSCAPE)
         || (gtk_page_setup_get_orientation (page_setup) == GTK_PAGE_ORIENTATION_REVERSE_LANDSCAPE))
@@ -3592,7 +3592,7 @@ namespace Table
         GooCanvasItem *match_group;
 
         match_group = goo_canvas_group_new (goo_canvas_get_root_item (canvas),
-                                            NULL);
+                                            nullptr);
 
         {
           cairo_matrix_t matrix;
@@ -3613,7 +3613,7 @@ namespace Table
           Player        *B      = match->GetOpponent (1);
           GooCanvasItem *name_item;
           GooCanvasItem *flash_item;
-          GooCanvasItem *title_group = goo_canvas_group_new (match_group, NULL);
+          GooCanvasItem *title_group = goo_canvas_group_new (match_group, nullptr);
           gchar         *font        = g_strdup_printf (BP_FONT "Bold %fpx", 3.5/2.0*(PRINT_FONT_HEIGHT));
           gchar         *small_font  = g_strdup_printf (BP_FONT "Bold %fpx", 3.5/3.5*(PRINT_FONT_HEIGHT));
 
@@ -3635,7 +3635,7 @@ namespace Table
                                                "width",         8.0,
                                                "height",        8.0,
                                                "scale-to-fit",  TRUE,
-                                               NULL);
+                                               nullptr);
             g_object_unref (pixbuf);
           }
 
@@ -3649,13 +3649,13 @@ namespace Table
                                              GTK_ANCHOR_W,
                                              "fill-color", "grey",
                                              "font", font,
-                                             NULL);
+                                             nullptr);
           }
 
           // Referee / Strip
           {
-            GooCanvasItem *referee_group = goo_canvas_group_new (title_group, NULL);
-            GooCanvasItem *strip_group   = goo_canvas_group_new (title_group, NULL);
+            GooCanvasItem *referee_group = goo_canvas_group_new (title_group, nullptr);
+            GooCanvasItem *strip_group   = goo_canvas_group_new (title_group, nullptr);
 
             goo_canvas_rect_new (referee_group,
                                  30.0,
@@ -3664,7 +3664,7 @@ namespace Table
                                  6.0,
                                  "stroke-color", "Grey95",
                                  "line-width", 0.2,
-                                 NULL);
+                                 nullptr);
             goo_canvas_text_new (referee_group,
                                  gettext ("Referee"),
                                  30.0,
@@ -3673,7 +3673,7 @@ namespace Table
                                  GTK_ANCHOR_W,
                                  "fill-color", "Grey",
                                  "font", small_font,
-                                 NULL);
+                                 nullptr);
             {
               GSList *referees = match->GetRefereeList ();
 
@@ -3692,7 +3692,7 @@ namespace Table
                                        GTK_ANCHOR_W,
                                        "fill-color", "DarkGreen",
                                        "font", font,
-                                       NULL);
+                                       nullptr);
                   g_free (name);
                 }
 
@@ -3712,7 +3712,7 @@ namespace Table
                                          GTK_ANCHOR_W,
                                          "fill-color", "DarkGreen",
                                          "font", small_font,
-                                         NULL);
+                                         nullptr);
                     g_free (first_name);
                   }
                 }
@@ -3740,7 +3740,7 @@ namespace Table
                                  6.0,
                                  "stroke-color", "Grey95",
                                  "line-width", 0.2,
-                                 NULL);
+                                 nullptr);
             goo_canvas_text_new (strip_group,
                                  gettext ("Piste"),
                                  0.0,
@@ -3749,7 +3749,7 @@ namespace Table
                                  GTK_ANCHOR_W,
                                  "fill-color", "Grey",
                                  "font", small_font,
-                                 NULL);
+                                 nullptr);
 
             if (match->GetPiste ())
             {
@@ -3769,7 +3769,7 @@ namespace Table
                                    GTK_ANCHOR_W,
                                    "fill-color", "DarkGreen",
                                    "font", font,
-                                   NULL);
+                                   nullptr);
               g_free (piste);
             }
 
@@ -3788,7 +3788,7 @@ namespace Table
             GooCanvasItem *match_table = goo_canvas_table_new (match_group,
                                                                "column-spacing", 1.0,
                                                                "row-spacing",    0.0,
-                                                               NULL);
+                                                               nullptr);
 
             DrawPlayerMatch (match_table,
                              match,
@@ -3821,7 +3821,7 @@ namespace Table
                                                    "line-width",   0.5,
                                                    "line-dash",    dash,
                                                    "stroke-color", "fuchsia",
-                                                   NULL);
+                                                   nullptr);
               Canvas::Anchor (line,
                               match_group,
                               nullptr,
@@ -3831,14 +3831,14 @@ namespace Table
 
             {
               GooCanvasItem *scissors;
-              gchar         *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "scissors.png", NULL);
+              gchar         *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "scissors.png", nullptr);
               GdkPixbuf     *pixbuf    = gdk_pixbuf_new_from_file (icon_file, nullptr);
 
               scissors = goo_canvas_image_new (match_group,
                                                pixbuf,
                                                0.0,
                                                0.0,
-                                               NULL);
+                                               nullptr);
               goo_canvas_item_scale (scissors,
                                      0.14,
                                      0.14);
@@ -3927,7 +3927,7 @@ namespace Table
                                              "league",     "style=\"italic\" foreground=\"#718096\"",
                                              "region",     "style=\"italic\" foreground=\"#718096\"",
                                              "country",    "style=\"italic\" foreground=\"#718096\"",
-                                             NULL);
+                                             nullptr);
       Canvas::PutInTable (table,
                           image,
                           row,
@@ -3959,7 +3959,7 @@ namespace Table
                                       score_size*2,
                                       score_size,
                                       "line-width", 0.3,
-                                      NULL);
+                                      nullptr);
       Canvas::PutInTable (table,
                           goo_rect,
                           row,
@@ -3972,8 +3972,8 @@ namespace Table
                                       score_size*8,
                                       score_size,
                                       "fill-color", "Grey85",
-                                      "stroke-pattern", NULL,
-                                      NULL);
+                                      "stroke-pattern", nullptr,
+                                      nullptr);
       Canvas::PutInTable (table,
                           goo_rect,
                           row,
@@ -3988,7 +3988,7 @@ namespace Table
       g_object_set (G_OBJECT (text_item),
                     "font", BP_FONT "bold 3.5px",
                     "fill-color", "Grey95",
-                    NULL);
+                    nullptr);
     }
   }
 
@@ -4021,7 +4021,7 @@ namespace Table
     {
       g_object_set (G_OBJECT (_last_search),
                     "fill-color", "white",
-                    NULL);
+                    nullptr);
 
       _last_search = nullptr;
     }
@@ -4188,7 +4188,7 @@ namespace Table
         gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo), cell, FALSE);
         gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (combo),
                                         cell, "pixbuf", AttributeDesc::DiscreteColumnId::ICON_pix,
-                                        NULL);
+                                        nullptr);
 
         goo_canvas_widget_new (table_set->GetRootItem (),
                                combo,
@@ -4196,7 +4196,7 @@ namespace Table
                                event->y_root,
                                -1,
                                -1,
-                               NULL);
+                               nullptr);
         gtk_widget_grab_focus (combo);
       }
 

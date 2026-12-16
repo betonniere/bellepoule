@@ -260,7 +260,7 @@ namespace Table
           {
             simplified_list = g_slist_copy (even);
 
-            // If applicable, invert the NULL player (withdrawal) with its opponent
+            // If applicable, invert the nullptr player (withdrawal) with its opponent
             // to make looser trees nicer.
             if (odd && (even->data == nullptr))
             {

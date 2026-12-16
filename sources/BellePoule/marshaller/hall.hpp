@@ -137,10 +137,10 @@ namespace Marshaller
 
       void OnNewTime (const gchar *time) override;
 
-      static gboolean OnButtonPress (GooCanvasItem  *goo_rect,
-                                     GooCanvasItem  *target,
-                                     GdkEventButton *event,
-                                     Hall           *hall);
+      static gboolean OnButtonPressCbk (GooCanvasItem  *goo_rect,
+                                        GooCanvasItem  *target,
+                                        GdkEventButton *event,
+                                        Hall           *hall);
 
       static gboolean OnButtonReleased (GooCanvasItem  *goo_rect,
                                         GooCanvasItem  *target,

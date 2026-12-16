@@ -65,8 +65,8 @@ namespace Table
   {
     _table[row*_table_width + column] = match;
 
-    match->SetData (nullptr, "HtmlTable::row", (void *) row);
-    match->SetData (nullptr, "HtmlTable::col", (void *) column);
+    match->SetData (nullptr, "HtmlTable::row", GINT_TO_POINTER (row));
+    match->SetData (nullptr, "HtmlTable::col", GINT_TO_POINTER (column));
   }
 
   // --------------------------------------------------------------------------------

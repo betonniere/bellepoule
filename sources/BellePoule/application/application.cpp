@@ -96,7 +96,7 @@ Application::Application (Net::Ring::Role     role,
                               kCFStringEncodingUTF8);
         }
 
-        Global::_binary_dir = g_build_filename (bundle_dir, "Contents", "MacOS", NULL);
+        Global::_binary_dir = g_build_filename (bundle_dir, "Contents", "MacOS", nullptr);
 
         g_free (bundle_dir);
         CFRelease (string_path);
@@ -110,7 +110,7 @@ Application::Application (Net::Ring::Role     role,
 #endif
 
 #ifdef CODE_BLOCKS
-      Global::_share_dir = g_build_filename (Global::_binary_dir, "..", "..", "..", NULL);
+      Global::_share_dir = g_build_filename (Global::_binary_dir, "..", "..", "..", "..", nullptr);
 #else
       {
         gchar  *basename = g_path_get_basename ((*argv)[0]);
@@ -121,13 +121,13 @@ Application::Application (Net::Ring::Role     role,
         if (segments[0])
         {
 #ifdef OSX
-          gchar *root_dir = g_build_filename (Global::_binary_dir, "..", "Resources", NULL);
+          gchar *root_dir = g_build_filename (Global::_binary_dir, "..", "Resources", nullptr);
 
-          Global::_share_dir = g_build_filename (Global::_binary_dir, root_dir, "share", segments[0], NULL);
+          Global::_share_dir = g_build_filename (Global::_binary_dir, root_dir, "share", segments[0], nullptr);
 
           {
-            gchar *pixbuf_loaders = g_build_filename (root_dir, "etc", "gtk-2.0", "gdk-pixbuf.loaders", NULL);
-            gchar *xdg_path       = g_build_filename (root_dir, "share", NULL);
+            gchar *pixbuf_loaders = g_build_filename (root_dir, "etc", "gtk-2.0", "gdk-pixbuf.loaders", nullptr);
+            gchar *xdg_path       = g_build_filename (root_dir, "share", nullptr);
 
             g_setenv ("GDK_PIXBUF_MODULE_FILE",
                       pixbuf_loaders,
@@ -175,7 +175,7 @@ Application::Application (Net::Ring::Role     role,
           }
           g_free (root_dir);
 #else
-          Global::_share_dir = g_build_filename (Global::_binary_dir, "..", "share", segments[0], NULL);
+          Global::_share_dir = g_build_filename (Global::_binary_dir, "..", "share", segments[0], nullptr);
 #endif
         }
 
@@ -187,7 +187,7 @@ Application::Application (Net::Ring::Role     role,
 
     if (Global::_share_dir)
     {
-      gchar *gtkrc = g_build_filename (Global::_share_dir, "resources", "gtkrc", NULL);
+      gchar *gtkrc = g_build_filename (Global::_share_dir, "resources", "gtkrc", nullptr);
 
       gtk_rc_add_default_file (gtkrc);
       g_free (gtkrc);
@@ -197,8 +197,8 @@ Application::Application (Net::Ring::Role     role,
       gtk_init (argc, argv);
 
       g_type_class_unref (g_type_class_ref (GTK_TYPE_IMAGE_MENU_ITEM));
-      g_object_set (gtk_settings_get_default (), "gtk-menu-images",   TRUE, NULL);
-      g_object_set (gtk_settings_get_default (), "gtk-button-images", TRUE, NULL);
+      g_object_set (gtk_settings_get_default (), "gtk-menu-images",   TRUE, nullptr);
+      g_object_set (gtk_settings_get_default (), "gtk-button-images", TRUE, nullptr);
     }
 
     //Object::Track ("Player");
@@ -206,8 +206,8 @@ Application::Application (Net::Ring::Role     role,
 
 #if GTK_MAJOR_VERSION < 3
   gtk_about_dialog_set_url_hook (AboutDialogActivateLinkFunc,
-                                 NULL,
-                                 NULL);
+                                 nullptr,
+                                 nullptr);
 #endif
 
   curl_global_init (CURL_GLOBAL_ALL);
@@ -270,7 +270,7 @@ void Application::Prepare ()
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "team", "Equipe", gettext ("team"));
     desc->_uniqueness = AttributeDesc::Uniqueness::NOT_SINGULAR;
-    desc->AddDiscreteValues (nullptr, nullptr, nullptr, NULL);
+    desc->AddDiscreteValues (nullptr, nullptr, nullptr, nullptr);
     desc->EnableSorting ();
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "name", "Nom", gettext ("last name"));
@@ -286,7 +286,7 @@ void Application::Prepare ()
     desc->_free_value_allowed = FALSE;
     desc->_favorite_look      = AttributeDesc::GRAPHICAL;
     desc->AddDiscreteValues ("M", gettext ("Male"), "resources/glade/images/male.png",
-                             "F", gettext ("Female"), "resources/glade/images/female.png", NULL);
+                             "F", gettext ("Female"), "resources/glade/images/female.png", nullptr);
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "weapon", "Arme", gettext ("weapon"));
     desc->_uniqueness         = AttributeDesc::Uniqueness::NOT_SINGULAR;
@@ -294,9 +294,9 @@ void Application::Prepare ()
     desc->_free_value_allowed = FALSE;
     desc->_favorite_look      = AttributeDesc::SHORT_TEXT;
     desc->AddDiscreteValues ("X", gettext ("Educ"),  nullptr,
-                             "F", gettext ("Foil"),  NULL,
-                             "E", gettext ("Epée"),  NULL,
-                             "S", gettext ("Sabre"), NULL, NULL);
+                             "F", gettext ("Foil"),  nullptr,
+                             "E", gettext ("Epée"),  nullptr,
+                             "S", gettext ("Sabre"), nullptr, nullptr);
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "country", "Nation", gettext ("country"));
     desc->_uniqueness = AttributeDesc::Uniqueness::NOT_SINGULAR;
@@ -349,7 +349,7 @@ void Application::Prepare ()
     desc->_favorite_look = AttributeDesc::GRAPHICAL;
     desc->_rights        = AttributeDesc::Rights::PRIVATE;
     desc->AddDiscreteValues ("A", gettext ("Absent"),    "resources/glade/images/minus.png",
-                             "R", gettext ("Latecomer"), "resources/glade/images/plus.png", NULL);
+                             "R", gettext ("Latecomer"), "resources/glade/images/plus.png", nullptr);
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "global_status", "Statut", gettext ("global status"));
     desc->_scope  = AttributeDesc::Scope::GLOBAL;
@@ -359,7 +359,7 @@ void Application::Prepare ()
                              "N", gettext ("Not qualified"), "resources/glade/images/exit.png",
                              "A", gettext ("Withdrawal"),    "resources/glade/images/ambulance.png",
                              "E", gettext ("Excluded"),      "resources/glade/images/black_card.png",
-                             "F", gettext ("Forfeit"),       "resources/glade/images/normal.png", NULL);
+                             "F", gettext ("Forfeit"),       "resources/glade/images/normal.png", nullptr);
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "status", "Statut", gettext ("status"));
     desc->_scope = AttributeDesc::Scope::LOCAL;
@@ -368,7 +368,7 @@ void Application::Prepare ()
                              "N", gettext ("Not qualified"), "resources/glade/images/exit.png",
                              "A", gettext ("Withdrawal"),    "resources/glade/images/ambulance.png",
                              "E", gettext ("Excluded"),      "resources/glade/images/black_card.png",
-                             "F", gettext ("Forfeit"),       "resources/glade/images/normal.png", NULL);
+                             "F", gettext ("Forfeit"),       "resources/glade/images/normal.png", nullptr);
 
     desc = AttributeDesc::Declare (G_TYPE_STRING, "custom1", "Divers1", (gchar *) "♥");
     desc->_uniqueness = AttributeDesc::Uniqueness::NOT_SINGULAR;
@@ -447,7 +447,7 @@ void Application::Prepare ()
       desc->AddDiscreteValues ("Broken",  gettext ("Broken"),  "resources/glade/images/red.png",
                                "Waiting", gettext ("Waiting"), "resources/glade/images/orange.png",
                                "OK",      gettext ("OK"),      "resources/glade/images/green.png",
-                               "Manual",  gettext ("Manual"),  (gchar *) GTK_STOCK_EDIT, NULL);
+                               "Manual",  gettext ("Manual"),  (gchar *) GTK_STOCK_EDIT, nullptr);
 
     }
 
@@ -644,7 +644,7 @@ void Application::OnOpenUserManual ()
 
   if (language_code)
   {
-    uri = g_build_filename (Global::_share_dir, "resources", "translations", language_code, "user_manual.pdf", NULL);
+    uri = g_build_filename (Global::_share_dir, "resources", "translations", language_code, "user_manual.pdf", nullptr);
 
     if (g_file_test (uri,
                      G_FILE_TEST_EXISTS) == FALSE)
@@ -658,7 +658,7 @@ void Application::OnOpenUserManual ()
 
   if (uri == nullptr)
   {
-    uri = g_build_filename (Global::_share_dir, "resources", "translations", "user_manual.pdf", NULL);
+    uri = g_build_filename (Global::_share_dir, "resources", "translations", "user_manual.pdf", nullptr);
   }
 
   ShowUri (uri,

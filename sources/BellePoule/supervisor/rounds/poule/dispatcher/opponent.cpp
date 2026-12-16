@@ -186,7 +186,7 @@ namespace Pool
   }
 
   // --------------------------------------------------------------------------------
-  void Opponent::Dump (guint max_fitness)
+  void Opponent::DumpFitness (guint max_fitness)
   {
     if (_fitness_profile)
     {

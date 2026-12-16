@@ -115,7 +115,7 @@ namespace Marshaller
   {
     g_datalist_set_data (&_validities,
                          of,
-                         (gpointer) validity);
+                         GINT_TO_POINTER (validity));
   }
 
   // --------------------------------------------------------------------------------

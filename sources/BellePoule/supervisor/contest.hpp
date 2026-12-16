@@ -209,7 +209,7 @@ class Contest : public Module
     void   LoadHeader           (xmlXPathContext *context);
     gchar *GetSaveFileName      (GtkWidget   *chooser,
                                  const gchar *config_key,
-                                 gint        *choice = NULL);
+                                 gint        *choice = nullptr);
     void   Save                 (gchar *filename);
     void   FillInProperties     ();
     void   FillInDate           (guint day,

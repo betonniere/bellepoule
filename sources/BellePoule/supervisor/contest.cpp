@@ -523,7 +523,7 @@ void Contest::LoadXmlString (const guchar *string)
                                                                   GTK_FILE_CHOOSER_ACTION_SAVE,
                                                                   GTK_STOCK_CANCEL,  GTK_RESPONSE_CANCEL,
                                                                   GTK_STOCK_SAVE_AS, GTK_RESPONSE_ACCEPT,
-                                                                  NULL));
+                                                                  nullptr));
 
     GetSaveFileName (chooser,
                      "default_dir_name");
@@ -541,7 +541,7 @@ void Contest::LoadXmlFile (const gchar *filename)
     gchar *current_dir = g_get_current_dir ();
 
     SetFilename (g_build_filename (current_dir,
-                                   filename, NULL));
+                                   filename, nullptr));
     g_free (current_dir);
   }
   else
@@ -592,7 +592,7 @@ void Contest::LoadXmlFile (const gchar *filename)
                                                                   GTK_FILE_CHOOSER_ACTION_SAVE,
                                                                   GTK_STOCK_CANCEL,  GTK_RESPONSE_CANCEL,
                                                                   GTK_STOCK_SAVE_AS, GTK_RESPONSE_ACCEPT,
-                                                                  NULL));
+                                                                  nullptr));
 
     GetSaveFileName (chooser,
                      "default_dir_name");
@@ -612,7 +612,7 @@ void Contest::LoadFencerFile (const gchar *filename)
     gchar *current_dir = g_get_current_dir ();
 
     absolute_filename = g_build_filename (current_dir,
-                                  filename, NULL);
+                                  filename, nullptr);
     g_free (current_dir);
   }
   else
@@ -977,7 +977,7 @@ Contest::~Contest ()
   if (_filename && Global::_www)
   {
     gchar *base_name = g_path_get_basename (_filename);
-    gchar *www_file  = g_build_filename (Global::_www, base_name, NULL);
+    gchar *www_file  = g_build_filename (Global::_www, base_name, nullptr);
 
     g_unlink (www_file);
 
@@ -1125,7 +1125,7 @@ void Contest::AskForSettings ()
                                                                   GTK_FILE_CHOOSER_ACTION_SAVE,
                                                                   GTK_STOCK_CANCEL,  GTK_RESPONSE_CANCEL,
                                                                   GTK_STOCK_SAVE_AS, GTK_RESPONSE_ACCEPT,
-                                                                  NULL));
+                                                                  nullptr));
 
     GetSaveFileName (chooser,
                      "default_dir_name");
@@ -1189,7 +1189,7 @@ Contest *Contest::Duplicate (const gchar *label)
 
     if (contest->_label[0] == '\0')
     {
-      GtkWidget *dialog = gtk_message_dialog_new (NULL,
+      GtkWidget *dialog = gtk_message_dialog_new (nullptr,
                                                   GTK_DIALOG_DESTROY_WITH_PARENT,
                                                   GTK_MESSAGE_WARNING,
                                                   GTK_BUTTONS_YES_NO,
@@ -1485,9 +1485,9 @@ void Contest::FillInDate (guint day,
   g_date_set_month (date, (GDateMonth) month);
   g_date_set_year  (date, (GDateYear)  year);
 
-  SetData (this, "day",   (void *) day);
-  SetData (this, "month", (void *) month);
-  SetData (this, "year",  (void *) year);
+  SetData (this, "day",   GINT_TO_POINTER (day));
+  SetData (this, "month", GINT_TO_POINTER (month));
+  SetData (this, "year",  GINT_TO_POINTER (year));
 
   g_date_strftime (label,
                    sizeof (label),
@@ -1832,7 +1832,7 @@ void Contest::Save ()
     if (Global::_www)
     {
       gchar *base_name = g_path_get_basename (_filename);
-      gchar *www_file  = g_build_filename (Global::_www, base_name, NULL);
+      gchar *www_file  = g_build_filename (Global::_www, base_name, nullptr);
 
       Save (www_file);
 
@@ -1848,7 +1848,7 @@ void Contest::Save ()
       if (location)
       {
         gchar *base_name   = g_path_get_basename (_filename);
-        gchar *backup_file = g_build_filename (location, base_name, NULL);
+        gchar *backup_file = g_build_filename (location, base_name, nullptr);
 
         Save (backup_file);
         g_free (base_name);
@@ -2306,7 +2306,7 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                          "stroke-color", "grey",
                          "fill-color", color,
                          "line-width", 0.3,
-                         NULL);
+                         nullptr);
 
     g_free (color);
   }
@@ -2321,7 +2321,7 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                        "font",       BP_FONT "Bold 2.5px",
                        "height",     9.0,
                        "wrap",       PANGO_WRAP_WORD_CHAR,
-                       NULL);
+                       nullptr);
 
   {
     char *text = g_strdup_printf ("%s - %s - %s", _weapon->GetImage (),
@@ -2333,14 +2333,14 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                          -1.0,
                          GTK_ANCHOR_CENTER,
                          "fill-color", "black",
-                         "font", BP_FONT "Bold 4px", NULL);
+                         "font", BP_FONT "Bold 4px", nullptr);
     goo_canvas_text_new (goo_canvas_get_root_item (canvas),
                          text,
                          50.0, 3.0,
                          -1.0,
                          GTK_ANCHOR_CENTER,
                          "fill-color", "white",
-                         "font", BP_FONT "Bold 4px", NULL);
+                         "font", BP_FONT "Bold 4px", nullptr);
     g_free (text);
   }
 
@@ -2350,7 +2350,7 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                        -1.0,
                        GTK_ANCHOR_CENTER,
                        "fill-color", "black",
-                       "font", BP_FONT "Bold 3px", NULL);
+                       "font", BP_FONT "Bold 3px", nullptr);
 
   if (_organizer)
   {
@@ -2364,7 +2364,7 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                          "height",     5.5,
                          "wrap",       PANGO_WRAP_WORD_CHAR,
                          "alignment",  PANGO_ALIGN_RIGHT,
-                         NULL);
+                         nullptr);
   }
 
   goo_canvas_text_new (goo_canvas_get_root_item (canvas),
@@ -2373,7 +2373,7 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                        -1.0,
                        GTK_ANCHOR_EAST,
                        "fill-color", "black",
-                       "font", BP_FONT "Bold 2.5px", NULL);
+                       "font", BP_FONT "Bold 2.5px", nullptr);
 
   goo_canvas_text_new (goo_canvas_get_root_item (canvas),
                        "BellePoule fencing software "
@@ -2385,7 +2385,7 @@ void Contest::DrawPage (GtkPrintOperation *operation,
                        "fill-color", "black",
                        "font",       BP_FONT "Bold 1.7px",
                        "use-markup", TRUE,
-                       NULL);
+                       nullptr);
 
   goo_canvas_render (canvas,
                      gtk_print_context_get_cairo_context (context),
@@ -2432,7 +2432,7 @@ void Contest::on_save_toolbutton_clicked ()
                                                                   GTK_FILE_CHOOSER_ACTION_SAVE,
                                                                   GTK_STOCK_CANCEL,  GTK_RESPONSE_CANCEL,
                                                                   GTK_STOCK_SAVE_AS, GTK_RESPONSE_ACCEPT,
-                                                                  NULL));
+                                                                  nullptr));
     GetSaveFileName (chooser,
                      "default_dir_name");
     gtk_widget_destroy (chooser);
@@ -2516,7 +2516,7 @@ void Contest::on_contest_close_button_clicked ()
                                                                   GTK_STOCK_CANCEL,                 GTK_RESPONSE_CANCEL,
                                                                   gettext ("Close without saving"), GTK_RESPONSE_REJECT,
                                                                   GTK_STOCK_SAVE_AS,                GTK_RESPONSE_ACCEPT,
-                                                                  NULL));
+                                                                  nullptr));
     GetSaveFileName (chooser,
                      "default_dir_name",
                      &choice);

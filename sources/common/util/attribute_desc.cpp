@@ -207,14 +207,14 @@ void AttributeDesc::BindDiscreteValues (GObject     *object,
       }
       g_object_set (object,
                     "model", filter,
-                    NULL);
+                    nullptr);
       g_object_unref (filter);
     }
     else
     {
       g_object_set (object,
                     "model", _discrete_model,
-                    NULL);
+                    nullptr);
     }
   }
 }
@@ -283,7 +283,7 @@ void AttributeDesc::TreeStoreSetDefault (GtkTreeStore        *store,
     else
     {
       gtk_tree_store_set (store, iter,
-                          column, NULL,
+                          column, nullptr,
                           -1);
     }
   }
@@ -608,7 +608,7 @@ void AttributeDesc::AddDiscreteValues (const gchar *first_xml_image,
                             DiscreteColumnId::SHORT_TEXT_str, xml_image, -1);
 
         _discrete_code_index->SetIterToKey (&iter,
-                                            (const void *) xml_image[0]);
+                                            GINT_TO_POINTER (xml_image[0]));
         _discrete_xml_index->SetIterToKey (&iter,
                                            xml_image);
         _discrete_long_text_index->SetIterToKey (&iter,
@@ -622,7 +622,7 @@ void AttributeDesc::AddDiscreteValues (const gchar *first_xml_image,
       if (icon)
       {
         GdkPixbuf *pixbuf;
-        gchar     *icon_path = g_build_filename (Global::_share_dir, icon, NULL);
+        gchar     *icon_path = g_build_filename (Global::_share_dir, icon, nullptr);
 
         if (g_file_test (icon_path, G_FILE_TEST_IS_REGULAR))
         {
@@ -680,7 +680,7 @@ void AttributeDesc::CreateDiscreteModel ()
 // --------------------------------------------------------------------------------
 void AttributeDesc::AddDiscreteValueSelector (const gchar *name)
 {
-  gchar *path = g_build_filename (Global::_share_dir, "resources", name, NULL);
+  gchar *path = g_build_filename (Global::_share_dir, "resources", name, nullptr);
 
   CreateDiscreteModel ();
 
@@ -695,7 +695,7 @@ void AttributeDesc::AddDiscreteValueSelector (const gchar *name)
 // --------------------------------------------------------------------------------
 void AttributeDesc::AddLocalizedDiscreteValues (const gchar *name)
 {
-  gchar       *dir_path = g_build_filename (Global::_share_dir, "resources", "localized_data", NULL);
+  gchar       *dir_path = g_build_filename (Global::_share_dir, "resources", "localized_data", nullptr);
   GDir        *dir      = g_dir_open       (dir_path, 0,  nullptr);
   const gchar *country  = g_dir_read_name  (dir);
 
@@ -704,7 +704,7 @@ void AttributeDesc::AddLocalizedDiscreteValues (const gchar *name)
 
   while (country)
   {
-    gchar *full_path = g_build_filename (dir_path, country, name, NULL);
+    gchar *full_path = g_build_filename (dir_path, country, name, nullptr);
 
     AddDiscreteValues (full_path,
                        country);
@@ -722,7 +722,7 @@ void AttributeDesc::AddDiscreteValues (const gchar *dir,
                                        const gchar *selector)
 {
   gchar  *raw_file;
-  gchar  *index_file = g_build_filename (dir, "index.txt", NULL);
+  gchar  *index_file = g_build_filename (dir, "index.txt", nullptr);
   GError *error      = nullptr;
 
 
@@ -762,7 +762,7 @@ void AttributeDesc::AddDiscreteValues (const gchar *dir,
         gchar *textdomain = nullptr;
 
         {
-          gchar *translations = g_build_filename (dir, "translations", NULL);
+          gchar *translations = g_build_filename (dir, "translations", nullptr);
 
           if (g_file_test (translations, G_FILE_TEST_IS_DIR))
           {
@@ -799,7 +799,7 @@ void AttributeDesc::AddDiscreteValues (const gchar *dir,
               // Icon
               {
                 gchar *escape_file     = g_uri_escape_string (tokens[i], nullptr, FALSE);
-                gchar *pixbuf_file     = g_build_filename (dir, escape_file, NULL);
+                gchar *pixbuf_file     = g_build_filename (dir, escape_file, nullptr);
                 gchar *pixbuf_file_png = g_strdup_printf ("%s.png", pixbuf_file);
 
                 if (g_file_test (pixbuf_file_png, G_FILE_TEST_IS_REGULAR))

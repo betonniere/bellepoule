@@ -134,9 +134,9 @@ namespace Pool
             opponent->SetQuark (quark);
 
             affinity_list = (GSList *) g_hash_table_lookup (affinity_distribution,
-                                                            (const void *) quark);
+                                                            GUINT_TO_POINTER (quark));
             affinity_list = g_slist_append (affinity_list,
-                                            (void *) i);
+                                            GINT_TO_POINTER (i));
 
             {
               guint team_size = g_slist_length (affinity_list);
@@ -148,7 +148,7 @@ namespace Pool
             }
 
             g_hash_table_insert (affinity_distribution,
-                                 (void *) quark,
+                                 GUINT_TO_POINTER (quark),
                                  affinity_list);
 
             g_free (user_image);
@@ -375,7 +375,7 @@ namespace Pool
     {
       GList *current = _pair_list;
 
-      for (guint i = 1; current != NULL; i++)
+      for (guint i = 1; current != nullptr; i++)
       {
         Pair  *pair      = (Pair *) current->data;
         guint  a_fitness = pair->GetAFitness ();
@@ -408,7 +408,7 @@ namespace Pool
       {
         Opponent *opponent = (Opponent *) current->data;
 
-        opponent->Dump (max_fitness+1);
+        opponent->DumpFitness (max_fitness+1);
 
         current = g_list_next (current);
       }

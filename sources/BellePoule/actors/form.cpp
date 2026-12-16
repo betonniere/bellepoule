@@ -97,7 +97,7 @@ namespace People
       gtk_label_set_use_markup (GTK_LABEL (smartpoule_label), TRUE);
 
       {
-        GtkScrolledWindow *scroll_box = GTK_SCROLLED_WINDOW (gtk_scrolled_window_new (nullptr, NULL));
+        GtkScrolledWindow *scroll_box = GTK_SCROLLED_WINDOW (gtk_scrolled_window_new (nullptr, nullptr));
         GtkWidget         *field_vbox = gtk_hbox_new (FALSE, 0);
         GtkWidget         *field_hbox = gtk_hbox_new (FALSE, 5);
 
@@ -176,7 +176,7 @@ namespace People
                                 0);
             g_object_set (G_OBJECT (w),
                           "xalign", 0.0,
-                          NULL);
+                          nullptr);
           }
 
           {
@@ -200,7 +200,7 @@ namespace People
 
                     g_object_set (G_OBJECT (value_w),
                                   "entry-text-column", AttributeDesc::DiscreteColumnId::LONG_TEXT_str,
-                                  NULL);
+                                  nullptr);
                   }
                   else
                   {
@@ -212,7 +212,7 @@ namespace People
 
                     gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (value_w), text_renderer, TRUE);
                     gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (value_w), text_renderer,
-                                                    "text", AttributeDesc::DiscreteColumnId::LONG_TEXT_str, NULL);
+                                                    "text", AttributeDesc::DiscreteColumnId::LONG_TEXT_str, nullptr);
                   }
 
                   {
@@ -222,7 +222,7 @@ namespace People
                     gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (value_w),
                                                     pixbuf_renderer,
                                                     "pixbuf", AttributeDesc::DiscreteColumnId::ICON_pix,
-                                                    NULL);
+                                                    nullptr);
                   }
 
                   if (attr_desc->_is_selector)
@@ -248,7 +248,7 @@ namespace People
                                                                 TRUE);
                     g_object_set (G_OBJECT (completion),
                                   "popup-set-width", FALSE,
-                                  NULL);
+                                  nullptr);
                     gtk_entry_set_completion (entry,
                                               completion);
                     g_object_unref (completion);

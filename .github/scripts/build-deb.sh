@@ -13,19 +13,19 @@ export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    build-essential devscripts equivs fakeroot git ca-certificates
+    build-essential cmake devscripts equivs fakeroot git ca-certificates lsb-release
 
 git config --global --add safe.directory '*'
 
-# Makefile expects a git checkout of goocanvas on its BellePoule branch
+# the staging step expects a git checkout of goocanvas on its BellePoule branch
 GOOCANVAS=$REPO/build/OpenSources/goocanvas
 if ! git -C "$GOOCANVAS" rev-parse --verify --quiet BellePoule > /dev/null; then
     rm -rf "$GOOCANVAS"
     git clone --branch BellePoule https://github.com/betonniere/goocanvas.git "$GOOCANVAS"
 fi
 
-cd "$REPO/build/BellePoule"
-make DISTRIB="$DISTRIB" V=0 PACKAGE="$STAGING" package
+cmake -DPRODUCT=bellepoule -DREPO_ROOT="$REPO" -DDEBIAN_DIR="$REPO/build/BellePoule/distributions/debian" \
+      -DSTAGING="$STAGING" -DDISTRIB="$DISTRIB" -P "$REPO/build/BellePoule/distributions/debian/stage.cmake"
 
 cd "$STAGING"/bellepoule_*/
 mk-build-deps --install --remove \

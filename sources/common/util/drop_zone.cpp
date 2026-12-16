@@ -59,7 +59,7 @@ void DropZone::Redraw (gdouble x,
                 "y",        y,
                 "width",    w,
                 "height",   h,
-                NULL);
+                nullptr);
 }
 
 // --------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ void DropZone::Focus ()
 {
   g_object_set (G_OBJECT (_drop_rect),
                 "fill-color", "Grey",
-                NULL);
+                nullptr);
 }
 
 // --------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ void DropZone::Unfocus ()
 {
   g_object_set (G_OBJECT (_drop_rect),
                 "fill-color", "White",
-                NULL);
+                nullptr);
 }
 
 // --------------------------------------------------------------------------------

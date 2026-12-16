@@ -74,7 +74,7 @@ Screen::Screen ()
                        (GSourceFunc) OnLightEvent, this,
                        "valid",     "#b01313",
                        "non-valid", "#eeeeee",
-                       NULL);
+                       nullptr);
     g_datalist_set_data_full (&_lights,
                               "red_hit_box",
                               light,
@@ -83,7 +83,7 @@ Screen::Screen ()
     // red_failure_light
     light = new Light (_glade->GetWidget ("red_failure_light"),
                        (GSourceFunc) OnLightEvent, this,
-                       "on", "#ecdf11", NULL);
+                       "on", "#ecdf11", nullptr);
     g_datalist_set_data_full (&_lights,
                               "red_failure_light",
                               light,
@@ -94,7 +94,7 @@ Screen::Screen ()
                        (GSourceFunc) OnLightEvent, this,
                        "valid",     "#13b013",
                        "non-valid", "#eeeeee",
-                       NULL);
+                       nullptr);
     g_datalist_set_data_full (&_lights,
                               "green_hit_box",
                               light,
@@ -103,7 +103,7 @@ Screen::Screen ()
     // green_failure_light
     light = new Light (_glade->GetWidget ("green_failure_light"),
                        (GSourceFunc) OnLightEvent, this,
-                       "on", "#ecdf11", NULL);
+                       "on", "#ecdf11", nullptr);
     g_datalist_set_data_full (&_lights,
                               "green_failure_light",
                               light,
@@ -112,7 +112,7 @@ Screen::Screen ()
 
   _strip_id = 1;
 
-  _scoring_machines = NULL;
+  _scoring_machines = nullptr;
 
   _timer = new Timer (_glade->GetWidget ("timer"));
 
@@ -165,7 +165,7 @@ gboolean Screen::OnLightEvent (Screen *screen)
 {
   g_datalist_foreach (&screen->_lights,
                       (GDataForeachFunc) Light::Refresh,
-                      NULL);
+                      nullptr);
 
   return G_SOURCE_REMOVE;
 }

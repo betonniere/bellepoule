@@ -98,7 +98,7 @@ namespace Pool
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -134,7 +134,7 @@ namespace Pool
                                             "team",
                                             "strip",
                                             "time",
-                                            NULL);
+                                            nullptr);
         filter = new Filter (GetKlassName (),
                              attr_list);
 
@@ -730,7 +730,7 @@ rendering:
 
             g_object_get (G_OBJECT (canvas),
                           "resolution-x", &canvas_dpi,
-                          NULL);
+                          nullptr);
             printer_dpi = gtk_print_context_get_dpi_x (context);
 
             scale = printer_dpi/canvas_dpi;

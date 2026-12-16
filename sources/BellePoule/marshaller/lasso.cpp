@@ -51,7 +51,7 @@ namespace Marshaller
                                         0.0, 0.0,
                                         "line-width",   1.0,
                                         "line-dash",    dash,
-                                        NULL);
+                                        nullptr);
       goo_canvas_line_dash_unref (dash);
     }
 
@@ -106,7 +106,7 @@ namespace Marshaller
                     "y",      top,
                     "width",  width,
                     "height", height,
-                    NULL);
+                    nullptr);
       goo_canvas_item_get_bounds (_rectangle,
                                   &_bounds);
       return TRUE;

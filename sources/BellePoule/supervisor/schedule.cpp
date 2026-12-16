@@ -769,7 +769,7 @@ void Schedule::DrawPage (GtkPrintOperation *operation,
                                  -1.0,
                                  GTK_ANCHOR_W,
                                  "fill-color", "black",
-                                 "font", BP_FONT "Bold 2px", NULL);
+                                 "font", BP_FONT "Bold 2px", nullptr);
             g_free (text);
 
             goo_canvas_render (canvas,
@@ -816,7 +816,7 @@ void Schedule::DrawPage (GtkPrintOperation *operation,
                                          flash->GetPixbuf (),
                                          0.0,
                                          0.0,
-                                         NULL);
+                                         nullptr);
 
             {
               GooCanvasBounds bounds;
@@ -845,7 +845,7 @@ void Schedule::DrawPage (GtkPrintOperation *operation,
                                    -1.0,
                                    GTK_ANCHOR_W,
                                    "fill-color", "blue",
-                                   "font", BP_FONT "Bold 2px", NULL);
+                                   "font", BP_FONT "Bold 2px", nullptr);
               g_free (url);
             }
 

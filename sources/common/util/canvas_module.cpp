@@ -116,7 +116,7 @@ GooCanvas *CanvasModule::CreateCanvas ()
                 "automatic-bounds",     TRUE,
                 "bounds-padding",       10.0,
                 //"redraw-when-scrolled", TRUE,
-                NULL);
+                nullptr);
 
   return canvas;
 }
@@ -246,7 +246,7 @@ GooCanvasItem *CanvasModule::GetPlayerImage (GooCanvasItem *parent_item,
                                                     //"stroke-color",         "green",
                                                     //"horz-grid-line-width", 1.0,
                                                     //"vert-grid-line-width", 1.0,
-                                                    NULL);
+                                                    nullptr);
 
   if (player)
   {
@@ -329,7 +329,7 @@ GooCanvasItem *CanvasModule::GetPlayerImage (GooCanvasItem *parent_item,
                         "width",         width,
                         "height",        font_height,
                         "scale-to-fit",  TRUE,
-                        NULL);
+                        nullptr);
           Canvas::SetTableItemAttribute (pix_item,
                                          "right-padding", font_height/2.0);
         }
@@ -383,7 +383,7 @@ GooCanvasItem *CanvasModule::GetPlayerImage (GooCanvasItem *parent_item,
             g_object_set (G_OBJECT (item),
                           "use-markup", TRUE,
                           //"height",     font_height,
-                          NULL);
+                          nullptr);
             g_string_free (image,
                            TRUE);
           }
@@ -453,7 +453,7 @@ void CanvasModule::DrawPage (GtkPrintOperation *operation,
 
       g_object_get (G_OBJECT (canvas),
                     "resolution-x", &canvas_dpi,
-                    NULL);
+                    nullptr);
       printer_dpi = gtk_print_context_get_dpi_x (context);
 
       scale = printer_dpi/canvas_dpi;
@@ -529,7 +529,7 @@ gboolean CanvasModule::PreparePreview (GtkPrintOperation        *operation,
 
 #if 0
   g_signal_connect (page, "value-changed",
-                    G_CALLBACK (update_page), NULL);
+                    G_CALLBACK (update_page), nullptr);
   g_signal_connect_swapped (close, "clicked",
                             G_CALLBACK (gtk_widget_destroy), window);
 
@@ -553,7 +553,7 @@ void CanvasModule::EnableDndOnCanvas ()
 
   g_object_set (G_OBJECT (root),
                 "pointer-events", GOO_CANVAS_EVENTS_VISIBLE,
-                NULL);
+                nullptr);
   g_signal_connect (root, "motion_notify_event",
                     G_CALLBACK (on_motion_notify), this);
   g_signal_connect (root, "button_release_event",
@@ -768,7 +768,7 @@ gboolean CanvasModule::OnButtonPress (GooCanvasItem  *item,
                                         _drag_y,
                                         -1,
                                         GTK_ANCHOR_NW,
-                                        "font", BP_FONT "Bold 14px", NULL);
+                                        "font", BP_FONT "Bold 14px", nullptr);
       g_string_free (string,
                      TRUE);
 

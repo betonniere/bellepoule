@@ -502,7 +502,7 @@ void Player::SaveAttributes (XmlScheme *xml_scheme,
   GSList *current;
 
   AttributeDesc::CreateExcludingList (&attr_list,
-                                      NULL);
+                                      nullptr);
 
   current = attr_list;
   while (current)
@@ -599,7 +599,7 @@ void Player::Load (xmlNode *xml_node)
   AttributeId attending_attr_id ("attending");
 
   AttributeDesc::CreateExcludingList (&attr_list,
-                                      NULL);
+                                      nullptr);
 
   current = attr_list;
   while (current)

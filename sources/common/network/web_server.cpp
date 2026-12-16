@@ -46,7 +46,7 @@ namespace Net
       gchar *cmd;
 
 #ifdef G_OS_WIN32
-      cmd = g_build_filename (Global::_share_dir, "scripts", "wwwstart.bat", NULL);
+      cmd = g_build_filename (Global::_share_dir, "scripts", "wwwstart.bat", nullptr);
 #else
       cmd = g_strdup ("killall php");
 #endif
@@ -103,7 +103,7 @@ namespace Net
   {
 #ifdef G_OS_WIN32
     {
-      gchar *cmd = g_build_filename (Global::_share_dir, "scripts", "wwwstop.bat", NULL);
+      gchar *cmd = g_build_filename (Global::_share_dir, "scripts", "wwwstop.bat", nullptr);
 
       Execute (cmd);
       g_free (cmd);
@@ -127,10 +127,10 @@ namespace Net
     {
       guintptr windows_result;
 
-      windows_result = (guintptr) ShellExecute (NULL,
+      windows_result = (guintptr) ShellExecute (nullptr,
                                                "open",
                                                cmd,
-                                               NULL,
+                                               nullptr,
                                                Global::_share_dir,
                                                SW_HIDE);
       spawn_status = windows_result > 32;

@@ -260,7 +260,7 @@ namespace Net
                                     guint        value)
   {
     {
-      gchar *padded = g_strdup_printf (_padder, name);
+      gchar *padded = g_strdup_printf ("%-*s", (int) _longuest_name, name);
 
       console->Echo (padded);
       g_free (padded);

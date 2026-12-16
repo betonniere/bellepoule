@@ -87,7 +87,7 @@ GooCanvasItem *Canvas::PutTextInTable (GooCanvasItem *table,
                                 GTK_ANCHOR_NW,
                                 "font",      BP_FONT "14px",
                                 "ellipsize", PANGO_ELLIPSIZE_NONE,
-                                NULL);
+                                nullptr);
 
     PutInTable (table,
                 item,
@@ -129,7 +129,7 @@ GooCanvasItem *Canvas::CreateIcon (GooCanvasItem *parent,
                                pixbuf,
                                x,
                                y,
-                               NULL);
+                               nullptr);
   g_object_unref (pixbuf);
 
   return item;
@@ -165,7 +165,7 @@ GooCanvasItem *Canvas::PutIconInTable (GooCanvasItem *table,
                                               pixbuf,
                                               0.0,
                                               0.0,
-                                              NULL);
+                                              nullptr);
   g_object_unref (pixbuf);
 
   PutInTable (table,
@@ -200,7 +200,7 @@ GooCanvasItem *Canvas::PutPixbufInTable (GooCanvasItem *table,
                                               pixbuf,
                                               0.0,
                                               0.0,
-                                              NULL);
+                                              nullptr);
 
   PutInTable (table,
               item,
@@ -219,7 +219,7 @@ GooCanvas *Canvas::CreatePrinterCanvas (GtkPrintContext *context)
                 "resolution-y",       gtk_print_context_get_dpi_y (context),
                 "automatic-bounds",   TRUE,
                 "bounds-from-origin", FALSE,
-                NULL);
+                nullptr);
 
   {
     gdouble        paper_w = gtk_print_context_get_width (context);
@@ -259,7 +259,7 @@ gdouble Canvas::GetScaleToFit (GooCanvasItem   *item,
 
     g_object_get (canvas,
                   "resolution-x", &canvas_dpi,
-                  NULL);
+                  nullptr);
     printer_dpi = gtk_print_context_get_dpi_x (context);
 
     scale = printer_dpi/canvas_dpi;

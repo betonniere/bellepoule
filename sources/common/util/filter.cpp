@@ -366,20 +366,20 @@ void Filter::SelectAttributes ()
                                            GTK_DIALOG_DESTROY_WITH_PARENT,
                                            GTK_STOCK_CLOSE,
                                            GTK_RESPONSE_NONE,
-                                           NULL);
+                                           nullptr);
 
     g_object_set (_dialog,
                   "transient-for",       gtk_widget_get_parent_window (_dialog),
                   "destroy-with-parent", TRUE,
                   "modal",               TRUE,
-                  NULL);
+                  nullptr);
 
     {
       GtkWidget *view = gtk_tree_view_new ();
 
       g_object_set (view,
                     "reorderable", TRUE,
-                    NULL);
+                    nullptr);
 
       // Visibility
       {
@@ -387,7 +387,7 @@ void Filter::SelectAttributes ()
 
         g_object_set (renderer,
                       "activatable", TRUE,
-                      NULL);
+                      nullptr);
         g_signal_connect (renderer,
                           "toggled", G_CALLBACK (OnVisibilityToggled), this);
         gtk_tree_view_insert_column_with_attributes (GTK_TREE_VIEW (view),
@@ -395,7 +395,7 @@ void Filter::SelectAttributes ()
                                                      gettext ("Visibility"),
                                                      renderer,
                                                      "active", StoreAttrColumn::VISIBILITY_bool,
-                                                     NULL);
+                                                     nullptr);
       }
 
       // Name
@@ -407,7 +407,7 @@ void Filter::SelectAttributes ()
                                                      gettext ("Data"),
                                                      renderer,
                                                      "text", StoreAttrColumn::USER_NAME_str,
-                                                     NULL);
+                                                     nullptr);
       }
 
       // Look
@@ -419,7 +419,7 @@ void Filter::SelectAttributes ()
                       "text-column", StoreLookColumn::IMAGE_str,
                       "editable",    TRUE,
                       "has-entry",   FALSE,
-                      NULL);
+                      nullptr);
         g_signal_connect (renderer,
                           "changed", G_CALLBACK (OnLookChanged), this);
         gtk_tree_view_insert_column_with_attributes (GTK_TREE_VIEW (view),
@@ -427,7 +427,7 @@ void Filter::SelectAttributes ()
                                                      gettext ("Look"),
                                                      renderer,
                                                      "text", StoreAttrColumn::LOOK_IMAGE_str,
-                                                     NULL);
+                                                     nullptr);
       }
 
       gtk_tree_view_set_model (GTK_TREE_VIEW (view), GTK_TREE_MODEL (_attr_filter_store));
