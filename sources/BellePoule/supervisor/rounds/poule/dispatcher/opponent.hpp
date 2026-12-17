@@ -53,7 +53,7 @@ namespace Pool
 
       gchar *GetName ();
 
-      void Dump (guint max_fitness);
+      void DumpFitness (guint max_fitness);
 
       static gint CompareFitness (Opponent *a,
                                   Opponent *b);

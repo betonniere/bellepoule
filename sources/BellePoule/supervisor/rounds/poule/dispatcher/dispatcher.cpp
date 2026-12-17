@@ -408,7 +408,7 @@ namespace Pool
       {
         Opponent *opponent = (Opponent *) current->data;
 
-        opponent->Dump (max_fitness+1);
+        opponent->DumpFitness (max_fitness+1);
 
         current = g_list_next (current);
       }
