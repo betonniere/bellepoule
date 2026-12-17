@@ -3419,7 +3419,7 @@ namespace Table
                       0,
                       y*(drawing_h+spacing));
 
-      g_object_set_data (G_OBJECT (drawing_area), "page_number", (void *) (y + 1));
+      g_object_set_data (G_OBJECT (drawing_area), "page_number", GINT_TO_POINTER (y + 1));
       g_signal_connect (drawing_area, "expose_event",
                         G_CALLBACK (on_preview_expose),
                         this);

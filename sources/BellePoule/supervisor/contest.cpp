@@ -1485,9 +1485,9 @@ void Contest::FillInDate (guint day,
   g_date_set_month (date, (GDateMonth) month);
   g_date_set_year  (date, (GDateYear)  year);
 
-  SetData (this, "day",   (void *) day);
-  SetData (this, "month", (void *) month);
-  SetData (this, "year",  (void *) year);
+  SetData (this, "day",   GINT_TO_POINTER (day));
+  SetData (this, "month", GINT_TO_POINTER (month));
+  SetData (this, "year",  GINT_TO_POINTER (year));
 
   g_date_strftime (label,
                    sizeof (label),

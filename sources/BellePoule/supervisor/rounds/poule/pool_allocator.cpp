@@ -1345,7 +1345,7 @@ namespace Pool
 
           player->SetData (this,
                            "original_pool",
-                           (void *) pool->GetNumber ());
+                           GINT_TO_POINTER (pool->GetNumber ()));
           player->RemoveData (this,
                               "status_item");
 #ifdef DEBUG
@@ -1528,27 +1528,17 @@ namespace Pool
         GooCanvasBounds  bounds;
 
         {
-          guint nb_columns = 2;
-          guint nb_rows    = _selected_config->_nb_pool / nb_columns;
+          guint column = (pool->GetNumber () - 1) % 2;
+          guint row    = (pool->GetNumber () - 1) / 2;
 
-          if (_selected_config->_nb_pool % nb_columns != 0)
-          {
-            nb_rows++;
-          }
-
-          {
-            guint column = (pool->GetNumber () - 1) % 2;
-            guint row    = (pool->GetNumber () - 1) / 2;
-
-            goo_canvas_item_get_bounds (table,
-                                        &bounds);
-            goo_canvas_item_translate (table,
-                                       -bounds.x1,
-                                       -bounds.y1);
-            goo_canvas_item_translate (table,
-                                       column * (_max_w + 40.0),
-                                       row * (_max_h + 20.0));
-          }
+          goo_canvas_item_get_bounds (table,
+                                      &bounds);
+          goo_canvas_item_translate (table,
+                                     -bounds.x1,
+                                     -bounds.y1);
+          goo_canvas_item_translate (table,
+                                     column * (_max_w + 40.0),
+                                     row * (_max_h + 20.0));
         }
 
         goo_canvas_item_get_bounds (table,
@@ -2589,7 +2579,7 @@ namespace Pool
           {
             attendee->SetData (from,
                                from->GetRevertContext (),
-                               (void *) pool->GetNumber ());
+                               GINT_TO_POINTER (pool->GetNumber ()));
           }
 
           _attendees->Toggle (attendee);

@@ -1182,7 +1182,7 @@ namespace People
         // the new team is really set.
         player->SetData (owner,
                          "attending_to_restore",
-                         (void *) attending_attr->GetUIntValue ());
+                         GUINT_TO_POINTER (attending_attr->GetUIntValue ()));
 
         player->SetAttributeValue (&attending_attr_id,
                                    (guint) 0);

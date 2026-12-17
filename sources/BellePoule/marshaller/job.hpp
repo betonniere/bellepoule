@@ -111,7 +111,6 @@ namespace Marshaller
       GTimeSpan  _regular_duration;
       guint      _duration_span;
       gboolean   _over;
-      gboolean   _need_roadmap;
 
       ~Job () override;
 

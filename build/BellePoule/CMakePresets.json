@@ -28,6 +28,7 @@
   "buildPresets": [
     { "name": "linux", "configurePreset": "linux" },
     { "name": "windows", "configurePreset": "windows" },
-    { "name": "windows-release", "configurePreset": "windows-release", "targets": ["windows_installer"] }
+    { "name": "windows-release", "configurePreset": "windows-release" },
+    { "name": "windows-package", "configurePreset": "windows-release", "targets": ["windows_installer"] }
   ]
 }

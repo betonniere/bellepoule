@@ -60,7 +60,7 @@ void SensitivityTrigger::SwitchOn ()
     lock--;
     g_object_set_data (G_OBJECT (w),
                        _data_key,
-                       (void *) lock);
+                       GINT_TO_POINTER (lock));
 
     if (lock == 0)
     {
@@ -84,7 +84,7 @@ void SensitivityTrigger::SwitchOff ()
     lock++;
     g_object_set_data (G_OBJECT (w),
                        _data_key,
-                       (void *) lock);
+                       GINT_TO_POINTER (lock));
 
     if (lock == 1)
     {

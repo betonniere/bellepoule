@@ -783,7 +783,7 @@ namespace People
     {
       desc->SetData (this,
                      "modifiable",
-                     (void *) modifiable);
+                     GINT_TO_POINTER (modifiable));
     }
   }
 

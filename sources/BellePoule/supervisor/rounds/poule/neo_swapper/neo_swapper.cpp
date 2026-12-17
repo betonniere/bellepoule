@@ -292,13 +292,13 @@ namespace NeoSwapper
         {
           fencer->_player->SetData (_owner,
                                     "swapped_from",
-                                    (void *) fencer->_original_pool->_id);
+                                    GINT_TO_POINTER (fencer->_original_pool->_id));
         }
 #endif
 
         fencer->_player->SetData (_owner,
                                   "original_pool",
-                                  (void *) (i+1));
+                                  GINT_TO_POINTER (i+1));
         pool_proxy->_pool->AddFencer (fencer->_player);
 
         current = g_list_next (current);
@@ -461,7 +461,7 @@ namespace NeoSwapper
           Criteria *criteria;
 
           if (g_hash_table_lookup_extended (criteria_distribution,
-                                            (gconstpointer) quark,
+                                            GUINT_TO_POINTER (quark),
                                             nullptr,
                                             (gpointer *) &criteria) == FALSE)
           {
@@ -470,7 +470,7 @@ namespace NeoSwapper
                                      depth,
                                      _owner);
             g_hash_table_insert (criteria_distribution,
-                                 (gpointer) quark,
+                                 GUINT_TO_POINTER (quark),
                                  criteria);
           }
 

@@ -608,7 +608,7 @@ void AttributeDesc::AddDiscreteValues (const gchar *first_xml_image,
                             DiscreteColumnId::SHORT_TEXT_str, xml_image, -1);
 
         _discrete_code_index->SetIterToKey (&iter,
-                                            (const void *) xml_image[0]);
+                                            GINT_TO_POINTER (xml_image[0]));
         _discrete_xml_index->SetIterToKey (&iter,
                                            xml_image);
         _discrete_long_text_index->SetIterToKey (&iter,

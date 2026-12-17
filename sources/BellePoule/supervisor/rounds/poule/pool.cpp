@@ -539,7 +539,7 @@ namespace Pool
                                        _max_score);
             match->SetNameSpace ("M");
             match->SetNumber (i+1);
-            match->SetData (this, "rest_error", (void *) rest_error);
+            match->SetData (this, "rest_error", GINT_TO_POINTER (rest_error));
 
             _match_list = g_list_append (_match_list,
                                          match);
@@ -1878,8 +1878,8 @@ namespace Pool
         }
       }
 
-      player_a->SetData (GetDataOwner (), "Victories", (void *) victories);
-      player_a->SetData (GetDataOwner (), "HR", (void *) hits_received);
+      player_a->SetData (GetDataOwner (), "Victories", GINT_TO_POINTER (victories));
+      player_a->SetData (GetDataOwner (), "HR", GINT_TO_POINTER (hits_received));
 
       RefreshAttribute (player_a,
                         "victories_count",
@@ -1967,11 +1967,11 @@ namespace Pool
             && (Player::Compare (previous_player, player, &indice_id) == 0)
             && (Player::Compare (previous_player, player, &HS_id) == 0))
         {
-          player->SetData (this, "Rank", (void *) (previous_rank));
+          player->SetData (this, "Rank", GINT_TO_POINTER (previous_rank));
         }
         else
         {
-          player->SetData (this, "Rank", (void *) (p));
+          player->SetData (this, "Rank", GINT_TO_POINTER (p));
           previous_rank = p;
         }
 
@@ -2121,7 +2121,7 @@ namespace Pool
 
             iter_is_valid = gtk_tree_model_get_iter_first (GetStatusModel (),
                                                            &iter);
-            for (guint i = 0; iter_is_valid; i++)
+            while (iter_is_valid)
             {
               gtk_tree_model_get (GetStatusModel (),
                                   &iter,
@@ -2379,7 +2379,7 @@ namespace Pool
       Player *b     = (Player *) g_slist_nth_data (_sorted_fencer_list, b_id-1);
       Match  *match = GetMatch (a, b);
 
-      match->SetData (this, "rest_error", (void *) rest_error);
+      match->SetData (this, "rest_error", GINT_TO_POINTER (rest_error));
       return match;
     }
 

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 project(BellePoule CXX)
 
 # Chaîne de développement (Linux natif ou cross-compilation Windows).
-# Le livrable Windows est produit par la cible windows_installer (preset windows-release).
+# Le livrable Windows est produit par la cible windows_installer (build preset windows-package).
 
 # Racine du dépôt (ou de l'arbre de staging Debian, où ce fichier est à la racine)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../sources)
@@ -46,24 +46,37 @@ target_compile_definitions(bp_options INTERFACE
   GSEAL_ENABLE
   $<$<CONFIG:Debug>:DEBUG=1>)
 target_compile_options(bp_options INTERFACE
-  -pedantic -Wall -Wextra -Wcast-align -Winit-self -Wmissing-include-dirs
-  -Wredundant-decls -Wshadow -Wswitch-default -Wswitch-enum -Wundef
-  -Wunreachable-code -Wno-int-to-pointer-cast -Wno-long-long
-  -Wno-unused-parameter -Wno-variadic-macros -Wno-vla)
+  -pedantic
+  -Wall
+  -Wextra
+  -Wcast-align
+  $<$<CXX_COMPILER_ID:GNU>:-Wduplicated-cond>
+  -Wformat=2
+  -Winit-self
+  -Wmissing-include-dirs
+  -Wredundant-decls
+  $<$<CXX_COMPILER_ID:Clang>:-Wsentinel>
+  -Wshadow
+  -Wsuggest-override
+  -Wswitch-default
+  -Wswitch-enum
+  -Wundef
+  -Wnull-dereference
+  -Wunreachable-code
+  -Wno-cast-function-type
+  -Wno-deprecated-declarations
+  -Wno-long-long 
+  $<$<CXX_COMPILER_ID:Clang>:-Wno-overloaded-virtual>
+  -Wno-unused-parameter
+  -Wno-vla
+  -Wno-variadic-macros)
 target_include_directories(bp_options INTERFACE
   ${SRC_ROOT}/common ${SRC_ROOT}/common/network ${SRC_ROOT}/BellePoule)
 target_link_libraries(bp_options INTERFACE PkgConfig::DEPS ssl crypto)
 
 if(WIN32)
-  target_compile_options(bp_options INTERFACE
-    -fpermissive -fno-exceptions -Wno-deprecated-declarations -Wno-pedantic
-    -Wno-redundant-decls -Wno-undef -Wno-attributes -Wno-shadow
-    -Wno-parentheses -Wno-cast-function-type -Wno-missing-include-dirs
-    -Wno-unused-result)
   target_link_libraries(bp_options INTERFACE ws2_32 iphlpapi pthread)
 else()
-  target_compile_options(bp_options INTERFACE
-    -Wsuggest-override -Wno-deprecated-declarations -Wno-cast-function-type)
   target_link_libraries(bp_options INTERFACE pthread)
 endif()
 
@@ -182,7 +195,8 @@ endif()
 
 # -- Livrable Windows -------------------------------------------------
 # Installeur Inno Setup (via wine) à partir des exécutables et des DLLs MSYS2.
-# Usage : cmake --preset windows-release && cmake --build --preset windows-release
+# Compilation seule : cmake --preset windows-release && cmake --build --preset windows-release
+# Packaging         : cmake --build --preset windows-package
 if(WIN32 AND CMAKE_BUILD_TYPE STREQUAL "Release")
   set(WIN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/distributions/windows)
   set(WINE_PREFIX $ENV{HOME}/.wine CACHE PATH "Préfixe wine contenant Inno Setup")

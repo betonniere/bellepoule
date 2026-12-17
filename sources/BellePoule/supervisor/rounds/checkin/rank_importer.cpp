@@ -284,7 +284,7 @@ namespace People
                 rank_value = atoi (rank);
                 g_hash_table_insert (_rank_table,
                                      g_strdup_printf ("%s:%s", name, first_name),
-                                     (gpointer) rank_value);
+                                     GINT_TO_POINTER (rank_value));
                 g_free (name);
                 g_free (first_name);
                 UpdateWorstRank (rank_value);
@@ -356,7 +356,7 @@ namespace People
 
             g_hash_table_insert (_rank_table,
                                  g_strdup_printf ("%s:%s", name_undivadable, first_name_undivadable),
-                                 (gpointer) rank_value);
+                                 GINT_TO_POINTER (rank_value));
             UpdateWorstRank (rank_value);
 
             g_free (name_undivadable);
