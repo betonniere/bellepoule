@@ -1,5 +1,5 @@
 Package: bellepoule
-Version: 5.8-~noble
+Version: 5.8-0~noble
 Architecture: amd64
 Maintainer: betonniere Developers <bellepoule.dev@free.fr>
 Installed-Size: 9467
@@ -8,11 +8,11 @@ Replaces: bellepoulebeta
 Homepage: http://betton.escrime.free.fr/index.php/bellepoule
 Priority: optional
 Section: misc
-Filename: pool/main/b/bellepoule/bellepoule_5.8-~noble_amd64.deb
-Size: 5979698
-SHA256: 4e747066fec1ab5dd409e147389f748e5030b01cdff8770842d3a967718b4f4a
-SHA1: ccf504f78a038807b59ccb4f807295d82649b380
-MD5sum: 5eec36bddf86164f094e256d387c9f7c
+Filename: pool/main/b/bellepoule/bellepoule_5.8-0~noble_amd64.deb
+Size: 5979718
+SHA256: 524aeadc7089bed9e2d6ec332496fbbfd4fa86d07939d5529f48d968406a5140
+SHA1: 1e333261abf55e80f3f8cf4dd04d2e1eed1b2232
+MD5sum: f30644b574a716b07bdf4a5eb90274aa
 Description: Fencing tournament management
  This software can help you efficiently in the management of your tournaments.
 Original-Maintainer: betonniere <bellepoule.dev@free.fr>

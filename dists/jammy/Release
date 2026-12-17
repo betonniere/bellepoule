@@ -1,27 +1,27 @@
 Origin: BellePoule
 Label: BellePoule
 Codename: jammy
-Date: Thu, 17 Dec 2026 20:57:47 UTC
+Date: Thu, 17 Dec 2026 21:28:14 UTC
 Architectures: amd64 i386
 Components: main
 Description: BellePoule packages for Ubuntu 22.04
 MD5Sum:
- 2ee8258a5672b8ac49beff926e5bec7f 1162 main/binary-amd64/Packages
- bfbfc40ec6052a4c4dc7ca60ac004975 661 main/binary-amd64/Packages.gz
+ 9209801181be471fd54c3373b842e8f0 1164 main/binary-amd64/Packages
+ 90f0a9c4a631f7bbb857022f18aa6067 659 main/binary-amd64/Packages.gz
  079defdde0d4f46199338e9bef0603f9 123 main/binary-amd64/Release
  d41d8cd98f00b204e9800998ecf8427e 0 main/binary-i386/Packages
  7029066c27ac6f5ef18d660d5741979a 20 main/binary-i386/Packages.gz
  443669cc8f2efdedb9c2a378a70d95e1 122 main/binary-i386/Release
 SHA1:
- e5f3db61ebee349b753bd91a4d21c289a8846a26 1162 main/binary-amd64/Packages
- aa9df54240e04ddf92267f95ffa59d312d273d65 661 main/binary-amd64/Packages.gz
+ 87ecaaa2915641850a222f15771ffce930550c13 1164 main/binary-amd64/Packages
+ f68eb7636d179e58118aaf932a58983721423416 659 main/binary-amd64/Packages.gz
  5051bf37002f6747faf29f2f9465292c861393b0 123 main/binary-amd64/Release
  da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-i386/Packages
  46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-i386/Packages.gz
  2e2ade5c02c9b9138b10705399498c42df0a1b5d 122 main/binary-i386/Release
 SHA256:
- b98cb5f8413f6967129d8bdeafb517fc465f862f2382d05e0917df1c3a8280a6 1162 main/binary-amd64/Packages
- 517a8eb1a0037cbec4c389f51b2af7fcdd3c6b81ddbfadc5579471b563947d30 661 main/binary-amd64/Packages.gz
+ ddbf17035bb2ec77182caa8d72fd2cee5a9a1d0b6fa5567e9aed1e6c9176f424 1164 main/binary-amd64/Packages
+ e4b8d763638baa0d95a27c9152fd73efb5d423fff4f2388947083f19683daccb 659 main/binary-amd64/Packages.gz
  1068452e1c04db55e57bd62039367f6885a19e6488febb01e4db49094b5066a0 123 main/binary-amd64/Release
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-i386/Packages
  59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-i386/Packages.gz

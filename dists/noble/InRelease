@@ -4,44 +4,44 @@ Hash: SHA512
 Origin: BellePoule
 Label: BellePoule
 Codename: noble
-Date: Thu, 17 Dec 2026 20:57:47 UTC
+Date: Thu, 17 Dec 2026 21:28:14 UTC
 Architectures: amd64 i386
 Components: main
 Description: BellePoule packages for Ubuntu 24.04
 MD5Sum:
- 3b56faee852ab129d40c0391a07e158f 1315 main/binary-amd64/Packages
- bd75c63861d136089a315ebb207bf15d 698 main/binary-amd64/Packages.gz
+ 290b0e764a9f19fc971aae046dbd6d4d 1317 main/binary-amd64/Packages
+ b7b3fdc0ace1f1141bca02808f16a625 696 main/binary-amd64/Packages.gz
  8e8ae9dd3c127c6cd56b2b56c806bdab 123 main/binary-amd64/Release
  d41d8cd98f00b204e9800998ecf8427e 0 main/binary-i386/Packages
  7029066c27ac6f5ef18d660d5741979a 20 main/binary-i386/Packages.gz
  0efb215d4dbbe31d9616dd07a9bc0947 122 main/binary-i386/Release
 SHA1:
- 051e27d626175d5004902f3c555432e62a916f2f 1315 main/binary-amd64/Packages
- a06e4d16df2a29eccaf59b9b5f9c8ace7eed95a1 698 main/binary-amd64/Packages.gz
+ b2c2e42b2345546f2e0f8d8a48cb40f79fab5e00 1317 main/binary-amd64/Packages
+ cc4166e5de0b5dc484d5ad61746af2783d61acd8 696 main/binary-amd64/Packages.gz
  3686922f060f21e29787be6e37c7abe29966ccd5 123 main/binary-amd64/Release
  da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-i386/Packages
  46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-i386/Packages.gz
  a36c033c5cf41ae4bca13271b63eb6086f2bc31f 122 main/binary-i386/Release
 SHA256:
- 5a7823041caf4a8126f02d237c805e63d0eebefc2fde845a8a5a171b08c75cd9 1315 main/binary-amd64/Packages
- bde323e960b78709ba7353b0738f9b7367bf8bb3702d77f6eb424de1c837508f 698 main/binary-amd64/Packages.gz
+ ba30faa70daa3099da5e6c34ca09330e8f80b2885cd02770f3fb370707970193 1317 main/binary-amd64/Packages
+ ae352945caa5cf5a0869bb925691b8a36722af602712601208a28f8b11ffdfab 696 main/binary-amd64/Packages.gz
  320dc7ae6cc08c1745a37d3f72af7a5b6325e690ddcac330f7f06936c0ec1eff 123 main/binary-amd64/Release
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-i386/Packages
  59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-i386/Packages.gz
  0c8dd4295356bd8024ef81634998b32fa2358bb81a8a9f8fd46c62cd6486b925 122 main/binary-i386/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEMa1bemtM1fPBxjDIPi4ZKq0RD4cFAmskTMwACgkQPi4ZKq0R
-D4fU+hAAvtuyP9PZ7CzBO7bG71ze/OGxyWLD0U3n1UzwbuQwb0aoViw41SJ8OqbH
-NrvTvNFhJv48tDxW3dFINN+5Na/hsnlCyNq8I2fuQRYEsi+0dG/3Foc8lXPOgKvo
-irDDF9RNp616+wuM39EPsU0rjAAoBIUatAGRj5ketNvfbuLnSHqSfsnI5c1zjT/v
-N6xrq67TKcdH0AoxcLXlzoL69mh4BSJCo6oO7PW1j1xtVtTtc9xu8ekCzMn/T1SZ
-SiRDzdGhrSHiVvYPUGK4cx1t9ZlYf4wYmC8n63DPALNxoD6xqv/YmhE4nTuoYrHs
-hYV3c5Y0ZtcoQ9dttbX0bGIdvkEIbuHRyFwKp5OsHDsg1nu71WXn2Djww8ND0crA
-Ejj/JZLyBIyFMs4hiBF13j3CPVDFZmaylxFX7HlkldPbywNqsSOh5nsNgJRLmUhq
-TWoP9xhithkII/kecwbVoHbk/sB6YELt4gFsZCImCJusWAY0F6/loalsDdvmFqR+
-W+olId5J1MbxglQfY2uWitc9HmDlKqLOxuPLQAxOjT12a1aFOhdqNhJRaYUp5Jk6
-J1LyoVxbGhSrNFXZx6ZuHNjt4JttR9Elj4XiArhGnoUGs+FaEeH6OiX72rREXCLP
-EtefHIMUhF/wnLRIusyLqiSut6Fijb6qCLfPbbBiHxWCyagDC4w=
-=njiB
+iQIzBAEBCgAdFiEEMa1bemtM1fPBxjDIPi4ZKq0RD4cFAmskU+4ACgkQPi4ZKq0R
+D4d2VQ/+JlcIZ+DHxgQxdR1XPako33ooneNilR1BXInwuiGDWsNS6Ewr3iWgivep
+wMdUF248BivLhjgi4Si/xtiZNf4UQeZyrGf8EwyWXPOrjtKmf3cozy6nzEgI5D4p
+fxnttRoV5KJ7N5Ks+4tgqCxwaN8Nw0whpbgIG7LaxpvETEHwY1ZsnJ3vxIOaibSK
+SJS5ReTi6Rt1tfQANSdtC/XmQNQZJGaRXymG89Shhoaw4/h8g+bqV/26+pFxUBPj
+YChi829uyRzMktZV46Psk3l+3KL/WKbpey0vS+5uoY73pM5J3UNrGxao1jBGBeby
+wpgbcbcuG2OaT6HxRMibRiagGvl5bI4PdgJKQnI6skYOwclBWnrMWW9BSLWqCtyY
+S8G9Bq2g/Xk3uLrsjQsM1SIVm0pbLbsyp2/nS5y5jMY763JYUGDfI9glF92R9qlD
+ymi6k2bFmHcspeZkmxXWpzFhCq4mL6pMez4j7uh96WQ/V0c9bEEIToTOZS6K8Rke
+ruGe2DLGH7uD3k4CAE9suEFwyLtF+AOJZcrLFAMB/SW1aRrEzmC+3GNdYBqgnrgm
+JesOieICT0CGqYEDLUwISzjP03dr92L7Z9ZlO8id4chlMeJ2sVLqughEaCbemcbQ
+sdrhw1dPsGTfHXSe64LVY7ZKxtGa30U6Nu+0NBOKdVUwCopgG0c=
+=eo8w
 -----END PGP SIGNATURE-----
