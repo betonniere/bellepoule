@@ -1,18 +1,18 @@
 Package: bellepoule
-Version: 5.7-0ubuntu~noble
+Version: 5.8-~noble
 Architecture: amd64
-Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Maintainer: betonniere Developers <bellepoule.dev@free.fr>
 Installed-Size: 9467
-Depends: libatk1.0-0t64 (>= 1.12.4), libc6 (>= 2.38), libcairo2 (>= 1.4.10), libcurl4t64 (>= 7.16.2), libgcc-s1 (>= 3.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.79.0), libgtk2.0-0t64 (>= 2.24.0), libjson-glib-1.0-0 (>= 1.5.2), libmicrohttpd12t64 (>= 0.9.50), libpango-1.0-0 (>= 1.14.0), libpangocairo-1.0-0 (>= 1.14.0), libqrencode4 (>= 3.2.0), libssl3t64 (>= 3.0.0), libstdc++6 (>= 4.1.1), libusb-1.0-0 (>= 2:1.0.16), libxml2 (>= 2.7.4), libzip4t64 (>= 1.0), libgtk2.0-0, libcurl4 | libcurl3, libmicrohttpd12 | libmicrohttpd10 | libmicrohttpd5, libssl3 | libssl1.1 | libssl1.0.0, gamin, libzip5 | libzip4, php, php-xml
+Depends: libatk1.0-0t64 (>= 1.12.4), libc6 (>= 2.38), libcairo2 (>= 1.4.10), libcurl4t64 (>= 7.16.2), libgcc-s1 (>= 3.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.79.0), libgtk2.0-0t64 (>= 2.24.0), libjson-glib-1.0-0 (>= 1.5.2), libmicrohttpd12t64 (>= 0.9.50), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libqrencode4 (>= 3.2.0), libssl3t64 (>= 3.0.0), libstdc++6 (>= 4.1.1), libusb-1.0-0 (>= 2:1.0.16), libxml2 (>= 2.7.4), libzip4t64 (>= 1.0), libgtk2.0-0, libcurl4 | libcurl3, libmicrohttpd12 | libmicrohttpd10 | libmicrohttpd5, libssl3 | libssl1.1 | libssl1.0.0, gamin, libzip5 | libzip4, php, php-xml
 Replaces: bellepoulebeta
 Homepage: http://betton.escrime.free.fr/index.php/bellepoule
 Priority: optional
 Section: misc
-Filename: pool/main/b/bellepoule/bellepoule_5.7-0ubuntu~noble_amd64.deb
-Size: 5979680
-SHA256: ed3154678cebd2fdfaa5fb300ff6027ed6c46d4e1a923963352bf1a5c1c53687
-SHA1: 31f69bfe47e69d387d16ab50e38ac52b99b8c4e6
-MD5sum: 44c985d044bcaea425e0c6139ec4e0e2
+Filename: pool/main/b/bellepoule/bellepoule_5.8-~noble_amd64.deb
+Size: 5979698
+SHA256: 4e747066fec1ab5dd409e147389f748e5030b01cdff8770842d3a967718b4f4a
+SHA1: ccf504f78a038807b59ccb4f807295d82649b380
+MD5sum: 5eec36bddf86164f094e256d387c9f7c
 Description: Fencing tournament management
  This software can help you efficiently in the management of your tournaments.
 Original-Maintainer: betonniere <bellepoule.dev@free.fr>

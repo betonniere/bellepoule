@@ -1,19 +1,28 @@
 Origin: BellePoule
 Label: BellePoule
 Codename: resolute
-Date: Wed, 09 Dec 2026 21:34:12 UTC
-Architectures: amd64
+Date: Thu, 17 Dec 2026 20:57:48 UTC
+Architectures: amd64 i386
 Components: main
 Description: BellePoule packages for Ubuntu 26.04
 MD5Sum:
- 1a71629f69573b1d4e99c8bd60d9ecad 1337 main/binary-amd64/Packages
- e8e5730d5d9767848aeec417db6c627a 720 main/binary-amd64/Packages.gz
+ 9a115ca8bf076aca75db6b4ff4a96628 1312 main/binary-amd64/Packages
+ 0c53b59263aa259773722b0be19fa6b9 701 main/binary-amd64/Packages.gz
  9386f23d7fd472a44bddd55bf34bce02 123 main/binary-amd64/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/binary-i386/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/binary-i386/Packages.gz
+ b4b09dbcecd14f286549d00f1cfaf62d 122 main/binary-i386/Release
 SHA1:
- fc2e5a68343de14feb2292a90cc5a89381a8b183 1337 main/binary-amd64/Packages
- 8893938cc6b832899c429e7950b5097ca59b2699 720 main/binary-amd64/Packages.gz
+ 97355a63b702e34b531d218d712d07f407bc9917 1312 main/binary-amd64/Packages
+ a30cc0abca12b3e826ea026069cf5ce3138edc85 701 main/binary-amd64/Packages.gz
  7ad37c116c6444421f39c6be8a393f656b961f4c 123 main/binary-amd64/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-i386/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-i386/Packages.gz
+ dcb87f8e3a6af869c3ccdb0e322fce870c67db46 122 main/binary-i386/Release
 SHA256:
- c01fa2b678b1e6bce2468c4e159a64f72ca0434e8139109cb117833920de7758 1337 main/binary-amd64/Packages
- 3a56ff70e822161fe3f6b489ef48b60c97e73d16302e1263c11f4e508e183304 720 main/binary-amd64/Packages.gz
+ 748f45f3b67d67dd39a50bd9a8f669966bf7e822dd1fbccc2650d7dbe33775ad 1312 main/binary-amd64/Packages
+ 9b34e06f7555573f90036f40e9920bb20149de5de81826d4b744636b23e00d05 701 main/binary-amd64/Packages.gz
  aa6b232b94da3bfa5168571e77e74a456e68bf0df77d39a2bec3e96a52865078 123 main/binary-amd64/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-i386/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-i386/Packages.gz
+ de01c9ffc873ff75d42c8c097fd626bc923210cede608b0db257a0c50d6489c0 122 main/binary-i386/Release
