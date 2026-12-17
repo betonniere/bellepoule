@@ -473,7 +473,7 @@ namespace Marshaller
   }
 
   // --------------------------------------------------------------------------------
-  void Piste::Redraw ()
+  void Piste::RedrawPiste ()
   {
     GDateTime *from = g_date_time_ref (_display_time);
 
@@ -804,7 +804,7 @@ namespace Marshaller
   }
 
   // --------------------------------------------------------------------------------
-  gboolean Piste::OnButtonPress (GooCanvasItem  *item,
+  gboolean Piste::OnButtonPressCbk (GooCanvasItem  *item,
                                  GooCanvasItem  *target,
                                  GdkEventButton *event,
                                  Piste          *piste)
@@ -832,7 +832,7 @@ namespace Marshaller
   }
 
   // --------------------------------------------------------------------------------
-  gboolean Piste::OnButtonRelease (GooCanvasItem  *item,
+  gboolean Piste::OnButtonReleaseCbk (GooCanvasItem  *item,
                                    GooCanvasItem  *target,
                                    GdkEventButton *event,
                                    Piste          *piste)
@@ -1003,12 +1003,12 @@ namespace Marshaller
 
     g_signal_connect (item,
                       "button_press_event",
-                      G_CALLBACK (OnButtonPress),
+                      G_CALLBACK (OnButtonPressCbk),
                       this);
 
     g_signal_connect (item,
                       "button_release_event",
-                      G_CALLBACK (OnButtonRelease),
+                      G_CALLBACK (OnButtonReleaseCbk),
                       this);
   }
 

@@ -8,7 +8,9 @@ PRODUCT       = bellepoule
 FTP_FOLDER    = stable
 WIN_INSTALLER = distributions/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe
 
-.PHONY: help debug windows publish_windows
+.PHONY: help debug windows publish_windows all
+
+all: linux
 
 help:
 	@echo "make debug            Build Linux Debug (debug/linux)"

@@ -81,7 +81,7 @@ namespace Marshaller
 
       gboolean Blured ();
 
-      void Redraw ();
+      void RedrawPiste ();
 
       void Disable ();
 
@@ -185,12 +185,12 @@ namespace Marshaller
                                       GdkEventMotion *event,
                                       Piste          *piste);
 
-      static gboolean OnButtonPress (GooCanvasItem  *item,
+      static gboolean OnButtonPressCbk (GooCanvasItem  *item,
                                      GooCanvasItem  *target,
                                      GdkEventButton *event,
                                      Piste          *piste);
 
-      static gboolean OnButtonRelease (GooCanvasItem  *item,
+      static gboolean OnButtonReleaseCbk (GooCanvasItem  *item,
                                        GooCanvasItem  *target,
                                        GdkEventButton *event,
                                        Piste          *piste);

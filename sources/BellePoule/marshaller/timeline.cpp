@@ -201,7 +201,7 @@ namespace Marshaller
                                          "line-width",     0.0,
                                          NULL);
       g_signal_connect (_goo_cursor, "button_press_event",
-                        G_CALLBACK (OnButtonPress), this);
+                        G_CALLBACK (OnButtonPressCbk), this);
 
       _goo_cursor_time = goo_canvas_text_new (GetRootItem (),
                                               "",
@@ -214,7 +214,7 @@ namespace Marshaller
                                               NULL);
       RefreshCursorTime ();
       g_signal_connect (_goo_cursor_time, "button_press_event",
-                        G_CALLBACK (OnButtonPress), this);
+                        G_CALLBACK (OnButtonPressCbk), this);
     }
   }
 
@@ -341,7 +341,7 @@ namespace Marshaller
   }
 
   // --------------------------------------------------------------------------------
-  gboolean Timeline::OnButtonPress (GooCanvasItem  *item,
+  gboolean Timeline::OnButtonPressCbk (GooCanvasItem  *item,
                                     GooCanvasItem  *target,
                                     GdkEventButton *event,
                                     Timeline       *tl)
@@ -351,7 +351,7 @@ namespace Marshaller
     g_signal_connect (G_OBJECT (item), "motion-notify-event",
                       G_CALLBACK (OnMotion), tl);
     g_signal_connect (G_OBJECT (item), "button_release_event",
-                      G_CALLBACK (OnButtonRelease), tl);
+                      G_CALLBACK (OnButtonReleaseCbk), tl);
 
     tl->SetCursor (GDK_FLEUR);
 
@@ -610,13 +610,13 @@ namespace Marshaller
   }
 
   // --------------------------------------------------------------------------------
-  gboolean Timeline::OnButtonRelease (GooCanvasItem  *item,
+  gboolean Timeline::OnButtonReleaseCbk (GooCanvasItem  *item,
                                       GooCanvasItem  *target,
                                       GdkEventButton *event,
                                       Timeline       *tl)
   {
     __gcc_extension__ g_signal_handlers_disconnect_by_func (item,
-                                                            (void *) OnButtonRelease,
+                                                            (void *) OnButtonReleaseCbk,
                                                             tl);
     __gcc_extension__ g_signal_handlers_disconnect_by_func (item,
                                                             (void *) OnMotion,
