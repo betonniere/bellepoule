@@ -173,7 +173,7 @@ namespace NeoSwapper
     for (guint i = 0; i < _criteria_count; i++)
     {
       g_hash_table_foreach (_distributions[i],
-                            (GHFunc) Criteria::Dump,
+                            (GHFunc) Criteria::DumpEntry,
                             nullptr);
       PRINT (" ");
     }
@@ -216,7 +216,7 @@ namespace NeoSwapper
     for (guint i = 0; i < _criteria_count; i++)
     {
       g_hash_table_foreach (_distributions[i],
-                            (GHFunc) Criteria::Dump,
+                            (GHFunc) Criteria::DumpEntry,
                             nullptr);
       PRINT (" ");
     }

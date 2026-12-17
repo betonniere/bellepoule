@@ -263,8 +263,8 @@ namespace NeoSwapper
   }
 
   // --------------------------------------------------------------------------------
-  void Criteria::Dump (GQuark    quark,
-                       Criteria *criteria_value)
+  void Criteria::DumpEntry (GQuark    quark,
+                            Criteria *criteria_value)
   {
     PRINT ("%d x %30s >> " GREEN "%dx%d" ESC " + " RED "%dx%d" ESC,
            criteria_value->_fencer_count,

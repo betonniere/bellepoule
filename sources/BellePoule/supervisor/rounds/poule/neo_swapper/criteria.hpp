@@ -21,6 +21,7 @@
 namespace NeoSwapper
 {
   class FencerProxy;
+  class PoolProxy;
 
   class Criteria : public Object
   {
@@ -47,8 +48,8 @@ namespace NeoSwapper
 
       static void Delete (Criteria *criteria);
 
-      static void Dump (GQuark         quark,
-                        Criteria *criteria_value);
+      static void DumpEntry (GQuark         quark,
+                             Criteria *criteria_value);
 
     private:
       struct Profile
