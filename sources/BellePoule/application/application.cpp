@@ -815,11 +815,11 @@ extern "C" G_MODULE_EXPORT void on_new_version_menuitem_activate (GtkMenuItem *m
 
   if (g_strcmp0 (language, "fr") == 0)
   {
-    a->OnOpenWebSite ("fr/telechargement-v" VERSION);
+    a->OnOpenWebSite ("fr" VERSION);
   }
   else
   {
-    a->OnOpenWebSite ("en/download-v" VERSION);
+    a->OnOpenWebSite ("en" VERSION);
   }
 }
 

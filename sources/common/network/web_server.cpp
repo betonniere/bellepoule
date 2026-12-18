@@ -14,14 +14,22 @@
 //   You should have received a copy of the GNU General Public License
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
+#include <string.h>
+#include <glib/gstdio.h>
+#include <sys/stat.h>
+
+#ifdef G_OS_WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#endif
+
 #include "util/global.hpp"
 #include "ring.hpp"
 
 #include "web_server.hpp"
-
-#ifdef G_OS_WIN32
-#include "windows.h"
-#endif
 
 namespace Net
 {
@@ -29,8 +37,8 @@ namespace Net
   WebServer::WebServer (Listener *listener)
     : Object ("WebServer")
   {
-     _listener  = listener;
-     _child_pid = 0;
+    _listener = listener;
+    _daemon   = nullptr;
   }
 
   // --------------------------------------------------------------------------------
@@ -42,132 +50,245 @@ namespace Net
   // --------------------------------------------------------------------------------
   void WebServer::Start ()
   {
-    {
-      gchar *cmd;
+    Stop ();
 
+    {
+      struct sockaddr_in address;
+      guint              port = 80;
+
+      if (Global::_www_port[0] == ':')
+      {
+        port = (guint) g_ascii_strtoull (&Global::_www_port[1], nullptr, 10);
+      }
+
+      memset (&address, 0, sizeof (address));
+      address.sin_family = AF_INET;
+      address.sin_port   = htons (port);
+      if (inet_pton (AF_INET, Ring::_broker->GetIpV4Address (), &address.sin_addr) != 1)
+      {
+        address.sin_addr.s_addr = htonl (INADDR_ANY);
+      }
+
+      _daemon = MHD_start_daemon (MHD_USE_SELECT_INTERNALLY,
+                                  0,
+                                  nullptr, nullptr,
+                                  (MHD_AccessHandlerCallback) OnRequest, this,
+                                  MHD_OPTION_SOCK_ADDR,       &address,
 #ifdef G_OS_WIN32
-      cmd = g_build_filename (Global::_share_dir, "scripts", "wwwstart.bat", nullptr);
-#else
-      cmd = g_strdup ("killall php");
+                                  MHD_OPTION_LISTENING_ADDRESS_REUSE, 1,
 #endif
-
-      Execute (cmd);
-      g_free (cmd);
+                                  MHD_OPTION_END);
     }
 
-#ifndef G_OS_WIN32
+    if (_daemon == nullptr)
     {
-      gchar   *working_dir = g_build_filename (Global::_www, "..", nullptr);
-      gchar   *cmd_line    = g_strdup_printf ("php7.4 -S %s%s", Ring::_broker->GetIpV4Address (), Global::_www_port);
-      GError  *error       = nullptr;
-      gchar  **argvp;
-
-      g_shell_parse_argv (cmd_line,
-                          nullptr,
-                          &argvp,
-                          nullptr);
-
-      if (g_spawn_async (working_dir,
-                         argvp,
-                         nullptr,
-                         (GSpawnFlags) (G_SPAWN_DO_NOT_REAP_CHILD | G_SPAWN_SEARCH_PATH),
-                         nullptr,
-                         nullptr,
-                         &_child_pid,
-                         &error) == FALSE)
-      {
-        g_warning ("g_spawn_async: %s\n", error->message);
-        g_clear_error (&error);
-
-        _listener->OnWebServerState (FALSE,
-                                     FALSE);
-      }
-      else
-      {
-        g_child_watch_add (_child_pid,
-                           (GChildWatchFunc) OnChildStatus,
-                           this);
-        _listener->OnWebServerState (FALSE,
-                                     TRUE);
-      }
-
-      g_strfreev (argvp);
-      g_free (cmd_line);
-      g_free (working_dir);
+      g_warning ("WebServer::Start: unable to listen on %s%s",
+                 Ring::_broker->GetIpV4Address (),
+                 Global::_www_port);
     }
-#endif
+
+    _listener->OnWebServerState (FALSE,
+                                 _daemon != nullptr);
   }
 
   // --------------------------------------------------------------------------------
   void WebServer::Stop ()
   {
-#ifdef G_OS_WIN32
+    if (_daemon)
     {
-      gchar *cmd = g_build_filename (Global::_share_dir, "scripts", "wwwstop.bat", nullptr);
-
-      Execute (cmd);
-      g_free (cmd);
-    }
-#else
-    if (_child_pid)
-    {
-      kill (_child_pid, SIGINT);
-    }
-#endif
-  }
-
-  // --------------------------------------------------------------------------------
-  void WebServer::Execute (const gchar *cmd)
-  {
-    GError   *error        = nullptr;
-    gint      exit_status;
-    gboolean  spawn_status;
-
-#ifdef G_OS_WIN32
-    {
-      guintptr windows_result;
-
-      windows_result = (guintptr) ShellExecute (nullptr,
-                                               "open",
-                                               cmd,
-                                               nullptr,
-                                               Global::_share_dir,
-                                               SW_HIDE);
-      spawn_status = windows_result > 32;
-      exit_status  = 0;
-    }
-#else
-    {
-      spawn_status = g_spawn_command_line_sync (cmd,
-                                                nullptr,
-                                                nullptr,
-                                                &exit_status,
-                                                &error);
-    }
-#endif
-
-    if (spawn_status == FALSE)
-    {
-      g_warning ("g_spawn_command_line_sync failed");
-    }
-    if (error)
-    {
-      g_warning ("%s error: %s", cmd, error->message);
-      g_error_free (error);
-    }
-    if (exit_status == -1)
-    {
-      g_warning ("%s status: %d", cmd, exit_status);
+      MHD_stop_daemon (_daemon);
+      _daemon = nullptr;
     }
   }
 
   // --------------------------------------------------------------------------------
-  void WebServer::OnChildStatus (GPid       pid,
-                                 gint       status,
-                                 WebServer *server)
+  const gchar *WebServer::GetMimeType (const gchar *path)
   {
-    g_spawn_close_pid (pid);
-    server->_listener->OnWebServerState (FALSE,
-                                         FALSE);
+    static const struct
+    {
+      const gchar *extension;
+      const gchar *type;
+    } types[] =
+    {
+      {".html",   "text/html; charset=utf-8"},
+      {".js",     "text/javascript; charset=utf-8"},
+      {".css",    "text/css; charset=utf-8"},
+      {".json",   "application/json; charset=utf-8"},
+      {".cotcot", "application/xml; charset=utf-8"},
+      {".xml",    "application/xml; charset=utf-8"},
+      {".svg",    "image/svg+xml"},
+      {".png",    "image/png"},
+      {".gif",    "image/gif"},
+      {".jpg",    "image/jpeg"},
+      {".ico",    "image/x-icon"}
+    };
+
+    for (guint i = 0; i < G_N_ELEMENTS (types); i++)
+    {
+      if (g_str_has_suffix (path, types[i].extension))
+      {
+        return types[i].type;
+      }
+    }
+
+    return "application/octet-stream";
+  }
+
+  // --------------------------------------------------------------------------------
+  gboolean WebServer::IsSafePath (const gchar *path)
+  {
+    if (strchr (path, '\\') || strstr (path, ".."))
+    {
+      return FALSE;
+    }
+
+    return TRUE;
+  }
+
+  // --------------------------------------------------------------------------------
+  void WebServer::CollectCompetitions (const gchar *root,
+                                       const gchar *relative,
+                                       GString     *json,
+                                       gboolean    *first)
+  {
+    gchar *dir_path = g_build_filename (root, relative, nullptr);
+    GDir  *dir      = g_dir_open (dir_path, 0, nullptr);
+
+    if (dir)
+    {
+      const gchar *name;
+
+      while ((name = g_dir_read_name (dir)))
+      {
+        gchar       *child_relative = relative[0] ? g_strconcat (relative, "/", name, nullptr) : g_strdup (name);
+        gchar       *child_path     = g_build_filename (root, child_relative, nullptr);
+        GStatBuf     info;
+
+        if (g_stat (child_path, &info) == 0)
+        {
+          if (g_file_test (child_path, G_FILE_TEST_IS_DIR))
+          {
+            CollectCompetitions (root, child_relative, json, first);
+          }
+          else if (g_str_has_suffix (name, ".cotcot"))
+          {
+            g_string_append_printf (json, "%s{\"file\":\"", *first ? "" : ",");
+            for (const gchar *c = child_relative; *c; c++)
+            {
+              if (*c == '"' || *c == '\\')
+              {
+                g_string_append_c (json, '\\');
+              }
+              if ((guchar) *c >= 0x20)
+              {
+                g_string_append_c (json, *c);
+              }
+            }
+            g_string_append_printf (json, "\",\"mtime\":%" G_GINT64_FORMAT "}", (gint64) info.st_mtime);
+            *first = FALSE;
+          }
+        }
+
+        g_free (child_path);
+        g_free (child_relative);
+      }
+
+      g_dir_close (dir);
+    }
+
+    g_free (dir_path);
+  }
+
+  // --------------------------------------------------------------------------------
+  int WebServer::Reply (struct MHD_Connection *connection,
+                        guint                  status,
+                        const gchar           *mime_type,
+                        const gchar           *content,
+                        gsize                  length)
+  {
+    struct MHD_Response *response = MHD_create_response_from_buffer (length,
+                                                                     (void *) content,
+                                                                     MHD_RESPMEM_MUST_COPY);
+    int ret;
+
+    MHD_add_response_header (response, "Content-Type",  mime_type);
+    MHD_add_response_header (response, "Cache-Control", "no-store");
+    ret = MHD_queue_response (connection, status, response);
+    MHD_destroy_response (response);
+
+    return ret;
+  }
+
+  // --------------------------------------------------------------------------------
+  int WebServer::OnRequest (WebServer             *server,
+                            struct MHD_Connection *connection,
+                            const char            *url,
+                            const char            *method,
+                            const char            *version,
+                            const char            *upload_data,
+                            size_t                *upload_data_size,
+                            void                 **context)
+  {
+    static const gchar not_found[] = "Not found";
+
+    if (g_strcmp0 (method, "GET") != 0)
+    {
+      return Reply (connection, MHD_HTTP_METHOD_NOT_ALLOWED, "text/plain", "", 0);
+    }
+
+    if (IsSafePath (url) == FALSE)
+    {
+      return Reply (connection, MHD_HTTP_BAD_REQUEST, "text/plain", "Bad request", 11);
+    }
+
+    if (g_strcmp0 (url, "/api/competitions") == 0)
+    {
+      GString  *json  = g_string_new ("[");
+      gboolean  first = TRUE;
+      int       ret;
+
+      CollectCompetitions (Global::_www, "", json, &first);
+      g_string_append_c (json, ']');
+
+      ret = Reply (connection, MHD_HTTP_OK, "application/json", json->str, json->len);
+      g_string_free (json, TRUE);
+
+      return ret;
+    }
+
+    {
+      gchar *path;
+      gchar *content = nullptr;
+      gsize  length  = 0;
+      int    ret;
+
+      if (g_strcmp0 (url, "/") == 0)
+      {
+        url = "/index.html";
+      }
+
+      if (g_str_has_prefix (url, "/cotcot/"))
+      {
+        path = g_build_filename (Global::_www, &url[strlen ("/cotcot/")], nullptr);
+      }
+      else
+      {
+        path = g_build_filename (Global::_www_static, &url[1], nullptr);
+      }
+
+      if (g_file_test (path, G_FILE_TEST_IS_REGULAR) && g_file_get_contents (path, &content, &length, nullptr))
+      {
+        ret = Reply (connection, MHD_HTTP_OK, GetMimeType (path), content, length);
+      }
+      else
+      {
+        ret = Reply (connection, MHD_HTTP_NOT_FOUND, "text/plain", not_found, strlen (not_found));
+      }
+
+      g_free (content);
+      g_free (path);
+
+      return ret;
+    }
   }
 }

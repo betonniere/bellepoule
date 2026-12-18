@@ -27,6 +27,7 @@ class Global
     static gchar       *_share_dir;
     static gchar       *_binary_dir;
     static gchar       *_www;
+    static gchar       *_www_static;
     static const gchar *_www_port;
 
   private:

@@ -7,7 +7,6 @@
 #define MINGW_ENV "mingw64"
 #endif
 #define MINGW     "msys2\root\" + MINGW_ENV
-#define WEBSERVER "..\..\..\..\..\webserver"
 #define LOOK     ".\look"
 ;#define PRODUCT   "bellepoulebeta"
 #define PRODUCT   "bellepoule"
@@ -125,16 +124,8 @@ Source: "..\..\..\..\resources\translations\zh_CN\*"; DestDir: "{app}\share\{#PR
 
 #ifdef MINGW
 ;WebServer
-[Dirs]
-Name: "{app}\share\{#PRODUCT}\webserver\LightTPD\www\cotcot"; Permissions:everyone-modify
-
 [Files]
-Source: "{#WEBSERVER}\*"; DestDir: "{app}\share\{#PRODUCT}\webserver"; Flags: ignoreversion recursesubdirs
-Source: "..\..\..\..\sources\www\cognac\*"; DestDir: "{app}\share\{#PRODUCT}\webserver\LightTPD\www"; Flags: ignoreversion
-Source: "..\..\..\..\sources\www\cognac\flags\*"; DestDir: "{app}\share\{#PRODUCT}\webserver\LightTPD\www\flags"; Flags: ignoreversion
-Source: "..\..\..\..\sources\www\cognac\nbproject\*"; DestDir: "{app}\share\{#PRODUCT}\webserver\LightTPD\www\nbproject"; Flags: ignoreversion
-Source: "..\..\..\..\scripts\wwwstart.bat"; DestDir: "{app}\share\{#PRODUCT}\scripts"; Flags: ignoreversion
-Source: "..\..\..\..\scripts\wwwstop.bat"; DestDir: "{app}\share\{#PRODUCT}\scripts"; Flags: ignoreversion
+Source: "..\..\..\..\sources\www\live\*"; DestDir: "{app}\share\{#PRODUCT}\www"; Flags: ignoreversion recursesubdirs
 
 Source: "{#MINGW}\share\locale\ar\LC_MESSAGES\glib20.mo";           DestDir: "{app}\share\locale\ar\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\ar\LC_MESSAGES\gtk20.mo";            DestDir: "{app}\share\locale\ar\LC_MESSAGES"; Flags: ignoreversion

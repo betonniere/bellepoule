@@ -1,6 +1,3 @@
-[submodule "sources/www/cognac"]
-	path = sources/www/cognac
-	url = https://github.com/radepee/cot2html.git
 [submodule "build/BellePoule/open_sources/goocanvas"]
 	path = build/OpenSources/goocanvas
 	url = git@github.com:betonniere/goocanvas.git
