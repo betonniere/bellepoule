@@ -50,8 +50,8 @@ namespace Pool
       _drop_rect = goo_canvas_rect_new (root_item,
                                         0, 0,
                                         0, 0,
-                                        "stroke-pattern", NULL,
-                                        NULL);
+                                        "stroke-pattern", nullptr,
+                                        nullptr);
       DropZone::Draw (root_item);
     }
   }

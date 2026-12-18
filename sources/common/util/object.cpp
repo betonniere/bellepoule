@@ -214,7 +214,7 @@ void Object::ShowUri (const gchar *uri,
                  SW_SHOWNORMAL);
 #else
   {
-    gchar *full_uri = g_build_filename (protocol, uri, NULL);
+    gchar *full_uri = g_build_filename (protocol, uri, nullptr);
 
     gtk_show_uri (nullptr,
                   full_uri,

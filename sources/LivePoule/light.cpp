@@ -24,7 +24,7 @@ Light::Light (GtkWidget   *w,
   : Object ("Light")
 {
   _widget   = w;
-  _pin_list = NULL;
+  _pin_list = nullptr;
 
   _event_handler = event_handler;
   _context       = context;
@@ -39,7 +39,7 @@ Light::Light (GtkWidget   *w,
       gchar *color;
 
       state = va_arg (ap, gchar *);
-      if (state == NULL)
+      if (state == nullptr)
       {
         break;
       }

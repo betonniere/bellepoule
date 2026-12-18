@@ -106,7 +106,7 @@ namespace Table
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -148,7 +148,7 @@ namespace Table
                                           "victories_ratio",
                                           "strip",
                                           "time",
-                                          NULL);
+                                          nullptr);
       filter = new Filter (GetKlassName (),
                            attr_list);
 
@@ -829,7 +829,7 @@ namespace Table
     else
     {
       gtk_tree_store_set (_table_set_treestore, &iter,
-                          DisplayColumnId::TABLE_SET_STATUS_str, NULL,
+                          DisplayColumnId::TABLE_SET_STATUS_str, nullptr,
                           -1);
     }
 

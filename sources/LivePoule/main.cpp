@@ -23,7 +23,7 @@
 #include "gpio.hpp"
 #include "sg_machine.hpp"
 
-static Screen *screen = NULL;
+static Screen *screen = nullptr;
 
 // --------------------------------------------------------------------------------
 static void LogHandler (const gchar    *log_domain,
@@ -31,7 +31,7 @@ static void LogHandler (const gchar    *log_domain,
                         const gchar    *message,
                         gpointer        user_data)
 {
-  if (log_domain == NULL)
+  if (log_domain == nullptr)
   {
     log_domain = "LivePoule";
   }
@@ -78,9 +78,9 @@ int main (int argc, char **argv)
       }
 
       g_log_set_default_handler (LogHandler,
-                                 NULL);
+                                 nullptr);
 #ifdef DEBUG
-      Global::_share_dir = g_build_filename (binary_dir, "..", "..", "..", NULL);
+      Global::_share_dir = g_build_filename (binary_dir, "..", "..", "..", nullptr);
 #else
       {
         gchar *basename = g_path_get_basename (argv[0]);
@@ -91,7 +91,7 @@ int main (int argc, char **argv)
           basename = g_strdup ("bellepoule");
         }
 
-        Global::_share_dir = g_build_filename (binary_dir, "..", "share", basename, NULL);
+        Global::_share_dir = g_build_filename (binary_dir, "..", "share", basename, nullptr);
         g_free (basename);
       }
 #endif
@@ -105,7 +105,7 @@ int main (int argc, char **argv)
 
     {
       {
-        gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "countries", "translations", NULL);
+        gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "countries", "translations", nullptr);
 
         bindtextdomain ("countries", translation_path);
         bind_textdomain_codeset ("countries", "UTF-8");
@@ -114,7 +114,7 @@ int main (int argc, char **argv)
       }
 
       {
-        gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "translations", NULL);
+        gchar *translation_path = g_build_filename (Global::_share_dir, "resources", "translations", nullptr);
 
         bindtextdomain ("BellePoule", translation_path);
         bind_textdomain_codeset ("BellePoule", "UTF-8");

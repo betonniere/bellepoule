@@ -435,7 +435,7 @@ gboolean Tournament::OnMessage (Net::Message *message)
 
                   g_object_set (G_OBJECT (nb),
                                 "page", page,
-                                NULL);
+                                nullptr);
 
                   g_warning ("TODO: OnHttpPost");
                 }
@@ -636,7 +636,7 @@ void Tournament::OnOpen (gchar       *current_folder,
                                                     GTK_RESPONSE_CANCEL,
                                                     GTK_STOCK_OPEN,
                                                     GTK_RESPONSE_ACCEPT,
-                                                    NULL);
+                                                    nullptr);
 
   if (filter_suffix)
   {
@@ -774,7 +774,7 @@ void Tournament::OnOpenTemplate ()
   GString *contents = g_string_new ("");
   gchar   *filename = g_build_filename (g_get_user_special_dir (G_USER_DIRECTORY_TEMPLATES),
                                         "fencer_file_template.csv",
-                                        NULL);
+                                        nullptr);
 
   {
     GList *current_desc = AttributeDesc::GetList ();
@@ -1025,7 +1025,7 @@ void Tournament::OnOpenExample ()
 {
   if (Global::_share_dir)
   {
-    gchar *example_dirname = g_build_filename (Global::_share_dir, "Exemples", NULL);
+    gchar *example_dirname = g_build_filename (Global::_share_dir, "Exemples", nullptr);
 
     OnOpen (example_dirname,
             "examples");
@@ -1065,7 +1065,7 @@ void Tournament::OnRecent ()
                                                      nullptr,
                                                      GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
                                                      GTK_STOCK_OPEN,   GTK_RESPONSE_ACCEPT,
-                                                     NULL);
+                                                     nullptr);
 
   gtk_recent_chooser_set_show_tips (GTK_RECENT_CHOOSER (dialog),
                                     TRUE);
@@ -1153,7 +1153,7 @@ void Tournament::OnBackupfileLocation ()
                                                                 GTK_RESPONSE_CANCEL,
                                                                 GTK_STOCK_APPLY,
                                                                 GTK_RESPONSE_ACCEPT,
-                                                                NULL));
+                                                                nullptr));
 
   {
     gchar *last_location = g_key_file_get_string (Global::_user_config->_key_file,

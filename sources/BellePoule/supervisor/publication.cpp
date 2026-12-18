@@ -44,7 +44,7 @@ Publication::Publication (Glade *glade)
   // Remote FTP
   {
     GtkListStore *model  = GTK_LIST_STORE (_glade->GetGObject ("FavoriteFTP"));
-    gchar        *path   = g_build_filename (Global::_share_dir, "resources", "glade", "images", "escrime_info.jpg", NULL);
+    gchar        *path   = g_build_filename (Global::_share_dir, "resources", "glade", "images", "escrime_info.jpg", nullptr);
     GdkPixbuf    *pixbuf = gdk_pixbuf_new_from_file (path, nullptr);
     GtkTreeIter   iter;
 

@@ -28,7 +28,7 @@ Glade::Glade (const gchar *file_name,
   if (file_name)
   {
     GError *error = nullptr;
-    gchar  *path = g_build_filename (Global::_share_dir, "resources", "glade", file_name, NULL);
+    gchar  *path = g_build_filename (Global::_share_dir, "resources", "glade", file_name, nullptr);
 
     _glade_xml = gtk_builder_new ();
 
@@ -43,7 +43,7 @@ Glade::Glade (const gchar *file_name,
 
     if (error != nullptr)
     {
-      gchar *spare_file_name = g_build_filename (Global::_share_dir, "..", "..", "resources", "glade", file_name, NULL);
+      gchar *spare_file_name = g_build_filename (Global::_share_dir, "..", "..", "resources", "glade", file_name, nullptr);
 
       g_clear_error (&error);
       gtk_builder_add_from_file (_glade_xml,

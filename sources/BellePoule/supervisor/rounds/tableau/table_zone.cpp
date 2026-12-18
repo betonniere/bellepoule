@@ -81,7 +81,7 @@ namespace Table
             g_object_set (item,
                           "font",       BP_FONT "Bold Italic 12px",
                           "fill-color", "DarkGreen",
-                          NULL);
+                          nullptr);
 
             g_free (undivadable);
             g_free (roadmap);
@@ -90,7 +90,7 @@ namespace Table
           {
             GSList        *current_referee = data->_match->GetRefereeList ();
             GooCanvasItem *referee_table   = goo_canvas_table_new (table,
-                                                                   NULL);
+                                                                   nullptr);
             Canvas::PutInTable (table,
                                 referee_table,
                                 row + 1,
@@ -106,7 +106,7 @@ namespace Table
 
                 if (referee_icon == nullptr)
                 {
-                  referee_icon = g_build_filename (Global::_share_dir, "resources/glade/images/referee.png", NULL);
+                  referee_icon = g_build_filename (Global::_share_dir, "resources/glade/images/referee.png", nullptr);
                 }
 
                 Canvas::PutIconInTable (referee_table,
@@ -146,7 +146,7 @@ namespace Table
                 g_object_set (item,
                               "font",       BP_FONT "12px",
                               "fill-color", "DarkGreen",
-                              NULL);
+                              nullptr);
 
                 g_string_free (full_name,
                                TRUE);

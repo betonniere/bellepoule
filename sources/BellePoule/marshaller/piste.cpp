@@ -62,7 +62,7 @@ namespace Marshaller
     _display_time = _clock->RetreiveNow ();
 
     _root_item = goo_canvas_group_new (parent,
-                                       NULL);
+                                       nullptr);
 
     // Background
     {
@@ -71,7 +71,7 @@ namespace Marshaller
                                         _W, _H,
                                         "line-width",   _BORDER_W,
                                         //"stroke-color", "green",
-                                        NULL);
+                                        nullptr);
       MonitorEvent (_drop_rect);
     }
 
@@ -85,7 +85,7 @@ namespace Marshaller
                                             "fill-color-rgba", 0xd3d3d360,
                                             "line-width",      0.0,
                                             "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                            NULL);
+                                            nullptr);
 
       _progress_bar = goo_canvas_rect_new (_root_item,
                                            _BORDER_W,
@@ -95,7 +95,7 @@ namespace Marshaller
                                            "fill-color-rgba", 0x00000060,
                                            "line-width",      0.0,
                                            "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                           NULL);
+                                           nullptr);
     }
 
     // #
@@ -107,7 +107,7 @@ namespace Marshaller
                                       GTK_ANCHOR_NW,
                                       "font", BP_FONT "bold 15px",
                                       "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                      NULL);
+                                      nullptr);
     }
 
     // Title
@@ -120,7 +120,7 @@ namespace Marshaller
                                          "font",       BP_FONT "12px",
                                          "use-markup", TRUE,
                                          "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                         NULL);
+                                         nullptr);
     }
 
     // Referee
@@ -130,10 +130,10 @@ namespace Marshaller
                                              "y", _H*0.5,
                                              "column-spacing", (gdouble) 4.0,
                                              "visibility",     GOO_CANVAS_ITEM_INVISIBLE,
-                                             NULL);
+                                             nullptr);
 
       {
-        gchar         *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "referee.png", NULL);
+        gchar         *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "referee.png", nullptr);
         GdkPixbuf     *pixbuf    = container->GetPixbuf (icon_file);
         GooCanvasItem *icon      = Canvas::PutPixbufInTable (_referee_table,
                                                              pixbuf,
@@ -154,14 +154,14 @@ namespace Marshaller
         g_object_set (G_OBJECT (_referee_name),
                       "font", BP_FONT "bold 9px",
                       "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                      NULL);
+                      nullptr);
         Canvas::SetTableItemAttribute (_referee_name, "y-align", 1.0);
       }
     }
 
     // Cone
     {
-      gchar     *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "VLC.png", NULL);
+      gchar     *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "VLC.png", nullptr);
       GdkPixbuf *pixbuf    = gdk_pixbuf_new_from_file (icon_file, nullptr);
 
       _cone = goo_canvas_image_new (_root_item,
@@ -170,7 +170,7 @@ namespace Marshaller
                                     0.0,
                                     "pointer-events", GOO_CANVAS_EVENTS_NONE,
                                     "visibility",     GOO_CANVAS_ITEM_INVISIBLE,
-                                    NULL);
+                                    nullptr);
       g_object_unref (pixbuf);
       g_free (icon_file);
 
@@ -186,7 +186,7 @@ namespace Marshaller
 
     // Finish
     {
-      gchar     *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "finish.png", NULL);
+      gchar     *icon_file = g_build_filename (Global::_share_dir, "resources", "glade", "images", "finish.png", nullptr);
       GdkPixbuf *pixbuf    = gdk_pixbuf_new_from_file (icon_file, nullptr);
 
       _finish = goo_canvas_image_new (_root_item,
@@ -195,7 +195,7 @@ namespace Marshaller
                                       0.0,
                                       "pointer-events", GOO_CANVAS_EVENTS_NONE,
                                       "visibility",     GOO_CANVAS_ITEM_INVISIBLE,
-                                      NULL);
+                                      nullptr);
       g_object_unref (pixbuf);
       g_free (icon_file);
 
@@ -219,7 +219,7 @@ namespace Marshaller
                                       "line-width",      0.0,
                                       "pointer-events", GOO_CANVAS_EVENTS_NONE,
                                       "visibility",     GOO_CANVAS_ITEM_INVISIBLE,
-                                      NULL);
+                                      nullptr);
     }
 
     goo_canvas_item_translate (_root_item,
@@ -429,27 +429,27 @@ namespace Marshaller
 
     g_object_set (G_OBJECT (_progress_rect),
                   "width", 0.0,
-                  NULL);
+                  nullptr);
 
     g_object_set (G_OBJECT (_progress_bar),
                   "width", 0.0,
-                  NULL);
+                  nullptr);
 
     g_object_set (G_OBJECT (_title_item),
                   "text", "",
-                  NULL);
+                  nullptr);
 
     g_object_set (G_OBJECT (_referee_table),
                   "visibility", GOO_CANVAS_ITEM_INVISIBLE,
-                  NULL);
+                  nullptr);
 
     g_object_set (G_OBJECT (_shutter),
                   "visibility", GOO_CANVAS_ITEM_INVISIBLE,
-                  NULL);
+                  nullptr);
 
     g_object_set (G_OBJECT (_finish),
                   "visibility", GOO_CANVAS_ITEM_INVISIBLE,
-                  NULL);
+                  nullptr);
   }
 
   // --------------------------------------------------------------------------------
@@ -457,7 +457,7 @@ namespace Marshaller
   {
     g_object_set (G_OBJECT (_shutter),
                   "visibility", GOO_CANVAS_ITEM_VISIBLE,
-                  NULL);
+                  nullptr);
   }
 
   // --------------------------------------------------------------------------------
@@ -467,7 +467,7 @@ namespace Marshaller
 
     g_object_get (G_OBJECT (_shutter),
                   "visibility", &blured,
-                  NULL);
+                  nullptr);
 
     return (blured == GOO_CANVAS_ITEM_VISIBLE);
   }
@@ -496,13 +496,13 @@ namespace Marshaller
       {
         g_object_set (G_OBJECT (_finish),
                       "visibility", GOO_CANVAS_ITEM_VISIBLE,
-                      NULL);
+                      nullptr);
       }
       else
       {
         g_object_set (G_OBJECT (_finish),
                       "visibility", GOO_CANVAS_ITEM_INVISIBLE,
-                      NULL);
+                      nullptr);
       }
 
 
@@ -513,18 +513,18 @@ namespace Marshaller
 
         g_object_set (G_OBJECT (_referee_table),
                       "visibility", GOO_CANVAS_ITEM_VISIBLE,
-                      NULL);
+                      nullptr);
 
         g_object_set (G_OBJECT (_referee_name),
                       "text", name,
-                      NULL);
+                      nullptr);
         g_free (name);
       }
       else
       {
         g_object_set (G_OBJECT (_referee_table),
                       "visibility", GOO_CANVAS_ITEM_INVISIBLE,
-                      NULL);
+                      nullptr);
       }
 
       {
@@ -577,20 +577,20 @@ namespace Marshaller
         {
           g_object_set (G_OBJECT (_progress_rect),
                         "width", MIN (progress, _W),
-                        NULL);
+                        nullptr);
           g_object_set (G_OBJECT (_progress_bar),
                         "x",     MIN (progress, _W),
                         "width", 0.7,
-                        NULL);
+                        nullptr);
         }
         else
         {
           g_object_set (G_OBJECT (_progress_rect),
                         "width", 0.0,
-                        NULL);
+                        nullptr);
           g_object_set (G_OBJECT (_progress_bar),
                         "width", 0.0,
-                        NULL);
+                        nullptr);
         }
 
         g_date_time_unref (now);
@@ -608,7 +608,7 @@ namespace Marshaller
 
       g_object_set (G_OBJECT (_title_item),
                     "text", match_name->str,
-                    NULL);
+                    nullptr);
       g_string_free (match_name, TRUE);
     }
   }
@@ -686,7 +686,7 @@ namespace Marshaller
   {
     g_object_set (_drop_rect,
                   "fill-color", color,
-                  NULL);
+                  nullptr);
   }
 
   // --------------------------------------------------------------------------------
@@ -764,7 +764,7 @@ namespace Marshaller
 
       g_object_set (_id_item,
                     "text", name,
-                    NULL);
+                    nullptr);
 
       g_free (name);
     }
@@ -863,13 +863,13 @@ namespace Marshaller
     {
       g_object_set (G_OBJECT (_cone),
                     "visibility", GOO_CANVAS_ITEM_VISIBLE,
-                    NULL);
+                    nullptr);
     }
     else
     {
       g_object_set (G_OBJECT (_cone),
                     "visibility", GOO_CANVAS_ITEM_INVISIBLE,
-                    NULL);
+                    nullptr);
     }
 
     _listener->OnPisteDirty ();
@@ -909,7 +909,7 @@ namespace Marshaller
   {
     g_object_set (_drop_rect,
                   "line-width", _BORDER_W*4.0,
-                  NULL);
+                  nullptr);
   }
 
   // --------------------------------------------------------------------------------
@@ -917,7 +917,7 @@ namespace Marshaller
   {
     g_object_set (_drop_rect,
                   "line-width", _BORDER_W,
-                  NULL);
+                  nullptr);
   }
 
   // --------------------------------------------------------------------------------

@@ -53,7 +53,7 @@ namespace People
           g_object_set (_tree_view,
                         "rules-hint",  TRUE,
                         "reorderable", FALSE,
-                        NULL);
+                        nullptr);
 
           gtk_tree_selection_set_mode (gtk_tree_view_get_selection (_tree_view),
                                        GTK_SELECTION_MULTIPLE);
@@ -675,7 +675,7 @@ namespace People
       column = gtk_tree_view_column_new_with_attributes (desc->_user_name,
                                                          renderer,
                                                          "value", id*AttributeDesc::NB_LOOK + look,
-                                                         NULL);
+                                                         nullptr);
     }
     else if (desc->GetGType (look) == G_TYPE_OBJECT)
     {
@@ -684,7 +684,7 @@ namespace People
       column = gtk_tree_view_column_new_with_attributes (desc->_user_name,
                                                          renderer,
                                                          "pixbuf", id*AttributeDesc::NB_LOOK + look,
-                                                         NULL);
+                                                         nullptr);
     }
     else if (   (desc->_type == G_TYPE_BOOLEAN)
              && (look == AttributeDesc::GRAPHICAL))
@@ -696,7 +696,7 @@ namespace People
       {
         g_object_set (renderer,
                       "activatable", TRUE,
-                      NULL);
+                      nullptr);
         g_signal_connect (renderer,
                           "toggled", G_CALLBACK (on_cell_toggled), this);
         g_object_set_data (G_OBJECT (renderer),
@@ -707,7 +707,7 @@ namespace People
       column = gtk_tree_view_column_new_with_attributes (desc->_user_name,
                                                          renderer,
                                                          "active", id*AttributeDesc::NB_LOOK + look,
-                                                         NULL);
+                                                         nullptr);
     }
     else
     {
@@ -723,7 +723,7 @@ namespace People
       column = gtk_tree_view_column_new_with_attributes (desc->_user_name,
                                                          renderer,
                                                          "text", id*AttributeDesc::NB_LOOK + look,
-                                                         NULL);
+                                                         nullptr);
     }
 
     g_object_set_data (G_OBJECT (column),
@@ -813,7 +813,7 @@ namespace People
         {
           g_object_set (renderer,
                         sensitive_attribute, sensitive_value,
-                        NULL);
+                        nullptr);
         }
       }
 
@@ -1148,7 +1148,7 @@ namespace People
                                     -1.0,
                                     GTK_ANCHOR_W,
                                     "font", font,
-                                    NULL);
+                                    nullptr);
         g_free (font);
 
         {
@@ -1195,9 +1195,9 @@ namespace People
       bar = goo_canvas_rect_new (root_item,
                                  0.0, row * (PRINT_FONT_HEIGHT + PRINT_FONT_HEIGHT/3.0),
                                  15.0, PRINT_FONT_HEIGHT,
-                                 "stroke-pattern", NULL,
+                                 "stroke-pattern", nullptr,
                                  "fill-color", "Grey85",
-                                 NULL);
+                                 nullptr);
     }
 
     for (guint j = 0; layout_list != nullptr; j++)
@@ -1253,13 +1253,13 @@ namespace People
                                          pixbuf,
                                          x,
                                          row * (PRINT_FONT_HEIGHT + PRINT_FONT_HEIGHT/3.0),
-                                         NULL);
+                                         nullptr);
 
             g_object_set (G_OBJECT (item),
                           "width",         width,
                           "height",        height,
                           "scale-to-fit",  TRUE,
-                          NULL);
+                          nullptr);
           }
           else
           {
@@ -1281,7 +1281,7 @@ namespace People
                                         -1.0,
                                         GTK_ANCHOR_NW,
                                         "font", font,
-                                        NULL);
+                                        nullptr);
             g_free (image);
             g_free (font);
           }
@@ -1315,7 +1315,7 @@ namespace People
       {
         g_object_set (G_OBJECT (bar),
                       "width", x,
-                      NULL);
+                      nullptr);
       }
 
       layout_list = g_list_next (layout_list);
@@ -1418,7 +1418,7 @@ namespace People
 
         g_object_get (canvas,
                       "resolution-x", &canvas_dpi,
-                      NULL);
+                      nullptr);
         printer_dpi = gtk_print_context_get_dpi_x (context);
 
         *scale = printer_dpi/canvas_dpi;
@@ -1479,7 +1479,7 @@ namespace People
                              -1.0,
                              GTK_ANCHOR_SE,
                              "fill-color", "black",
-                             "font", BP_FONT "Bold 2px", NULL);
+                             "font", BP_FONT "Bold 2px", nullptr);
         g_free (text);
 
         goo_canvas_render (canvas,

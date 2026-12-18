@@ -188,14 +188,14 @@ namespace Net
 
       if (_partner_list)
       {
-        icon = g_build_filename (Global::_share_dir, "resources", "glade", "images", "network.png", NULL);
+        icon = g_build_filename (Global::_share_dir, "resources", "glade", "images", "network.png", nullptr);
         gtk_image_menu_item_get_image (GTK_IMAGE_MENU_ITEM (_partner_indicator));
         gtk_widget_set_tooltip_markup (_partner_indicator,
                                        tooltip->str);
       }
       else
       {
-        icon = g_build_filename (Global::_share_dir, "resources", "glade", "images", "network-ko.png", NULL);
+        icon = g_build_filename (Global::_share_dir, "resources", "glade", "images", "network-ko.png", nullptr);
         gtk_widget_set_tooltip_text (_partner_indicator, "");
       }
 
@@ -247,13 +247,13 @@ namespace Net
     }
 
     {
-      GError       *error   = NULL;
+      GError       *error   = nullptr;
       GInetAddress *address = g_inet_address_new_from_string ("225.0.0.35");
 
       g_socket_join_multicast_group (socket,
                                      address,
                                      FALSE,
-                                     NULL,
+                                     nullptr,
                                      &error);
       if (error)
       {
@@ -1099,7 +1099,7 @@ namespace Net
     {
       gulong info_length;
 
-      if (GetAdaptersInfo (NULL, &info_length) == ERROR_BUFFER_OVERFLOW)
+      if (GetAdaptersInfo (nullptr, &info_length) == ERROR_BUFFER_OVERFLOW)
       {
         PIP_ADAPTER_INFO pAdapterInfo = (IP_ADAPTER_INFO *) g_malloc (info_length);
 

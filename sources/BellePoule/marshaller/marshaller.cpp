@@ -498,7 +498,7 @@ namespace Marshaller
                                          "column-spacing",      2.0,
                                          "homogeneous-columns", TRUE,
                                          "homogeneous-rows",    TRUE,
-                                         NULL);
+                                         nullptr);
 
       current = g_list_nth (referee_list,
                             NB_TICKET_Y_PER_SHEET*NB_TICKET_X_PER_SHEET*page_nr);
@@ -511,7 +511,7 @@ namespace Marshaller
           GooCanvasItem *ticket_table = goo_canvas_table_new (main_table,
                                                               "x-border-spacing", 1.0,
                                                               "y-border-spacing", 1.0,
-                                                              NULL);
+                                                              nullptr);
           // Border
           {
             item = goo_canvas_rect_new (main_table,
@@ -521,7 +521,7 @@ namespace Marshaller
                                         ticket_h,
                                         "stroke-color", "Grey",
                                         "line-width",   border_w,
-                                        NULL);
+                                        nullptr);
             Canvas::PutInTable (main_table,
                                 item,
                                 r,
@@ -530,7 +530,7 @@ namespace Marshaller
 
           {
             {
-              GooCanvasItem *name_table = goo_canvas_table_new (ticket_table, NULL);
+              GooCanvasItem *name_table = goo_canvas_table_new (ticket_table, nullptr);
 
               // Name
               {
@@ -548,7 +548,7 @@ namespace Marshaller
                               "font",      font,
                               "ellipsize", PANGO_ELLIPSIZE_END,
                               "width",     ticket_w/4.0 - 2.0*border_w,
-                              NULL);
+                              nullptr);
                 g_free (string);
                 g_free (font);
               }
@@ -569,7 +569,7 @@ namespace Marshaller
                               "font", font,
                               "ellipsize", PANGO_ELLIPSIZE_END,
                               "width",     ticket_w/4.0 - 2.0*border_w,
-                              NULL);
+                              nullptr);
                 g_free (string);
                 g_free (font);
               }
@@ -584,7 +584,7 @@ namespace Marshaller
 
             // Food
             {
-              GooCanvasItem *food_table = goo_canvas_table_new (ticket_table, NULL);
+              GooCanvasItem *food_table = goo_canvas_table_new (ticket_table, nullptr);
               gchar         *font   = g_strdup_printf (BP_FONT "%fpx", 1.8*PRINT_FONT_HEIGHT);
               const gchar   *strings[] = {gettext ("Meal"),
                 gettext ("Drink"),
@@ -597,7 +597,7 @@ namespace Marshaller
                             "horz-grid-line-width", 0.3,
                             "stroke-color", "White",
                             "fill-color",   "grey",
-                            NULL);
+                            nullptr);
               for (guint i = 0; strings[i] != nullptr; i++)
               {
                 item = Canvas::PutTextInTable (food_table,
@@ -607,7 +607,7 @@ namespace Marshaller
                 g_object_set (G_OBJECT (item),
                               "font",       font,
                               "fill-color", "Black",
-                              NULL);
+                              nullptr);
                 Canvas::SetTableItemAttribute (item, "x-align", 1.0);
                 Canvas::SetTableItemAttribute (item, "x-fill",   0U);
               }
@@ -648,7 +648,7 @@ namespace Marshaller
                                          "column-spacing",       10.0,
                                          "horz-grid-line-width", 0.2,
                                          "homogeneous-rows",     TRUE,
-                                         NULL);
+                                         nullptr);
 
       {
         gchar *font = g_strdup_printf (BP_FONT "Bold %fpx", 3.0*PRINT_FONT_HEIGHT);
@@ -661,7 +661,7 @@ namespace Marshaller
                                       -1.0,
                                       GTK_ANCHOR_CENTER,
                                       "font", font,
-                                      NULL);
+                                      nullptr);
         g_free (font);
       }
 
@@ -677,7 +677,7 @@ namespace Marshaller
                              -1.0,
                              GTK_ANCHOR_SE,
                              "font", font,
-                             NULL);
+                             nullptr);
         g_free (string);
         g_free (font);
       }
@@ -712,7 +712,7 @@ namespace Marshaller
             Canvas::SetTableItemAttribute (item, "y-align", 0.5);
             g_object_set (G_OBJECT (item),
                           "font", main_font,
-                          NULL);
+                          nullptr);
             g_free (string);
             c++;
           }
@@ -733,7 +733,7 @@ namespace Marshaller
             g_object_set (G_OBJECT (item),
                           "font", main_font,
                           "fill-color", "grey",
-                          NULL);
+                          nullptr);
             c++;
           }
         }

@@ -43,7 +43,7 @@ class Light : public Object
 
     virtual ~Light ();
 
-    void SwitchOn (const gchar *state = NULL);
+    void SwitchOn (const gchar *state = nullptr);
 
     void SwitchOff ();
 

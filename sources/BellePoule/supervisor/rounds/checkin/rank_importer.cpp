@@ -105,7 +105,7 @@ namespace People
                                                       GTK_RESPONSE_CANCEL,
                                                       GTK_STOCK_OPEN,
                                                       GTK_RESPONSE_ACCEPT,
-                                                      NULL);
+                                                      nullptr);
 
     {
       GtkFileFilter *filter = gtk_file_filter_new ();

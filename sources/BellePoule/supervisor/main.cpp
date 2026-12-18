@@ -60,19 +60,19 @@ BellPouleApp::BellPouleApp (int    *argc,
                             char ***argv)
   : Application (Net::Ring::Role::RESOURCE_USER, "BellePoule", argc, argv)
 {
-  Global::_www = g_build_filename (Global::_share_dir, "webserver", "LightTPD", "www", "cotcot", NULL);
+  Global::_www = g_build_filename (Global::_share_dir, "webserver", "LightTPD", "www", "cotcot", nullptr);
 
   if (g_file_test (Global::_www,
                    G_FILE_TEST_IS_DIR) == FALSE)
   {
     g_free (Global::_www);
 
-    Global::_www = g_build_filename (g_get_user_config_dir (), "BellePoule", "www", "cotcot", NULL);
+    Global::_www = g_build_filename (g_get_user_config_dir (), "BellePoule", "www", "cotcot", nullptr);
 
     {
       int         error_code = ZIP_ER_OK;
       struct zip *zip_archive;
-      gchar      *zip_path    = g_build_filename (Global::_share_dir, "resources", "www.zip", NULL);
+      gchar      *zip_path    = g_build_filename (Global::_share_dir, "resources", "www.zip", nullptr);
 
       zip_archive = zip_open (zip_path,
                               ZIP_CHECKCONS,
@@ -132,7 +132,7 @@ BellPouleApp::BellPouleApp (int    *argc,
               else
               {
                 GError *error    = nullptr;
-                gchar  *out_file = g_build_filename (Global::_www, "..", "..", file_stat.name, NULL);
+                gchar  *out_file = g_build_filename (Global::_www, "..", "..", file_stat.name, nullptr);
                 gchar  *dirname  = g_path_get_dirname (out_file);
 
                 g_mkdir_with_parents (dirname,

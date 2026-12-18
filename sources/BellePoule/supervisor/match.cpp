@@ -728,7 +728,7 @@ GooCanvasItem *Match::GetScoreTable (GooCanvasItem *parent,
     gchar         *font = g_strdup_printf (BP_FONT "Bold %fpx", 1.5/2.0*(size));
     GooCanvasItem *score_table = goo_canvas_table_new (parent,
                                                        "column-spacing", size/10.0,
-                                                       NULL);
+                                                       nullptr);
 
     Canvas::NormalyzeDecimalNotation (font);
 
@@ -750,7 +750,7 @@ GooCanvasItem *Match::GetScoreTable (GooCanvasItem *parent,
                     "font", font,
                     "anchor", GTK_ANCHOR_CENTER,
                     "alignment", PANGO_ALIGN_CENTER,
-                    NULL);
+                    nullptr);
 
       goo_rect = goo_canvas_rect_new (score_table,
                                       0.0,
@@ -758,7 +758,7 @@ GooCanvasItem *Match::GetScoreTable (GooCanvasItem *parent,
                                       size,
                                       size,
                                       "line-width", size/10.0,
-                                      NULL);
+                                      nullptr);
       Canvas::PutInTable (score_table,
                           goo_rect,
                           0,

@@ -59,7 +59,7 @@ void ScoreCollector::AddCollectingTrigger (GooCanvasItem *trigger)
 {
   if (trigger)
   {
-    g_object_set (G_OBJECT (trigger), "can-focus", TRUE, NULL);
+    g_object_set (G_OBJECT (trigger), "can-focus", TRUE, nullptr);
 
     g_signal_connect (G_OBJECT (trigger), "button_press_event",
                       G_CALLBACK (on_cell_button_press), _collecting_point);
@@ -136,14 +136,14 @@ void ScoreCollector::Refresh (Match *match)
           g_object_set (score_text,
                         "text", score_image,
                         "fill-color", "black",
-                        NULL);
+                        nullptr);
           if (   (score_image[0] == 0)
               && (_display_match_name))
           {
             g_object_set (score_text,
                           "text", match->GetName (),
                           "fill-color", "GainsBoro",
-                          NULL);
+                          nullptr);
           }
           g_free (score_image);
         }
@@ -159,14 +159,14 @@ void ScoreCollector::Refresh (Match *match)
           g_object_set (score_text,
                         "text", score_image,
                         "fill-color", "black",
-                        NULL);
+                        nullptr);
           if (   (score_image[0] == 0)
               && (_display_match_name))
           {
             g_object_set (score_text,
                           "text", match->GetName (),
                           "fill-color", "GainsBoro",
-                          NULL);
+                          nullptr);
           }
           g_free (score_image);
         }
@@ -189,7 +189,7 @@ void ScoreCollector::Wipe (GooCanvasItem *point)
   {
     g_object_set (score_text,
                   "text",
-                  "", NULL);
+                  "", nullptr);
   }
 }
 
@@ -364,7 +364,7 @@ void ScoreCollector::SetMatchColor (Match *match,
     {
       g_object_set (rect,
                     "fill-color", color_A,
-                    NULL);
+                    nullptr);
     }
 
     rect = (GooCanvasItem *) match->GetPtrData (this, "goo_rect_B");
@@ -372,7 +372,7 @@ void ScoreCollector::SetMatchColor (Match *match,
     {
       g_object_set (rect,
                     "fill-color", color_B,
-                    NULL);
+                    nullptr);
     }
   }
 }
@@ -451,7 +451,7 @@ gboolean ScoreCollector::OnFocusIn (GooCanvasItem *goo_rect)
                                                w,
                                                h,
                                                "anchor", GTK_ANCHOR_CENTER,
-                                               NULL);
+                                               nullptr);
         }
 
         gtk_widget_grab_focus (_gtk_entry);
@@ -503,7 +503,7 @@ gboolean ScoreCollector::OnFocusOut (GtkWidget *widget)
           g_object_set (score_text,
                         "text", match->GetName (),
                         "fill-color", "GainsBoro",
-                        NULL);
+                        nullptr);
         }
       }
       else
@@ -511,7 +511,7 @@ gboolean ScoreCollector::OnFocusOut (GtkWidget *widget)
         g_object_set (score_text,
                       "text", score_image,
                       "fill-color", "black",
-                      NULL);
+                      nullptr);
       }
       g_free (score_image);
     }

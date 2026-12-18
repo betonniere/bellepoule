@@ -375,7 +375,7 @@ namespace Pool
     {
       GList *current = _pair_list;
 
-      for (guint i = 1; current != NULL; i++)
+      for (guint i = 1; current != nullptr; i++)
       {
         Pair  *pair      = (Pair *) current->data;
         guint  a_fitness = pair->GetAFitness ();

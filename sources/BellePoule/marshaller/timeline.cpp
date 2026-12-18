@@ -72,7 +72,7 @@ namespace Marshaller
     g_object_set (G_OBJECT (GetCanvas ()),
                   "bounds-padding",     0.0,
                   "bounds-from-origin", TRUE,
-                  NULL);
+                  nullptr);
 
     g_signal_connect (GetRootItem (), "button_press_event",
                       G_CALLBACK (OnBgButtonPress), this);
@@ -127,10 +127,10 @@ namespace Marshaller
                              0.5,
                              0.3 * _competition_scale,
                              "fill-color",     "black",
-                             "stroke-pattern", NULL,
+                             "stroke-pattern", nullptr,
                              "line-width",     0.0,
                              "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                             NULL);
+                             nullptr);
         goo_canvas_text_new (GetRootItem (),
                              time,
                              x_span * _time_scale,
@@ -141,7 +141,7 @@ namespace Marshaller
                              "font",           BP_FONT "10px",
                              "use-markup",     TRUE,
                              "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                             NULL);
+                             nullptr);
         g_free (time);
       }
       else
@@ -152,10 +152,10 @@ namespace Marshaller
                              0.3,
                              0.05 * _competition_scale,
                              "fill-color",     "black",
-                             "stroke-pattern", NULL,
+                             "stroke-pattern", nullptr,
                              "line-width",     0.0,
                              "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                             NULL);
+                             nullptr);
       }
     }
   }
@@ -173,20 +173,20 @@ namespace Marshaller
                            x * _time_scale,
                            _competition_scale,
                            "fill-color-rgba", 0x0000000F,
-                           "stroke-pattern", NULL,
+                           "stroke-pattern", nullptr,
                            "line-width",     0.0,
                            "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                           NULL);
+                           nullptr);
       goo_canvas_rect_new (GetRootItem (),
                            x * _time_scale,
                            0.0,
                            0.7,
                            _competition_scale,
                            "fill-color-rgba", 0x00000060,
-                           "stroke-pattern", NULL,
+                           "stroke-pattern", nullptr,
                            "line-width",     0.0,
                            "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                           NULL);
+                           nullptr);
       g_date_time_unref (now);
     }
 
@@ -197,9 +197,9 @@ namespace Marshaller
                                          2.0,
                                          _competition_scale,
                                          "fill-color",     "black",
-                                         "stroke-pattern", NULL,
+                                         "stroke-pattern", nullptr,
                                          "line-width",     0.0,
-                                         NULL);
+                                         nullptr);
       g_signal_connect (_goo_cursor, "button_press_event",
                         G_CALLBACK (OnButtonPressCbk), this);
 
@@ -211,7 +211,7 @@ namespace Marshaller
                                               GTK_ANCHOR_W,
                                               "font",       BP_FONT "10px",
                                               "use-markup", TRUE,
-                                              NULL);
+                                              nullptr);
       RefreshCursorTime ();
       g_signal_connect (_goo_cursor_time, "button_press_event",
                         G_CALLBACK (OnButtonPressCbk), this);
@@ -252,10 +252,10 @@ namespace Marshaller
                                    w,
                                    _competition_scale/10.0,
                                    "fill-color",     color,
-                                   "stroke-pattern", NULL,
+                                   "stroke-pattern", nullptr,
                                    "line-width",     1.0,
                                    "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                   NULL);
+                                   nullptr);
             }
             else
             {
@@ -266,10 +266,10 @@ namespace Marshaller
                                    i*_competition_scale/10.0 + line_width/2,
                                    w - line_width,
                                    _competition_scale/10.0 - line_width,
-                                   "fill-pattern",   NULL,
+                                   "fill-pattern",   nullptr,
                                    "line-width",     1.0,
                                    "pointer-events", GOO_CANVAS_EVENTS_NONE,
-                                   NULL);
+                                   nullptr);
             }
 
             current_job = g_list_next (current_job);
@@ -603,7 +603,7 @@ namespace Marshaller
 
     g_object_set (G_OBJECT (_goo_cursor_time),
                   "text", text,
-                  NULL);
+                  nullptr);
 
     g_free (text);
     g_date_time_unref (time);

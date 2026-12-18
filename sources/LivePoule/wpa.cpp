@@ -24,8 +24,8 @@
 Wpa::Wpa ()
   : Object ("Wpa")
 {
-  _network_config = NULL;
-  _cancellable    = NULL;
+  _network_config = nullptr;
+  _cancellable    = nullptr;
 
   OpenSocket ();
 }
@@ -42,7 +42,7 @@ Wpa::~Wpa ()
   if (_socket)
   {
     {
-      GError *error = NULL;
+      GError *error = nullptr;
 
       if (g_socket_close (_socket,
                           &error) == -1)
@@ -67,13 +67,13 @@ Wpa::~Wpa ()
 // --------------------------------------------------------------------------------
 void Wpa::OpenSocket ()
 {
-  GError *error = NULL;
+  GError *error = nullptr;
 
   _socket = g_socket_new (G_SOCKET_FAMILY_UNIX,
                           G_SOCKET_TYPE_DATAGRAM,
                           G_SOCKET_PROTOCOL_DEFAULT,
                           &error);
-  if (_socket == NULL)
+  if (_socket == nullptr)
   {
     g_warning ("%s", error->message);
     g_error_free (error);
@@ -119,7 +119,7 @@ void Wpa::OpenSocket ()
 // --------------------------------------------------------------------------------
 gchar *Wpa::Send (const gchar *request)
 {
-  GError *error = NULL;
+  GError *error = nullptr;
 
   printf (YELLOW "%s " ESC, request);
 
@@ -156,25 +156,25 @@ gchar *Wpa::Send (const gchar *request)
   }
 
   printf ("\n");
-  return NULL;
+  return nullptr;
 }
 
 // --------------------------------------------------------------------------------
 gchar *Wpa::GetNetworkConfig ()
 {
 #ifdef WIRING_PI
-  GError *error  = NULL;
-  gchar  *config = NULL;
+  GError *error  = nullptr;
+  gchar  *config = nullptr;
 
   if (g_file_get_contents ("/media/usb1/bellepoule.wifi",
                            &config,
-                           NULL,
+                           nullptr,
                            &error) == FALSE)
   {
     g_warning ("%s", error->message);
     g_error_free (error);
   }
-  else if (   (_network_config == NULL)
+  else if (   (_network_config == nullptr)
            || (strcmp (_network_config, config) != 0))
   {
     return config;
@@ -185,7 +185,7 @@ gchar *Wpa::GetNetworkConfig ()
     sleep (1);
 #endif
 
-  return NULL;
+  return nullptr;
 }
 
 // --------------------------------------------------------------------------------
@@ -213,7 +213,7 @@ void Wpa::ConfigureNetwork (GSourceFunc  configuration_cbk,
   _configuration_cbk    = configuration_cbk;
   _configuration_client = configuration_client;
 
-  g_thread_new (NULL,
+  g_thread_new (nullptr,
                 (GThreadFunc) ConfigurationThread,
                 this);
 }
@@ -225,7 +225,7 @@ gpointer Wpa::ConfigurationThread (Wpa *wpa)
 
   if (new_config)
   {
-    GError   *error    = NULL;
+    GError   *error    = nullptr;
     GKeyFile *key_file = g_key_file_new ();
 
     if (g_key_file_load_from_file (key_file,
@@ -242,7 +242,7 @@ gpointer Wpa::ConfigurationThread (Wpa *wpa)
 
       keys = g_key_file_get_keys (key_file,
                                   "wpa_supplicant",
-                                  NULL,
+                                  nullptr,
                                   &error);
       if (error)
       {
@@ -279,7 +279,7 @@ gpointer Wpa::ConfigurationThread (Wpa *wpa)
           {
             g_warning ("%s", error->message);
             g_error_free (error);
-            error = NULL;
+            error = nullptr;
           }
           else
           {
@@ -318,5 +318,5 @@ gpointer Wpa::ConfigurationThread (Wpa *wpa)
   g_idle_add (wpa->_configuration_cbk,
               wpa->_configuration_client);
 
-  return NULL;
+  return nullptr;
 }

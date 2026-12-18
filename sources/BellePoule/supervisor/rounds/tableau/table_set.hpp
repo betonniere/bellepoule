@@ -85,7 +85,7 @@ namespace Table
 
       void OnPrint ();
 
-      void OnPrintScoreSheets (Table *table = NULL);
+      void OnPrintScoreSheets (Table *table = nullptr);
 
       GList *GetBookSections (Stage::StageView view);
 

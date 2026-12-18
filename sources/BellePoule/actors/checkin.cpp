@@ -329,7 +329,7 @@ namespace People
                                                       GTK_RESPONSE_CANCEL,
                                                       GTK_STOCK_OPEN,
                                                       GTK_RESPONSE_ACCEPT,
-                                                      NULL);
+                                                      nullptr);
 
     {
       gchar         *name = g_strdup_printf ("%s files", _base_class);
@@ -513,7 +513,7 @@ namespace People
                                 -1,
                                 "UTF-8",
                                 encoding,
-                                NULL,
+                                nullptr,
                                 &bytes_written,
                                 &error);
       g_free (file_content);

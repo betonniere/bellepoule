@@ -137,7 +137,7 @@ void Chapter::DrawFrontPage (GtkPrintOperation *operation,
                            "fill-color", "black",
                            "font",       BP_FONT "Bold 10.0px",
                            "use-markup", TRUE,
-                           NULL);
+                           nullptr);
 
       goo_canvas_render (canvas,
                          gtk_print_context_get_cairo_context (context),

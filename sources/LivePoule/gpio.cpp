@@ -70,23 +70,23 @@ Gpio::~Gpio ()
 // --------------------------------------------------------------------------------
 void Gpio::Init ()
 {
-  _wired_pins[0]._gpio     = NULL;
+  _wired_pins[0]._gpio     = nullptr;
   _wired_pins[0]._callback = OnPin0;
-  _wired_pins[1]._gpio     = NULL;
+  _wired_pins[1]._gpio     = nullptr;
   _wired_pins[1]._callback = OnPin1;
-  _wired_pins[2]._gpio     = NULL;
+  _wired_pins[2]._gpio     = nullptr;
   _wired_pins[2]._callback = OnPin2;
-  _wired_pins[3]._gpio     = NULL;
+  _wired_pins[3]._gpio     = nullptr;
   _wired_pins[3]._callback = OnPin3;
-  _wired_pins[4]._gpio     = NULL;
+  _wired_pins[4]._gpio     = nullptr;
   _wired_pins[4]._callback = OnPin4;
-  _wired_pins[5]._gpio     = NULL;
+  _wired_pins[5]._gpio     = nullptr;
   _wired_pins[5]._callback = OnPin5;
-  _wired_pins[6]._gpio     = NULL;
+  _wired_pins[6]._gpio     = nullptr;
   _wired_pins[6]._callback = OnPin6;
-  _wired_pins[7]._gpio     = NULL;
+  _wired_pins[7]._gpio     = nullptr;
   _wired_pins[7]._callback = OnPin7;
-  _wired_pins[8]._gpio     = NULL;
+  _wired_pins[8]._gpio     = nullptr;
   _wired_pins[8]._callback = OnPin8;
 
 #ifdef WIRING_PI
@@ -112,7 +112,7 @@ void Gpio::Init ()
 void Gpio::GenerateFakeEvent ()
 {
 #if 0
-  g_thread_new (NULL,
+  g_thread_new (nullptr,
                 (GThreadFunc) FakeLoop,
                 this);
 #endif
@@ -149,7 +149,7 @@ void Gpio::OnEvent ()
 void Gpio::SetPinMode (const gchar *mode)
 {
 #ifdef WIRING_PI
-  GError *error           = NULL;
+  GError *error           = nullptr;
   gchar  *standard_output;
   gchar  *standard_error;
   gint    exit_status;
@@ -191,7 +191,7 @@ gpointer Gpio::FakeLoop (Gpio *gpio)
     gpio->OnEvent ();
   }
 
-  return NULL;
+  return nullptr;
 }
 
 // --------------------------------------------------------------------------------
