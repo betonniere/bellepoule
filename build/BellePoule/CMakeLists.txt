@@ -172,7 +172,7 @@ if(UNIX AND NOT APPLE)
           FILES_MATCHING PATTERN "*.glade" PATTERN "*.png" PATTERN "*.gif" PATTERN "*.jpg")
   install(DIRECTORY ${REPO_ROOT}/resources/countries ${REPO_ROOT}/resources/localized_data
           DESTINATION ${RES_DEST} FILE_PERMISSIONS ${FILE_PERMS})
-  install(FILES ${REPO_ROOT}/resources/www.zip DESTINATION ${RES_DEST} PERMISSIONS ${FILE_PERMS})
+  install(DIRECTORY ${REPO_ROOT}/sources/www/live/ DESTINATION share/${PRODUCT}/www FILE_PERMISSIONS ${FILE_PERMS})
   install(DIRECTORY ${REPO_ROOT}/Exemples DESTINATION share/${PRODUCT} FILE_PERMISSIONS ${FILE_PERMS})
 
   # Paquet Debian : `cmake --build <dir> --target deb`
