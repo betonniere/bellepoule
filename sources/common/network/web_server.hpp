@@ -17,6 +17,7 @@
 #pragma once
 
 #include <glib.h>
+#include <microhttpd.h>
 
 #include "util/object.hpp"
 
@@ -38,15 +39,33 @@ namespace Net
       void Stop ();
 
     private:
-      GPid      _child_pid;
-      Listener *_listener;
+      struct MHD_Daemon *_daemon;
+      Listener          *_listener;
 
       ~WebServer () override;
 
-      void Execute (const gchar *cmd);
+      static const gchar *GetMimeType (const gchar *path);
 
-      static void OnChildStatus (GPid       pid,
-                                 gint       status,
-                                 WebServer *server);
+      static gboolean IsSafePath (const gchar *path);
+
+      static void CollectCompetitions (const gchar *root,
+                                       const gchar *relative,
+                                       GString     *json,
+                                       gboolean    *first);
+
+      static int Reply (struct MHD_Connection *connection,
+                        guint                  status,
+                        const gchar           *mime_type,
+                        const gchar           *content,
+                        gsize                  length);
+
+      static int OnRequest (WebServer             *server,
+                            struct MHD_Connection *connection,
+                            const char            *url,
+                            const char            *method,
+                            const char            *version,
+                            const char            *upload_data,
+                            size_t                *upload_data_size,
+                            void                 **context);
   };
 }
