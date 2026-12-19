@@ -838,8 +838,8 @@ msgstr "Fichier"
 msgid "Referees"
 msgstr "Arbitres"
 
-msgid "WIFI"
-msgstr "WIFI"
+msgid "Connection"
+msgstr "Connexion"
 
 msgid "Score sheet scanner"
 msgstr "Scanner de feuilles de match"

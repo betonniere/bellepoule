@@ -17,6 +17,7 @@
 #include "util/global.hpp"
 #include "util/glade.hpp"
 #include "util/wifi_code.hpp"
+#include "network/ring.hpp"
 #include "network/wifi_network.hpp"
 #include "network/greg_uploader.hpp"
 
@@ -50,6 +51,27 @@ namespace Marshaller
 
       RefreshScannerCode (nullptr, this);
     }
+
+    // SmartPoule application URL
+    {
+      gchar     *url      = g_strdup_printf ("https://%s%s/smartpoule/",
+                                             Net::Ring::_broker->GetIpV4Address (),
+                                             Global::_https_port);
+      FlashCode *url_code = new FlashCode (url);
+      GdkPixbuf *pixbuf   = url_code->GetPixbuf ();
+
+      gtk_link_button_set_uri (GTK_LINK_BUTTON (_glade->GetWidget ("smartpoule_linkbutton")),
+                               url);
+      gtk_button_set_label (GTK_BUTTON (_glade->GetWidget ("smartpoule_linkbutton")),
+                            url);
+
+      g_free (url);
+
+      gtk_image_set_from_pixbuf (GTK_IMAGE (_glade->GetWidget ("smartpoule_code_image")),
+                                 pixbuf);
+      g_object_unref (pixbuf);
+      url_code->Release ();
+    }
   }
 
   // --------------------------------------------------------------------------------
@@ -77,7 +99,9 @@ namespace Marshaller
 
       gtk_image_set_from_pixbuf (GTK_IMAGE (smartphones->_glade->GetWidget ("scanner_code_image")),
                                  pixbuf);
-      g_object_ref (pixbuf);
+      gtk_image_set_from_pixbuf (GTK_IMAGE (smartphones->_glade->GetWidget ("wifi_code_image")),
+                                 pixbuf);
+      g_object_unref (pixbuf);
     }
   }
 

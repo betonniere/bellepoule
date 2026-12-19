@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#465418">
+  <title>SmartPoule</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Chrono / scores -->
+    <section id="tab-score" class="tab active">
+      <div id="competition-title" class="band">&nbsp;</div>
+      <div id="fencers" class="band">
+        <div><b id="red-name"></b><small id="red-firstname"></small></div>
+        <div><b id="green-name"></b><small id="green-firstname"></small></div>
+      </div>
+      <div id="lamps" class="band">
+        <button id="red-lamp"   class="lamp red">0</button>
+        <button id="green-lamp" class="lamp green">0</button>
+      </div>
+      <div id="controls">
+        <div class="side">
+          <button id="red-minus"  class="red-text">-1</button>
+          <button id="red-victory" class="red-text">V</button>
+        </div>
+        <div id="chrono">
+          <div id="chrono-time"><span id="min-sec"></span><span id="ms"></span></div>
+          <div id="progress"><div id="progress-bar"></div></div>
+          <div id="duration-panel">
+            <button id="reset1">1 min</button>
+            <button id="reset3">3 min</button>
+          </div>
+        </div>
+        <div class="side">
+          <button id="green-minus"  class="green-text">-1</button>
+          <button id="green-victory" class="green-text">V</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liste des matches -->
+    <section id="tab-bouts" class="tab">
+      <div id="round-header" class="band">
+        <div id="round-competition"></div>
+        <div id="round-title"></div>
+      </div>
+      <ul id="bout-list"></ul>
+      <p id="bout-empty" class="hint">Aucune feuille de match.<br>Scannez le QR code d'une feuille de match papier.</p>
+      <button id="scan-bouts" class="scan-big">Scanner une feuille de match</button>
+      <button id="close-round" class="wide">Fermer la liste</button>
+    </section>
+
+    <!-- Cartons -->
+    <section id="tab-cards" class="tab">
+      <button class="card yellow" data-color="#d9cb2e"></button>
+      <button class="card red"    data-color="#8f1818"></button>
+      <button class="card black"  data-color="#323232"></button>
+    </section>
+
+    <!-- Connexion -->
+    <section id="tab-connection" class="tab">
+      <div id="brokers">
+        <div class="broker" data-broker="BellePoule">
+          <b>BellePoule</b><span class="user">Non connecté</span><span class="state"></span>
+        </div>
+        <div class="broker" data-broker="LivePoule">
+          <b>LivePoule</b><span class="user">Non connecté</span><span class="state"></span>
+        </div>
+      </div>
+      <button id="scan">Scanner un QR code de connexion</button>
+      <p id="status" class="hint"></p>
+    </section>
+    <div id="scanner" hidden>
+      <video id="video" playsinline muted></video>
+      <p id="scan-message" class="hint"></p>
+      <button id="scan-cancel" class="wide">Annuler</button>
+    </div>
+  </main>
+
+  <nav id="tabs">
+    <button data-tab="tab-score"      class="active" aria-label="Chrono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M9.5 2.5h5"/></svg></button>
+    <button data-tab="tab-bouts"      aria-label="Matches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></button>
+    <button data-tab="tab-cards"      aria-label="Cartons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" transform="rotate(8 12 12)"/></svg></button>
+    <button data-tab="tab-connection" aria-label="Connexion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.8a5.6 5.6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg></button>
+  </nav>
+
+  <div id="big-card" hidden></div>
+
+  <script src="jsQR.js"></script>
+  <script src="aes.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

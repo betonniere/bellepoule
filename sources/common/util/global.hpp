@@ -29,6 +29,7 @@ class Global
     static gchar       *_www;
     static gchar       *_www_static;
     static const gchar *_www_port;
+    static const gchar *_https_port;
 
   private:
     Global ();

@@ -5,7 +5,7 @@
 WINPKG_ENV ?= mingw64
 WINPKG = ./winpkg.py --env $(WINPKG_ENV)
 
-PACKAGES = gtk2 curl libmicrohttpd qrencode json-glib libzip libusb gtk-engine-murrine
+PACKAGES = gtk2 curl libmicrohttpd libwebsockets qrencode json-glib libzip libusb gtk-engine-murrine
 
 .PHONY: mingw64 ucrt64 clang64 env
 

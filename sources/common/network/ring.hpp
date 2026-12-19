@@ -79,6 +79,8 @@ namespace Net
 
       void Leave ();
 
+      void Broadcast (Message *message);
+
       void InjectMessage (Message *message,
                           Message *after);
 

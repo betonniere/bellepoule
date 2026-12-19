@@ -87,6 +87,7 @@ Tournament::~Tournament ()
   }
 
   _web_server->Release  ();
+  _referee_server->Release ();
   _publication->Release ();
   Contest::Cleanup ();
 
@@ -115,6 +116,20 @@ void Tournament::Start (gchar *filename)
                           html_url);
 
     g_free (html_url);
+  }
+
+  {
+    GtkWidget *link_button = _glade->GetWidget ("referee_linkbutton");
+    gchar     *referee_url;
+
+    referee_url = g_strdup_printf ("https://%s%s/smartpoule/", Net::Ring::_broker->GetIpV4Address (), Global::_https_port);
+
+    gtk_link_button_set_uri (GTK_LINK_BUTTON (link_button),
+                             referee_url);
+    gtk_button_set_label (GTK_BUTTON (link_button),
+                          referee_url);
+
+    g_free (referee_url);
   }
 
   if (filename)
@@ -161,7 +176,8 @@ void Tournament::Start (gchar *filename)
     gtk_target_list_add_uri_targets (target_list, 100);
   }
 
-  _web_server = new Net::WebServer (this);
+  _web_server     = new Net::WebServer (this);
+  _referee_server = new Net::WebAppServer (this);
 }
 
 // --------------------------------------------------------------------------------
@@ -1242,6 +1258,21 @@ void Tournament::OnVideoReleased ()
 }
 
 // --------------------------------------------------------------------------------
+void Tournament::OnRefereeReleased ()
+{
+  GtkToggleButton *togglebutton = GTK_TOGGLE_BUTTON (_glade->GetWidget ("referee_off"));
+
+  if (gtk_toggle_button_get_active (togglebutton))
+  {
+    _referee_server->Stop ();
+  }
+  else
+  {
+    _referee_server->Start ();
+  }
+}
+
+// --------------------------------------------------------------------------------
 Publication *Tournament::GetPublication ()
 {
   return _publication;
@@ -1251,11 +1282,48 @@ Publication *Tournament::GetPublication ()
 void Tournament::OnWebServerState (gboolean in_progress,
                                    gboolean on)
 {
-  GtkWidget       *hbox        = _glade->GetWidget ("video_toggle_hbox");
-  GtkWidget       *spinner     = _glade->GetWidget ("video_spinner");
-  GtkToggleButton *on_toggle   = GTK_TOGGLE_BUTTON (_glade->GetWidget ("video_on"));
-  GtkToggleButton *off_toggle  = GTK_TOGGLE_BUTTON (_glade->GetWidget ("video_off"));
-  GtkWidget       *link_button = _glade->GetWidget ("linkbutton");
+  UpdateServerState ("video",
+                     "linkbutton",
+                     in_progress,
+                     on);
+}
+
+// --------------------------------------------------------------------------------
+void Tournament::OnWebAppServerState (Net::WebAppServer *server,
+                                      gboolean           in_progress,
+                                      gboolean           on)
+{
+  UpdateServerState ("referee",
+                     "referee_linkbutton",
+                     in_progress,
+                     on);
+}
+
+// --------------------------------------------------------------------------------
+void Tournament::UpdateServerState (const gchar *prefix,
+                                    const gchar *link_button_name,
+                                    gboolean     in_progress,
+                                    gboolean     on)
+{
+  gchar *name;
+
+  name = g_strdup_printf ("%s_toggle_hbox", prefix);
+  GtkWidget *hbox = _glade->GetWidget (name);
+  g_free (name);
+
+  name = g_strdup_printf ("%s_spinner", prefix);
+  GtkWidget *spinner = _glade->GetWidget (name);
+  g_free (name);
+
+  name = g_strdup_printf ("%s_on", prefix);
+  GtkToggleButton *on_toggle = GTK_TOGGLE_BUTTON (_glade->GetWidget (name));
+  g_free (name);
+
+  name = g_strdup_printf ("%s_off", prefix);
+  GtkToggleButton *off_toggle = GTK_TOGGLE_BUTTON (_glade->GetWidget (name));
+  g_free (name);
+
+  GtkWidget *link_button = _glade->GetWidget (link_button_name);
 
   gtk_toggle_button_set_active (on_toggle,   (on == TRUE));
   gtk_toggle_button_set_active (off_toggle,  (on == FALSE));
@@ -1394,6 +1462,15 @@ extern "C" G_MODULE_EXPORT void on_video_released (GtkWidget *widget,
   Tournament *t = dynamic_cast <Tournament *> (owner);
 
   t->OnVideoReleased ();
+}
+
+// --------------------------------------------------------------------------------
+extern "C" G_MODULE_EXPORT void on_referee_released (GtkWidget *widget,
+                                                     Object    *owner)
+{
+  Tournament *t = dynamic_cast <Tournament *> (owner);
+
+  t->OnRefereeReleased ();
 }
 
 // --------------------------------------------------------------------------------

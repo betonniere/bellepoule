@@ -273,7 +273,7 @@ namespace Net
       }
       else
       {
-        path = g_build_filename (Global::_www_static, &url[1], nullptr);
+        path = g_build_filename (Global::_www_static, "live", &url[1], nullptr);
       }
 
       if (g_file_test (path, G_FILE_TEST_IS_REGULAR) && g_file_get_contents (path, &content, &length, nullptr))

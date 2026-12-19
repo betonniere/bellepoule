@@ -28,3 +28,5 @@ const gchar *Global::_www_port   = "";
 #else
 const gchar *Global::_www_port   = ":8080";
 #endif
+
+const gchar *Global::_https_port = ":8443";

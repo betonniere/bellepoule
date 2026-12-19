@@ -20,6 +20,8 @@
 #include "network/partner.hpp"
 #include "network/message.hpp"
 #include "network/ring.hpp"
+#include "network/cryptor.hpp"
+#include "network/webapp_server.hpp"
 
 #include "actors/player_factory.hpp" // !!
 
@@ -751,7 +753,33 @@ void Player::FeedParcel (Net::Message *parcel)
 gboolean Player::SendMessage (Net::Message *message,
                               const gchar  *address)
 {
-  if (address && (address[0] != 0))
+  if (g_strcmp0 (address, "websocket") == 0)
+  {
+    Player::AttributeId pass_attr_id ("password");
+    Attribute           *attr       = GetAttribute (&pass_attr_id);
+    gchar               *passphrase = attr->GetStrValue ();
+    Net::Cryptor        *cryptor    = new Net::Cryptor ();
+    gchar               *iv         = nullptr;
+    gchar               *parcel;
+    gchar               *cypher;
+
+    Net::Ring::_broker->StampSender (message);
+    parcel = message->GetParcel ();
+    cypher = cryptor->Encrypt (parcel,
+                               passphrase,
+                               &iv);
+
+    Net::WebAppServer::PostToReferee (GetRef (),
+                                      iv,
+                                      cypher);
+
+    g_free (cypher);
+    g_free (parcel);
+    g_free (iv);
+    cryptor->Release ();
+    return TRUE;
+  }
+  else if (address && (address[0] != 0))
   {
     Net::MessageUploader *uploader;
 

@@ -3,13 +3,13 @@ Section: misc
 Priority: optional
 Maintainer: betonniere Developers <bellepoule.dev@free.fr>
 XSBC-Original-Maintainer: betonniere <bellepoule.dev@free.fr>
-Build-Depends: debhelper-compat (= 13), cmake, gtk-doc-tools, autoconf, automake, libtool, pkgconfig | pkg-config, libgtk2.0-dev, libxml2-dev, libcurl4-openssl-dev|libcurl3-dev, libmicrohttpd-dev, __GOOCANVAS_BUILD_DEP__ libqrencode-dev, libssl-dev, libjson-glib-dev, libzip-dev, libusb-1.0-0-dev
+Build-Depends: debhelper-compat (= 13), cmake, gtk-doc-tools, autoconf, automake, libtool, pkgconfig | pkg-config, libgtk2.0-dev, libxml2-dev, libcurl4-openssl-dev|libcurl3-dev, libmicrohttpd-dev, libwebsockets-dev, __GOOCANVAS_BUILD_DEP__ libqrencode-dev, libssl-dev, libjson-glib-dev, libzip-dev, libusb-1.0-0-dev
 Standards-Version: 4.5.0
 Homepage: http://betton.escrime.free.fr/index.php/bellepoule
 
 Package: __PRODUCT__
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk2.0-0, libxml2, libcurl4|libcurl3, libmicrohttpd12|libmicrohttpd10|libmicrohttpd5, __GOOCANVAS_DEP__ libqrencode4|libqrencode3, libssl3|libssl1.1|libssl1.0.0, libjson-glib-1.0-0, gamin, libzip5|libzip4, libusb-1.0-0, php, ${dist:Depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk2.0-0, libxml2, libcurl4|libcurl3, libmicrohttpd12|libmicrohttpd10|libmicrohttpd5, libwebsockets19|libwebsockets16|libwebsockets, __GOOCANVAS_DEP__ libqrencode4|libqrencode3, libssl3|libssl1.1|libssl1.0.0, libjson-glib-1.0-0, gamin, libzip5|libzip4, libusb-1.0-0, php, ${dist:Depends}
 Replaces: bellepoulebeta
 Description: Fencing tournament management
  This software can help you efficiently in the management of your tournaments.

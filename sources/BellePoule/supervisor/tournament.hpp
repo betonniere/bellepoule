@@ -19,6 +19,7 @@
 #include "util/module.hpp"
 #include "network/ring.hpp"
 #include "network/web_server.hpp"
+#include "network/webapp_server.hpp"
 #include "network/usb_broker.hpp"
 
 class Contest;
@@ -28,7 +29,8 @@ class Player;
 
 class Tournament : public Module,
                    public Net::Ring::Listener,
-                   public Net::WebServer::Listener
+                   public Net::WebServer::Listener,
+                   public Net::WebAppServer::Listener
 {
   public:
     Tournament ();
@@ -68,6 +70,8 @@ class Tournament : public Module,
 
     void OnVideoReleased ();
 
+    void OnRefereeReleased ();
+
     void OpenUriContest (const gchar *uri);
 
     void OnShowAccessCode (gboolean with_steps);
@@ -89,6 +93,7 @@ class Tournament : public Module,
 
     GList          *_contest_list;
     Net::WebServer *_web_server;
+    Net::WebAppServer *_referee_server;
     Publication    *_publication;
     GList          *_advertisers;
 
@@ -108,6 +113,15 @@ class Tournament : public Module,
 
     void OnWebServerState (gboolean in_progress,
                            gboolean on) override;
+
+    void OnWebAppServerState (Net::WebAppServer *server,
+                              gboolean           in_progress,
+                              gboolean           on) override;
+
+    void UpdateServerState (const gchar *prefix,
+                            const gchar *link_button_name,
+                            gboolean     in_progress,
+                            gboolean     on);
 
     GtkFileFilter *GetFileFilter (const gchar *name,
                                   ...);
