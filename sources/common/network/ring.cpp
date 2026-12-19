@@ -381,6 +381,12 @@ namespace Net
   }
 
   // --------------------------------------------------------------------------------
+  void Ring::Broadcast (Message *message)
+  {
+    Multicast (message);
+  }
+
+  // --------------------------------------------------------------------------------
   void Ring::Multicast (Message *message)
   {
     GError *error = nullptr;
@@ -528,11 +534,14 @@ namespace Net
             cryptor->Release ();
           }
 
-          hidden_message = new Message ((const guint8*) hidden_text);
-          ring->_listener->OnMessage (hidden_message);
+          if (hidden_text)
+          {
+            hidden_message = new Message ((const guint8*) hidden_text);
+            ring->_listener->OnMessage (hidden_message);
 
-          hidden_message->Release ();
-          g_free (hidden_text);
+            hidden_message->Release ();
+            g_free (hidden_text);
+          }
         }
 
         message->Release ();

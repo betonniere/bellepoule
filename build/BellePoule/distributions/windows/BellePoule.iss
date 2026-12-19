@@ -125,7 +125,7 @@ Source: "..\..\..\..\resources\translations\zh_CN\*"; DestDir: "{app}\share\{#PR
 #ifdef MINGW
 ;WebServer
 [Files]
-Source: "..\..\..\..\sources\www\live\*"; DestDir: "{app}\share\{#PRODUCT}\www"; Flags: ignoreversion recursesubdirs
+Source: "..\..\..\..\sources\www\*"; DestDir: "{app}\share\{#PRODUCT}\www"; Flags: ignoreversion recursesubdirs
 
 Source: "{#MINGW}\share\locale\ar\LC_MESSAGES\glib20.mo";           DestDir: "{app}\share\locale\ar\LC_MESSAGES"; Flags: ignoreversion
 Source: "{#MINGW}\share\locale\ar\LC_MESSAGES\gtk20.mo";            DestDir: "{app}\share\locale\ar\LC_MESSAGES"; Flags: ignoreversion

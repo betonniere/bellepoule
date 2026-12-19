@@ -64,7 +64,7 @@ BellPouleApp::BellPouleApp (int    *argc,
                    G_FILE_TEST_IS_DIR) == FALSE)
   {
     g_free (Global::_www_static);
-    Global::_www_static = g_build_filename (Global::_share_dir, "sources", "www", "live", nullptr);
+    Global::_www_static = g_build_filename (Global::_share_dir, "sources", "www", nullptr);
   }
 
   Global::_www = g_build_filename (g_get_user_config_dir (), "BellePoule", "www", "cotcot", nullptr);

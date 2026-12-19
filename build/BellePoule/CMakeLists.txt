@@ -34,7 +34,7 @@ set(PRODUCT bellepoule CACHE STRING "Nom du produit")
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(DEPS REQUIRED IMPORTED_TARGET
   gtk+-2.0 glib-2.0 gthread-2.0 gmodule-2.0 libxml-2.0 goocanvas
-  libcurl libmicrohttpd libqrencode json-glib-1.0 libzip libusb-1.0)
+  libcurl libmicrohttpd libwebsockets libqrencode json-glib-1.0 libzip libusb-1.0)
 
 # -- Options communes -------------------------------------------------
 add_library(bp_options INTERFACE)
@@ -172,7 +172,7 @@ if(UNIX AND NOT APPLE)
           FILES_MATCHING PATTERN "*.glade" PATTERN "*.png" PATTERN "*.gif" PATTERN "*.jpg")
   install(DIRECTORY ${REPO_ROOT}/resources/countries ${REPO_ROOT}/resources/localized_data
           DESTINATION ${RES_DEST} FILE_PERMISSIONS ${FILE_PERMS})
-  install(DIRECTORY ${REPO_ROOT}/sources/www/live/ DESTINATION share/${PRODUCT}/www FILE_PERMISSIONS ${FILE_PERMS})
+  install(DIRECTORY ${REPO_ROOT}/sources/www/ DESTINATION share/${PRODUCT}/www FILE_PERMISSIONS ${FILE_PERMS})
   install(DIRECTORY ${REPO_ROOT}/Exemples DESTINATION share/${PRODUCT} FILE_PERMISSIONS ${FILE_PERMS})
 
   # Paquet Debian : `cmake --build <dir> --target deb`

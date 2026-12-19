@@ -822,7 +822,7 @@ msgstr ""
 msgid "Referees"
 msgstr ""
 
-msgid "WIFI"
+msgid "Connection"
 msgstr ""
 
 msgid "Score sheet scanner"
