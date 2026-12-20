@@ -424,19 +424,13 @@ namespace Table
     {
       return TRUE;
     }
-    else if (_fenced_places->_value == ALL_PLACES)
+    else if (table_set->GetFirstPlace () <= 3)
+    {
+      return (_fenced_places->_value & THIRD_PLACES) == THIRD_PLACES;
+    }
+    else if ((_fenced_places->_value & OTHER_PLACES) == OTHER_PLACES)
     {
       return TRUE;
-    }
-    else if (_fenced_places->_value == THIRD_PLACES)
-    {
-      if (table_set->GetFirstPlace () <= 3)
-      {
-        return TRUE;
-      }
-    }
-    else if (_fenced_places->_value == QUOTA)
-    {
     }
     return FALSE;
   }
@@ -1053,21 +1047,10 @@ namespace Table
   {
     Stage::FillInConfig ();
 
-    if (_fenced_places->_value == ALL_PLACES)
-    {
-      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("all_places_radiobutton")),
-                                    TRUE);
-    }
-    else if (_fenced_places->_value == THIRD_PLACES)
-    {
-      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("third_place_radiobutton")),
-                                    TRUE);
-    }
-    else
-    {
-      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("no_radiobutton")),
-                                    TRUE);
-    }
+    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("all_places_checkbutton")),
+                                  (_fenced_places->_value & OTHER_PLACES) == OTHER_PLACES);
+    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("third_place_checkbutton")),
+                                  (_fenced_places->_value & THIRD_PLACES) == THIRD_PLACES);
   }
 
   // --------------------------------------------------------------------------------
@@ -1075,17 +1058,16 @@ namespace Table
   {
     Stage::ApplyConfig ();
 
-    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("all_places_radiobutton"))))
+    _fenced_places->_value = NONE;
+
+    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("all_places_checkbutton"))))
     {
-      _fenced_places->_value = ALL_PLACES;
+      _fenced_places->_value |= OTHER_PLACES;
     }
-    else if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("third_place_radiobutton"))))
+
+    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("third_place_checkbutton"))))
     {
-      _fenced_places->_value = THIRD_PLACES;
-    }
-    else
-    {
-      _fenced_places->_value = NONE;
+      _fenced_places->_value |= THIRD_PLACES;
     }
 
     OnAttrListUpdated ();
@@ -1383,30 +1365,16 @@ namespace Table
                                gint               page_nr)
   {
     {
-      gchar *text;
-
-      if (_fenced_places->_value == ALL_PLACES)
-      {
-        text = g_strdup_printf ("%s",
-                                gettext ("All places fenced"));
-      }
-      else if (_fenced_places->_value == THIRD_PLACES)
-      {
-        text = g_strdup_printf ("%s",
-                                gettext ("Fence off for third place"));
-      }
-      else
-      {
-        text = g_strdup_printf ("%s",
-                                gettext ("No fence off for third place"));
-      }
-
-
       DrawConfigLine (operation,
                       context,
-                      text);
+                      gettext (((_fenced_places->_value & THIRD_PLACES) == THIRD_PLACES) ? "Fence off for third place" : "No fence off for third place"));
 
-      g_free (text);
+      if ((_fenced_places->_value & OTHER_PLACES) == OTHER_PLACES)
+      {
+        DrawConfigLine (operation,
+                        context,
+                        gettext ("All places fenced"));
+      }
     }
 
     {

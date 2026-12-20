@@ -68,6 +68,7 @@ namespace Table
       static const guint QUOTA        = 1;
       static const guint THIRD_PLACES = 3;
       static const guint ALL_PLACES   = 99;
+      static const guint OTHER_PLACES = ALL_PLACES & ~THIRD_PLACES;
 
       GtkTreeStore       *_table_set_treestore;
       GtkTreeModelFilter *_table_set_filter;
