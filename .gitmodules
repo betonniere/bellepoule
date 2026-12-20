@@ -1,3 +1,6 @@
 [submodule "build/BellePoule/open_sources/goocanvas"]
 	path = build/OpenSources/goocanvas
 	url = git@github.com:betonniere/goocanvas.git
+[submodule "build/OpenSources/glade"]
+	path = build/OpenSources/glade
+	url = git@github.com:betonniere/glade.git
