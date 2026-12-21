@@ -217,6 +217,7 @@ if(WIN32 AND CMAKE_BUILD_TYPE STREQUAL "Release")
             ${WIN_DIR}/exe
     COMMAND sh -c "[ -f cacert.pem ] || curl --location --fail --output cacert.pem https://curl.se/ca/cacert.pem"
     COMMAND sh -c "cd msys2 && ./winpkg.py ${WINPKG_CMDLINE}"
+    COMMAND ${SRC_ROOT}/LivePoule/package.sh
     COMMAND ${CMAKE_COMMAND} -E env WINEPREFIX=${WINE_PREFIX} WINEDEBUG=-all
             wine "${ISCC}" /DMINGW_ENV=${WINPKG_ENV} BellePoule.iss
     WORKING_DIRECTORY ${WIN_DIR}

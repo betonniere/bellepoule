@@ -44,7 +44,8 @@ file(MAKE_DIRECTORY ${TREE}/sources ${TREE}/libs/goocanvas)
 # Projet CMake et sources
 file(COPY ${DEBIAN_DIR}/../../CMakeLists.txt DESTINATION ${TREE})
 file(COPY ${DEBIAN_DIR} DESTINATION ${TREE})
-file(COPY ${REPO_ROOT}/sources/BellePoule ${REPO_ROOT}/sources/common DESTINATION ${TREE}/sources)
+file(COPY ${DEBIAN_DIR} DESTINATION ${TREE}/distributions)
+file(COPY ${REPO_ROOT}/sources/BellePoule ${REPO_ROOT}/sources/common ${REPO_ROOT}/sources/www DESTINATION ${TREE}/sources)
 file(COPY ${REPO_ROOT}/resources ${REPO_ROOT}/Exemples DESTINATION ${TREE})
 file(REMOVE ${TREE}/debian/stage.cmake)
 

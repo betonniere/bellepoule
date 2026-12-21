@@ -8,15 +8,18 @@ PRODUCT       = bellepoule
 FTP_FOLDER    = stable
 WIN_INSTALLER = distributions/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe
 
-.PHONY: help linux windows publish_windows clean all
+.SILENT:
+.PHONY: help linux windows package-windows publish-windows livepoule-tag clean all
 
 all: linux
 
 help:
-	@echo "make debug            Build Linux Debug (debug/linux)"
+	@echo "make linux            Build Linux Debug (distributions/debug/linux)"
+	@echo "make windows          Binaires Windows"
+	@echo "make package-windows  Installeur windows (distributions/windows/Output)"
+	@echo "make publish-windows  Build puis publication de l'installeur Windows"
+	@echo "make livepoule-tag    Propose une version de LivePoule, fixe __version__, committe et pose le tag livepoule-vX.Y.Z"
 	@echo "make clean            Supprime les répertoires de build (debug, release)"
-	@echo "make windows          Installeur Windows (distributions/windows/Output)"
-	@echo "make publish_windows  Build puis publication de l'installeur Windows"
 
 linux:
 	cmake --preset linux
@@ -29,8 +32,11 @@ windows:
 windows-package: windows
 	cmake --build --preset windows-package
 
+publish-windows: windows
+	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(WIN_INSTALLER); quit"
+
+livepoule-tag:
+	../../sources/LivePoule/tag.py
+
 clean:
 	rm -rf debug release
-
-publish_windows: windows
-	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(WIN_INSTALLER); quit"

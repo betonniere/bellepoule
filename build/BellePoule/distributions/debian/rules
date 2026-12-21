@@ -23,6 +23,9 @@ override_dh_auto_configure:
 	PKG_CONFIG_PATH=$(CURDIR)/build_deps/lib/pkgconfig:$(PKG_CONFIG_PATH) \
 	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DPRODUCT=__PRODUCT__
 
+override_dh_auto_test:
+	# la cible de tests est EXCLUDE_FROM_ALL et lit ses données dans le dépôt
+
 override_dh_auto_clean:
 	dh_auto_clean
 	rm -rf $(CURDIR)/build_deps

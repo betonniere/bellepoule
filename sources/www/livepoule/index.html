@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LivePoule</title>
+<style>
+  body { font-family: sans-serif; max-width: 46em; margin: 2em auto; padding: 0 1em; color: #222; }
+  h1 { margin-bottom: 0; }
+  pre { background: #eee; padding: .8em; overflow-x: auto; user-select: all; }
+  .hint { color: #666; }
+</style>
+</head>
+<body>
+<h1>LivePoule</h1>
+<p>Afficheur de match (scores, chrono, tireurs) pour une machine de piste.
+SmartPoule s'y connecte en flashant le QR code affiché par l'application.</p>
+
+<h2>Linux / Raspberry Pi OS</h2>
+<pre id="linux"></pre>
+
+<h2>Windows</h2>
+<p><a href="LivePoule.exe">Télécharger LivePoule.exe</a>, puis le lancer par double-clic
+(rien d'autre à installer).</p>
+<p class="hint">Si Windows affiche « Windows a protégé votre ordinateur » :
+<em>Informations complémentaires</em> puis <em>Exécuter quand même</em>.</p>
+
+<h2>Utilisation</h2>
+<p class="hint">Entrée : QR code · + / - : numéro de piste · F11 : plein écran.
+Ports TCP 35830 à 35839 à ouvrir dans le pare-feu.</p>
+
+<h2>Manuel</h2>
+<p><a id="wheel" href="#">Télécharger le paquet</a>, puis <code>pipx install &lt;fichier&gt;.whl</code>
+(nécessite <code>python3-tk</code> sous Linux).</p>
+
+<script>
+  const host = location.host;
+  document.getElementById('linux').textContent =
+    `curl -ksS https://${host}/livepoule/install.sh | sh -s ${host}`;
+
+  fetch('wheel.txt').then(r => r.text()).then(name => {
+    document.getElementById('wheel').href = name.trim();
+  });
+</script>
+</body>
+</html>

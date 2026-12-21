@@ -13,9 +13,16 @@ export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    build-essential cmake devscripts equivs fakeroot git ca-certificates lsb-release
+    build-essential cmake devscripts equivs fakeroot git ca-certificates lsb-release \
+    python3 python3-pip python3-venv curl
 
 git config --global --add safe.directory '*'
+
+# wheel and LivePoule.exe (not versioned) come from the latest livepoule-v* tag
+VENV=$(mktemp -d)
+python3 -m venv "$VENV"
+"$VENV/bin/pip" install --quiet build setuptools wheel
+PYTHON="$VENV/bin/python" "$REPO/sources/LivePoule/package.sh"
 
 # the staging step expects a git checkout of goocanvas on its BellePoule branch
 GOOCANVAS=$REPO/build/OpenSources/goocanvas
