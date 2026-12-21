@@ -132,6 +132,20 @@ void Tournament::Start (gchar *filename)
     g_free (referee_url);
   }
 
+  {
+    GtkWidget *link_button = _glade->GetWidget ("livepoule_linkbutton");
+    gchar     *livepoule_url;
+
+    livepoule_url = g_strdup_printf ("https://%s%s/livepoule/", Net::Ring::_broker->GetIpV4Address (), Global::_https_port);
+
+    gtk_link_button_set_uri (GTK_LINK_BUTTON (link_button),
+                             livepoule_url);
+    gtk_button_set_label (GTK_BUTTON (link_button),
+                          livepoule_url);
+
+    g_free (livepoule_url);
+  }
+
   if (filename)
   {
     gchar *utf8_name = g_locale_to_utf8 (filename,
@@ -1297,6 +1311,9 @@ void Tournament::OnWebAppServerState (Net::WebAppServer *server,
                      "referee_linkbutton",
                      in_progress,
                      on);
+
+  gtk_widget_set_sensitive (_glade->GetWidget ("livepoule_linkbutton"),
+                            (on == TRUE));
 }
 
 // --------------------------------------------------------------------------------

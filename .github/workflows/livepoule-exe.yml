@@ -1,0 +1,61 @@
+name: LivePoule.exe
+
+# Un tag livepoule-v* compile l'exe et le publie dans la Release du même nom.
+# workflow_dispatch compile seulement (artefact), pour tester.
+on:
+  push:
+    tags: ['livepoule-v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build LivePoule.exe
+        shell: cmd
+        env:
+          PYTHON: python
+        run: sources\LivePoule\build_exe.bat
+
+      - name: Show Python used
+        shell: bash
+        run: |
+          python -VV
+          python -m pip list 2>/dev/null | grep -i -E "cryptography|pyinstaller"
+
+      - name: List DLLs and cryptography in the exe
+        shell: bash
+        run: python -m PyInstaller.utils.cliutils.archive_viewer -l -b sources/www/livepoule/LivePoule.exe | grep -i -E "python3|vcruntime|msvcp|_rust|\.dll" | head -50
+
+      - name: Smoke test (the exe must still run after 8 s)
+        shell: pwsh
+        run: |
+          $p = Start-Process sources/www/livepoule/LivePoule.exe -PassThru
+          Start-Sleep -Seconds 8
+          if ($p.HasExited) { throw "LivePoule.exe a quitté avec le code $($p.ExitCode)" }
+          Stop-Process -Id $p.Id
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LivePoule.exe
+          path: sources/www/livepoule/LivePoule.exe
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/livepoule-v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 \
+            || gh release create "$TAG" --title "$TAG" --notes "LivePoule.exe"
+          gh release upload "$TAG" sources/www/livepoule/LivePoule.exe --clobber

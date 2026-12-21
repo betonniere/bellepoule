@@ -23,7 +23,9 @@ Elle est hébergée et servie par BellePoule avec le serveur web existant.
 - Un navigateur ne peut ni écouter un port ni émettre en UDP : la page ouvre un WebSocket sécurisé
   (`wss://<hôte>/ws`, sous-protocole `smartpoule`) vers BellePoule (`sources/common/network/webapp_server.cpp`,
   libwebsockets, TLS). Les messages restent chiffrés en AES avec la clé du QR code et sont poussés en direct.
-- Contenu mixte : depuis la page HTTPS, l'envoi direct vers LivePoule (HTTP) est bloqué par le navigateur.
+- Contenu mixte : depuis la page HTTPS, l'envoi direct vers LivePoule n'est possible qu'en HTTPS (LivePoule sert en HTTPS avec un certificat auto-signé) ;
+  après le scan du QR code de la piste, toucher « Autoriser » (onglet 🔑) : l'adresse de la piste s'ouvre dans un nouvel onglet pour accepter le certificat une fois,
+  puis revenir dans SmartPoule, qui relance la connexion tout seul (un navigateur n'offre aucun autre moyen d'accepter un certificat).
 - Le Wi-Fi n'est pas configuré automatiquement : le QR code réseau affiche le SSID et le mot de passe.
 - L'appairage « Officer » et les QR codes « Administrator » ne sont pas portés.
 

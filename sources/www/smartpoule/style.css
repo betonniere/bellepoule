@@ -103,6 +103,7 @@ button
 .broker b {width: 7em;}
 .broker .user {flex: 1; color: #aaa;}
 .broker.ok .user {color: #fff;}
+.broker .authorize {color: #fff; background: #36a; padding: 6px 10px; border-radius: 6px; text-decoration: none;}
 .broker .state::before {content: '●'; color: #666;}
 .broker.ok .state::before {color: #4c4;}
 .broker.error .state::before {color: #c44;}

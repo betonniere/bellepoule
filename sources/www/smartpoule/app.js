@@ -152,6 +152,40 @@
 
     row.classList.toggle ('error', !ok);
     row.classList.toggle ('ok', ok);
+    showAuthorizeLink (name);
+  }
+
+  // --------------------------------------------------------
+  // Un LivePoule en HTTPS auto-signé n'est joignable qu'après avoir accepté son certificat
+  // dans le navigateur (impossible depuis la page : il faut naviguer vers son adresse).
+  function showAuthorizeLink (name)
+  {
+    const row    = document.querySelector (`.broker[data-broker="${name}"]`);
+    const link   = row.querySelector ('.authorize');
+    const broker = state.brokers[name];
+
+    if (link)
+    {
+      const needed = broker && broker.url.startsWith ('https:') && !row.classList.contains ('ok');
+
+      link.hidden = !needed;
+      if (needed)
+      {
+        link.href = broker.url;
+      }
+    }
+  }
+
+  // --------------------------------------------------------
+  // Au retour de l'onglet d'autorisation, relance la connexion à LivePoule
+  function retryLivePoule ()
+  {
+    const row = document.querySelector ('.broker[data-broker="LivePoule"]');
+
+    if (state.brokers.LivePoule && row.classList.contains ('error'))
+    {
+      send ('LivePoule', new Message ('SmartPoule::RefereeHandshake'));
+    }
   }
 
   // --------------------------------------------------------
@@ -270,7 +304,10 @@
       {
         console.warn ('SmartPoule: envoi impossible', e);
         setBrokerStatus (name, false);
-        setStatus (`Erreur de transmission vers ${name}`);
+        setStatus (`Erreur de transmission vers ${name}`
+                   + ((name === 'LivePoule' && broker.url.startsWith ('https:'))
+                      ? '\nTouchez « Autoriser » pour accepter le certificat de LivePoule, puis revenez ici.'
+                      : ''));
         return false;
       }
     });
@@ -709,6 +746,7 @@
       const row    = document.querySelector (`.broker[data-broker="${name}"]`);
 
       row.querySelector ('.user').textContent = broker ? `${broker.name}` : 'Non connecté';
+      showAuthorizeLink (name);
     }
   }
 
@@ -761,7 +799,9 @@
       // BellePoule héberge cette page : son adresse (éventuellement en .local) est celle de la page,
       // plus fiable que l'adresse IP encodée dans le QR code.
       const served = location.protocol.startsWith ('http') && (broker_name === 'BellePoule');
-      const url    = served ? location.origin : `http://${host}:${port}`;
+      // Une page HTTPS ne peut joindre qu'un LivePoule en HTTPS (contenu mixte)
+      const scheme = (location.protocol === 'https:') ? 'https' : 'http';
+      const url    = served ? location.origin : `${scheme}://${host}:${port}`;
 
       if (name === 'Administrator')
       {
@@ -937,7 +977,7 @@
       }
     });
 
-    document.addEventListener ('visibilitychange', () => { if (!document.hidden) { refreshRound (); } });
+    document.addEventListener ('visibilitychange', () => { if (!document.hidden) { refreshRound (); retryLivePoule (); } });
     document.addEventListener ('visibilitychange', keepAwake);
     keepAwake ();
 

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "livepoule"
+version = "1.0.0"
+description = "Afficheur de match BellePoule (LivePoule) connecté à SmartPoule par QR code"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.8"
+dependencies = [
+    "qrcode>=7",
+    "cryptography>=3.4",
+]
+
+[project.scripts]
+livepoule = "livepoule_tk:main"
+
+[tool.setuptools]
+py-modules = ["livepoule_core", "livepoule_tk"]

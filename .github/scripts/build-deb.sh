@@ -13,9 +13,30 @@ export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    build-essential cmake devscripts equivs fakeroot git ca-certificates lsb-release
+    build-essential cmake devscripts equivs fakeroot git ca-certificates lsb-release \
+    python3 python3-pip python3-venv curl
 
 git config --global --add safe.directory '*'
+
+# LivePoule.exe (not versioned) comes from the Release of the livepoule-v* tag set on
+# this commit, else of the latest livepoule-v* tag, unless already in place (local builds).
+EXE=$REPO/sources/www/livepoule/LivePoule.exe
+if [ ! -f "$EXE" ]; then
+    TAG=$(git -C "$REPO" tag --points-at HEAD 'livepoule-v*' | sort -V | tail -n 1)
+    [ -n "$TAG" ] || TAG=$(git -C "$REPO" tag --list 'livepoule-v*' | sort -V | tail -n 1)
+    if [ -z "$TAG" ]; then
+        echo "Aucun tag livepoule-v* : en créer un et attendre la Release du workflow livepoule-exe" >&2
+        exit 1
+    fi
+    echo "LivePoule.exe : Release $TAG"
+    curl -fsSL -o "$EXE" "https://github.com/${GITHUB_REPOSITORY:?}/releases/download/$TAG/LivePoule.exe"
+fi
+
+# the wheel served by BellePoule (www/livepoule) is not versioned
+VENV=$(mktemp -d)
+python3 -m venv "$VENV"
+"$VENV/bin/pip" install --quiet build setuptools wheel
+make -C "$REPO/sources/LivePoule" PYTHON="$VENV/bin/python"
 
 # the staging step expects a git checkout of goocanvas on its BellePoule branch
 GOOCANVAS=$REPO/build/OpenSources/goocanvas
