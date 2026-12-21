@@ -855,7 +855,7 @@ extern "C" G_MODULE_EXPORT void on_user_manual_activate (GtkWidget *w,
 extern "C" G_MODULE_EXPORT void on_release_notes_activate (GtkWidget *w,
                                                            Object    *owner)
 {
-  Object::ShowUri ("https://git.launchpad.net/bellepoule/log/?h=" VERSION ".0/master");
+  Object::ShowUri ("https://github.com/betonniere/bellepoule/commits/" VERSION ".0/master/");
 }
 
 // --------------------------------------------------------------------------------
