@@ -114,7 +114,7 @@ FieTime::~FieTime ()
 
   if (_g_date_time)
   {
-    g_date_time_ref (_g_date_time);
+    g_date_time_unref (_g_date_time);
   }
 }
 

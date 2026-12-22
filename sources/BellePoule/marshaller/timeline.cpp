@@ -119,8 +119,6 @@ namespace Marshaller
         guint  hh   = (origin_hh + (mark*15 + first_mark)/60) % 24;
         gchar *time = g_strdup_printf ("<span background=\"white\">%02d:00</span>", hh);
 
-        time = g_strdup_printf ("<span background=\"white\">%02d:00</span>", hh);
-
         goo_canvas_rect_new (GetRootItem (),
                              x_span * _time_scale,
                              0.7 * _competition_scale,
