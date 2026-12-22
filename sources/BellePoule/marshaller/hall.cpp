@@ -1413,6 +1413,7 @@ namespace Marshaller
           Slot            *slot_a        = (Slot *) swap_list->data;
           EnlistedReferee *referee_a     = (EnlistedReferee *) slot_a->GetRefereeList ()->data;
           Slot            *before_slot_a = referee_a->GetSlotJustBefore (slot_a);
+          Slot            *emptied_slot  = nullptr;
 
           if (before_slot_a)
           {
@@ -1426,7 +1427,8 @@ namespace Marshaller
               if (free_slot)
               {
                 slot_a->Swap (free_slot);
-                slot_a->Release ();
+                free_slot->Release ();
+                emptied_slot = slot_a;
               }
               else
               {
@@ -1440,7 +1442,6 @@ namespace Marshaller
                   {
                     slot_a->Swap (slot_b);
 
-                    slot_a = nullptr;
                     swap_list = g_list_remove (swap_list,
                                                slot_b);
                     swappable_list = g_list_remove (swappable_list,
@@ -1454,6 +1455,13 @@ namespace Marshaller
 
           swap_list = g_list_remove (swap_list,
                                      slot_a);
+          swappable_list = g_list_remove (swappable_list,
+                                          slot_a);
+
+          if (emptied_slot)
+          {
+            emptied_slot->Release ();
+          }
         }
         g_list_free (swappable_list);
       }
