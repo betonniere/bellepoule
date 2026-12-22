@@ -562,6 +562,8 @@ namespace People
                                          column);
           }
         }
+
+        g_list_free (column_list);
       }
 
       if (_filter)
