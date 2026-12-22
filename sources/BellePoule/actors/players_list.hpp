@@ -48,6 +48,8 @@ namespace People
 
       void OnAttrListUpdated () override;
 
+      void Redraw ();
+
       void Update (Player *player);
 
       Player *GetPlayerFromRef (guint ref);

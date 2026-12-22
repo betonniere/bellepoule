@@ -312,7 +312,7 @@ namespace Marshaller
 
     g_date_time_unref (cursor);
 
-    list->OnAttrListUpdated ();
+    list->Redraw ();
   }
 
   // --------------------------------------------------------------------------------
