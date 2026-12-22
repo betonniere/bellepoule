@@ -1,5 +1,3 @@
-# Raccourcis pour la chaîne CMake (voir CMakeLists.txt et CMakePresets.json)
-
 VERSION_FILE  = ../../sources/BellePoule/application/version.h
 VERSION_MAJOR = $(shell sed -n 's/^\#define VERSION  *"\(.*\)"/\1/p' $(VERSION_FILE))
 VERSION_MINOR = $(shell sed -n 's/^\#define VERSION_REVISION  *"\(.*\)"/\1/p' $(VERSION_FILE))
@@ -9,7 +7,7 @@ FTP_FOLDER    = stable
 WIN_INSTALLER = distributions/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe
 
 .SILENT:
-.PHONY: help linux windows package-windows publish-windows livepoule-tag clean all
+.PHONY: help linux windows package-windows publish-windows livepoule-tag tests clean all
 
 all: linux
 
@@ -19,6 +17,7 @@ help:
 	@echo "make package-windows  Installeur windows (distributions/windows/Output)"
 	@echo "make publish-windows  Build puis publication de l'installeur Windows"
 	@echo "make livepoule-tag    Propose une version de LivePoule, fixe __version__, committe et pose le tag livepoule-vX.Y.Z"
+	@echo "make tests            Build et lance les tests du marshaller"
 	@echo "make clean            Supprime les répertoires de build (debug, release)"
 
 linux:
@@ -29,7 +28,7 @@ windows:
 	cmake --preset windows-release
 	cmake --build --preset windows-release
 
-windows-package: windows
+package-windows: windows
 	cmake --build --preset windows-package
 
 publish-windows: windows
@@ -37,6 +36,11 @@ publish-windows: windows
 
 livepoule-tag:
 	../../sources/LivePoule/tag.py
+
+tests:
+	cmake --preset linux
+	cmake --build debug/linux --target bellepoule-marshaller-tests
+	debug/linux/bellepoule-marshaller-tests
 
 clean:
 	rm -rf debug release

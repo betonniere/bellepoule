@@ -120,6 +120,25 @@ foreach(exe backend marshaller supervisor)
   endif()
 endforeach()
 
+# cmake --build . --target ${PRODUCT}-marshaller-tests && ctest --output-on-failure
+if(NOT WIN32)
+  enable_testing()
+
+  set(MARSHALLER_LIB_SOURCES ${MARSHALLER_SOURCES})
+  list(FILTER MARSHALLER_LIB_SOURCES EXCLUDE REGEX "/main\\.cpp$")
+  file(GLOB MARSHALLER_TEST_SOURCES CONFIGURE_DEPENDS ${SRC_ROOT}/BellePoule/marshaller/tests/*.cpp)
+
+  add_executable(${PRODUCT}-marshaller-tests EXCLUDE_FROM_ALL
+    ${MARSHALLER_LIB_SOURCES}
+    ${MARSHALLER_TEST_SOURCES})
+  target_include_directories(${PRODUCT}-marshaller-tests PRIVATE ${SRC_ROOT}/BellePoule/marshaller)
+  target_compile_definitions(${PRODUCT}-marshaller-tests PRIVATE BP_TEST_SHARE_DIR="${REPO_ROOT}")
+  target_link_libraries(${PRODUCT}-marshaller-tests PRIVATE ${PRODUCT})
+  set_target_properties(${PRODUCT}-marshaller-tests PROPERTIES BUILD_RPATH "\$ORIGIN")
+
+  add_test(NAME marshaller COMMAND ${PRODUCT}-marshaller-tests)
+endif()
+
 # Pas de console pour les applications graphiques en Release
 if(WIN32)
   foreach(exe backend marshaller supervisor)
