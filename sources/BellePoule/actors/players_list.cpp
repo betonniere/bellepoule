@@ -586,6 +586,15 @@ namespace People
   }
 
   // --------------------------------------------------------------------------------
+  void PlayersList::Redraw ()
+  {
+    if (_tree_view)
+    {
+      gtk_widget_queue_draw (GTK_WIDGET (_tree_view));
+    }
+  }
+
+  // --------------------------------------------------------------------------------
   gint PlayersList::CompareIterator (GtkTreeModel        *model,
                                      GtkTreeIter         *a,
                                      GtkTreeIter         *b,
