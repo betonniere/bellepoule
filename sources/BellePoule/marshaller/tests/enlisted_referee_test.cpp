@@ -159,9 +159,7 @@ TEST (referee_workload_follows_booked_minutes)
 }
 
 // Slot::RemoveReferee appelle OnRemovedFromSlot une fois PAR JOB du créneau.
-// OnRemovedFromSlot n'est pas idempotent : un second appel retire une seconde
-// fois la durée du créneau (Slot::RemoveReferee ne peut pas être exercé ici
-// sans Piste, on caractérise donc l'effet sur l'arbitre).
+// Un second appel ne doit pas retirer pas une seconde fois la durée du créneau.
 TEST (referee_workload_survives_repeated_removal)
 {
   EnlistedReferee *referee = MakeReferee ();
@@ -174,7 +172,7 @@ TEST (referee_workload_survives_repeated_removal)
   referee->OnRemovedFromSlot (a);
   referee->OnRemovedFromSlot (a);
 
-  KNOWN_BUG (referee->GetWorkload () == 30);
+  CHECK (referee->GetWorkload () == 30);
 
   referee->Release ();
   a->Release ();

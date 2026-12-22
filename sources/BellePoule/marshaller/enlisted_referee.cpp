@@ -76,6 +76,11 @@ namespace Marshaller
   // --------------------------------------------------------------------------------
   void EnlistedReferee::OnRemovedFromSlot (Slot *slot)
   {
+    if (g_list_find (_slots, slot) == nullptr)
+    {
+      return;
+    }
+
     _slots = g_list_remove (_slots,
                             slot);
 
