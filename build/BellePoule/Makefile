@@ -8,7 +8,7 @@ PRODUCT       = bellepoule
 FTP_FOLDER    = stable
 WIN_INSTALLER = distributions/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe
 
-.PHONY: help linux windows publish_windows clean all
+.PHONY: help linux windows publish_windows tests clean all
 
 all: linux
 
@@ -30,6 +30,11 @@ windows:
 
 package-windows: windows
 	cmake --build --preset windows-package
+
+tests:
+	cmake --preset linux
+	cmake --build debug/linux --target bellepoule-marshaller-tests
+	debug/linux/bellepoule-marshaller-tests
 
 publish-windows: windows
 	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(WIN_INSTALLER); quit"
