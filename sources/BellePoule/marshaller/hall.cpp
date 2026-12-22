@@ -1238,10 +1238,13 @@ namespace Marshaller
 
           if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (_glade->GetWidget ("no_referee"))))
           {
-            Slot *slot = (Slot *) free_slots->data;
+            if (free_slots)
+            {
+              Slot *slot = (Slot *) free_slots->data;
 
-            slot->Retain ();
-            slot->AddJob (job);
+              slot->Retain ();
+              slot->AddJob (job);
+            }
           }
           else
           {
@@ -1266,6 +1269,7 @@ namespace Marshaller
         PreservePiste (job_list,
                        sticky_slots);
 
+        if (job_list)
         {
           Job  *first = (Job *) job_list->data;
           Slot *slot  = first->GetSlot ();
