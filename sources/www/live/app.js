@@ -172,10 +172,7 @@ function viewPoules(m, view) {
       results.set(`${data[1].ref}|${data[0].ref}`, data[1]);
     }
 
-    const referees = kids(poule, 'Arbitre').map(a => {
-      const r = m.root.querySelector(`:scope > Arbitres > Arbitre[ID="${CSS.escape(a.getAttribute('REF'))}"]`);
-      return r ? `${clean(r.getAttribute('Nom'))} ${clean(r.getAttribute('Prenom'))}` : null;
-    }).filter(Boolean);
+    const referees = refereeNames(m, poule);
 
     const piste = poule.getAttribute('Piste');
     const heure = timeOf(poule);
@@ -264,6 +261,13 @@ function viewClapou(m, view) {
     }))));
 }
 
+function refereeNames(m, node) {
+  return kids(node, 'Arbitre').map(a => {
+    const r = m.root.querySelector(`:scope > Arbitres > Arbitre[ID="${CSS.escape(a.getAttribute('REF'))}"]`);
+    return r ? `${clean(r.getAttribute('Nom'))} ${clean(r.getAttribute('Prenom'))}` : null;
+  }).filter(Boolean);
+}
+
 function matchNode(m, match) {
   const sides   = kids(match, 'Tireur');
   const scored  = sides.some(s => s.hasAttribute('Score'));
@@ -277,7 +281,10 @@ function matchNode(m, match) {
       h('span', { class: 'score', text: scored && sides.length === 2 && s.hasAttribute('Score') ? s.getAttribute('Score') : '' }));
   };
   const info = [match.getAttribute('Piste') && `Piste ${match.getAttribute('Piste')}`, timeOf(match)].filter(Boolean).join(' · ');
-  return h('div', { class: 'match' }, slot(sides[0]), slot(sides[1]), info ? h('div', { class: 'info', text: info }) : null);
+  const referees = refereeNames(m, match);
+  return h('div', { class: 'match' }, slot(sides[0]), slot(sides[1]),
+    info ? h('div', { class: 'info', text: info }) : null,
+    referees.length ? h('div', { class: 'info', text: `Arbitre : ${referees.join(', ')}` }) : null);
 }
 
 function viewTableau(m, view) {
@@ -348,6 +355,7 @@ async function renderList(raw) {
   el.title.textContent = '';
   el.tabs.replaceChildren();
   el.filter.hidden = true;
+  applyCompetitionColor(null);
 
   if (!list.length) {
     el.content.replaceChildren(h('div', { class: 'empty', text: 'Aucune compétition disponible pour le moment.' }));
@@ -365,8 +373,23 @@ async function renderList(raw) {
 }
 
 // ---------------------------------------------------------------- compétition
+function applyCompetitionColor(color) {
+  const root = document.documentElement.style;
+  const m = /^#([0-9a-f]{6})$/i.exec(color || '');
+  if (!m) {
+    root.removeProperty('--accent');
+    root.removeProperty('--accent-text');
+    return;
+  }
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16));
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  root.setProperty('--accent', color);
+  root.setProperty('--accent-text', luminance > 0.6 ? '#000000' : '#ffffff');
+}
+
 function renderCompetition(raw) {
   model = parseCotcot(raw);
+  applyCompetitionColor(model.root.getAttribute('Couleur'));
   const view = model.views.find(v => v.key === route.view) || model.views.find(v => v.key === model.defaultView);
 
   el.title.textContent = `${titleOf(model.root)} — ${describe(model.root).join(' · ')}`;
@@ -449,21 +472,11 @@ function startTv(on) {
     if (direction > 0 && window.scrollY >= max - 1) {
       direction = -1;
       tvPausedAt = Date.now();
-      nextView();
     } else if (direction < 0 && window.scrollY <= 0) {
       direction = 1;
       tvPausedAt = Date.now();
     }
   }, 30);
-}
-
-// En mode grand écran, passe à l'onglet suivant après chaque défilement complet
-function nextView() {
-  if (!model || !route.file) return;
-  const keys = model.views.map(v => v.key);
-  const next = keys[(keys.indexOf(route.resolvedView) + 1) % keys.length];
-  const [, query] = location.hash.split('?');
-  location.hash = `#/c/${encodeURIComponent(route.file)}/${next}?${query || 'tv=1'}`;
 }
 
 // ---------------------------------------------------------------- initialisation
