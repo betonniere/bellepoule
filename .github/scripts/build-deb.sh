@@ -18,11 +18,11 @@ apt-get install -y --no-install-recommends \
 
 git config --global --add safe.directory '*'
 
-# wheel and LivePoule.exe (not versioned) come from the latest livepoule-v* tag
+# wheel and PouleRepeater.exe (not versioned) come from the latest poulerepeater-v* tag
 VENV=$(mktemp -d)
 python3 -m venv "$VENV"
 "$VENV/bin/pip" install --quiet build setuptools wheel
-PYTHON="$VENV/bin/python" "$REPO/sources/LivePoule/package.sh"
+PYTHON="$VENV/bin/python" "$REPO/sources/PouleRepeater/package.sh"
 
 # the staging step expects a git checkout of goocanvas on its BellePoule branch
 GOOCANVAS=$REPO/build/OpenSources/goocanvas

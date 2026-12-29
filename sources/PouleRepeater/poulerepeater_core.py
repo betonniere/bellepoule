@@ -15,7 +15,7 @@
 #   You should have received a copy of the GNU General Public License
 #   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
-"""Partie commune de LivePoule : protocole SmartPoule, chiffrement, TLS et serveur HTTP."""
+"""Partie commune de PouleRepeater : protocole SmartPoule, chiffrement, TLS et serveur HTTP."""
 
 import base64
 import datetime
@@ -54,7 +54,7 @@ def user_config_dir():
     return Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config')
 
 
-CONFIG_DIR = user_config_dir() / 'LivePoule'
+CONFIG_DIR = user_config_dir() / 'PouleRepeater'
 
 
 # --------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ def local_ip():
 def ensure_certificate(ip):
     """Certificat auto-signé valable pour l'adresse IP annoncée (recréé si elle change).
 
-    SmartPoule est servi en HTTPS : le navigateur refuse d'envoyer vers un LivePoule en HTTP.
+    SmartPoule est servi en HTTPS : le navigateur refuse d'envoyer vers un PouleRepeater en HTTP.
     """
     directory = CONFIG_DIR
     cert_path = directory / 'https_cert.pem'
@@ -148,7 +148,7 @@ def ensure_certificate(ip):
             pass
 
     key = ec.generate_private_key(ec.SECP256R1())
-    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'LivePoule')])
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'PouleRepeater')])
     now = datetime.datetime.now(datetime.timezone.utc)
     cert = (
         x509.CertificateBuilder()
@@ -195,7 +195,7 @@ class Receiver:
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 # Permet d'accepter le certificat depuis le navigateur du téléphone
-                body = 'LivePoule: certificat accepté, vous pouvez retourner dans SmartPoule.'.encode()
+                body = 'PouleRepeater: certificat accepté, vous pouvez retourner dans SmartPoule.'.encode()
 
                 self.send_response(200)
                 self.send_header('Content-Type', 'text/plain; charset=utf-8')
@@ -224,7 +224,7 @@ class Receiver:
                     receiver.events.put(parse_message(text))
                     status = 200
                 except Exception as error:
-                    print(f'[LivePoule] message rejeté: {error}')
+                    print(f'[PouleRepeater] message rejeté: {error}')
                     status = 400
 
                 self.send_response(status)

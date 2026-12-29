@@ -1,4 +1,4 @@
-# Génère le paquet LivePoule et le publie dans www/livepoule (servi par BellePoule).
+# Génère le paquet PouleRepeater et le publie dans www/poulerepeater (servi par BellePoule).
 #
 #   make          construit le wheel et met à jour wheel.txt
 #   make clean    supprime les fichiers temporaires de construction
@@ -7,7 +7,7 @@
 
 PYTHON      ?= python3
 BUILD_FLAGS ?= --no-isolation
-WWW_DIR     := ../www/livepoule
+WWW_DIR     := ../www/poulerepeater
 
 .PHONY: all wheel clean
 

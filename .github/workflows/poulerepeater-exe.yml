@@ -1,10 +1,10 @@
-name: LivePoule.exe
+name: PouleRepeater.exe
 
-# Un tag livepoule-v* compile l'exe et le publie dans la Release du même nom.
+# Un tag poulerepeater-v* compile l'exe et le publie dans la Release du même nom.
 # workflow_dispatch compile seulement (artefact), pour tester.
 on:
   push:
-    tags: ['livepoule-v*']
+    tags: ['poulerepeater-v*']
   workflow_dispatch:
 
 jobs:
@@ -19,11 +19,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build LivePoule.exe
+      - name: Build PouleRepeater.exe
         shell: cmd
         env:
           PYTHON: python
-        run: sources\LivePoule\build_exe.bat
+        run: sources\PouleRepeater\build_exe.bat
 
       - name: Show Python used
         shell: bash
@@ -33,29 +33,29 @@ jobs:
 
       - name: List DLLs and cryptography in the exe
         shell: bash
-        run: python -m PyInstaller.utils.cliutils.archive_viewer -l -b sources/www/livepoule/LivePoule.exe | grep -i -E "python3|vcruntime|msvcp|_rust|\.dll" | head -50
+        run: python -m PyInstaller.utils.cliutils.archive_viewer -l -b sources/www/poulerepeater/PouleRepeater.exe | grep -i -E "python3|vcruntime|msvcp|_rust|\.dll" | head -50
 
       - name: Smoke test (the exe must still run after 8 s)
         shell: pwsh
         run: |
-          $p = Start-Process sources/www/livepoule/LivePoule.exe -PassThru
+          $p = Start-Process sources/www/poulerepeater/PouleRepeater.exe -PassThru
           Start-Sleep -Seconds 8
-          if ($p.HasExited) { throw "LivePoule.exe a quitté avec le code $($p.ExitCode)" }
+          if ($p.HasExited) { throw "PouleRepeater.exe a quitté avec le code $($p.ExitCode)" }
           Stop-Process -Id $p.Id
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LivePoule.exe
-          path: sources/www/livepoule/LivePoule.exe
+          name: PouleRepeater.exe
+          path: sources/www/poulerepeater/PouleRepeater.exe
           if-no-files-found: error
 
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/livepoule-v')
+        if: startsWith(github.ref, 'refs/tags/poulerepeater-v')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
           gh release view "$TAG" > /dev/null 2>&1 \
-            || gh release create "$TAG" --title "$TAG" --notes "LivePoule.exe"
-          gh release upload "$TAG" sources/www/livepoule/LivePoule.exe --clobber
+            || gh release create "$TAG" --title "$TAG" --notes "PouleRepeater.exe"
+          gh release upload "$TAG" sources/www/poulerepeater/PouleRepeater.exe --clobber

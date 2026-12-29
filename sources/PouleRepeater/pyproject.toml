@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "livepoule"
+name = "poulerepeater"
 dynamic = ["version"]
-description = "Afficheur de match BellePoule (LivePoule) connecté à SmartPoule par QR code"
+description = "Afficheur de match BellePoule (PouleRepeater) connecté à SmartPoule par QR code"
 readme = "README.md"
 license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.8"
@@ -15,10 +15,10 @@ dependencies = [
 ]
 
 [project.scripts]
-livepoule = "livepoule_tk:main"
+poulerepeater = "poulerepeater_tk:main"
 
 [tool.setuptools]
-py-modules = ["livepoule_core", "livepoule_tk"]
+py-modules = ["poulerepeater_core", "poulerepeater_tk"]
 
 [tool.setuptools.dynamic]
-version = { attr = "livepoule_core.__version__" }
+version = { attr = "poulerepeater_core.__version__" }

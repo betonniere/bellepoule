@@ -133,17 +133,17 @@ void Tournament::Start (gchar *filename)
   }
 
   {
-    GtkWidget *link_button = _glade->GetWidget ("livepoule_linkbutton");
-    gchar     *livepoule_url;
+    GtkWidget *link_button = _glade->GetWidget ("poulerepeater_linkbutton");
+    gchar     *poulerepeater_url;
 
-    livepoule_url = g_strdup_printf ("https://%s%s/livepoule/", Net::Ring::_broker->GetIpV4Address (), Global::_https_port);
+    poulerepeater_url = g_strdup_printf ("https://%s%s/poulerepeater/", Net::Ring::_broker->GetIpV4Address (), Global::_https_port);
 
     gtk_link_button_set_uri (GTK_LINK_BUTTON (link_button),
-                             livepoule_url);
+                             poulerepeater_url);
     gtk_button_set_label (GTK_BUTTON (link_button),
-                          livepoule_url);
+                          poulerepeater_url);
 
-    g_free (livepoule_url);
+    g_free (poulerepeater_url);
   }
 
   if (filename)
@@ -1312,7 +1312,7 @@ void Tournament::OnWebAppServerState (Net::WebAppServer *server,
                      in_progress,
                      on);
 
-  gtk_widget_set_sensitive (_glade->GetWidget ("livepoule_linkbutton"),
+  gtk_widget_set_sensitive (_glade->GetWidget ("poulerepeater_linkbutton"),
                             (on == TRUE));
 }
 

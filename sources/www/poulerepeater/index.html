@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LivePoule</title>
+<title>PouleRepeater</title>
 <style>
   body { font-family: sans-serif; max-width: 46em; margin: 2em auto; padding: 0 1em; color: #222; }
   h1 { margin-bottom: 0; }
@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<h1>LivePoule</h1>
+<h1>PouleRepeater</h1>
 <p>Afficheur de match (scores, chrono, tireurs) pour une machine de piste.
 SmartPoule s'y connecte en flashant le QR code affiché par l'application.</p>
 
@@ -20,7 +20,7 @@ SmartPoule s'y connecte en flashant le QR code affiché par l'application.</p>
 <pre id="linux"></pre>
 
 <h2>Windows</h2>
-<p><a href="LivePoule.exe">Télécharger LivePoule.exe</a>, puis le lancer par double-clic
+<p><a href="PouleRepeater.exe">Télécharger PouleRepeater.exe</a>, puis le lancer par double-clic
 (rien d'autre à installer).</p>
 <p class="hint">Si Windows affiche « Windows a protégé votre ordinateur » :
 <em>Informations complémentaires</em> puis <em>Exécuter quand même</em>.</p>
@@ -36,7 +36,7 @@ Ports TCP 35830 à 35839 à ouvrir dans le pare-feu.</p>
 <script>
   const host = location.host;
   document.getElementById('linux').textContent =
-    `curl -ksS https://${host}/livepoule/install.sh | sh -s ${host}`;
+    `curl -ksS https://${host}/poulerepeater/install.sh | sh -s ${host}`;
 
   fetch('wheel.txt').then(r => r.text()).then(name => {
     document.getElementById('wheel').href = name.trim();

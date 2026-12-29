@@ -15,7 +15,7 @@
 #   You should have received a copy of the GNU General Public License
 #   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
-"""Afficheur de match LivePoule.
+"""Afficheur de match PouleRepeater.
 qrcode et cryptography sont nécessaires.
 """
 
@@ -27,7 +27,7 @@ import tkinter.font
 
 import qrcode
 
-from livepoule_core import (
+from poulerepeater_core import (
     BACKGROUND,
     DEFAULT_COLOR,
     DEFAULT_DURATION,
@@ -104,7 +104,7 @@ class Screen:
         )
 
         self.root = tkinter.Tk()
-        self.root.title('LivePoule')
+        self.root.title('PouleRepeater')
         self.root.configure(background=BACKGROUND)
         self.family = tkinter.font.nametofont('TkDefaultFont').actual('family')
         self.fonts = {}
@@ -216,7 +216,7 @@ class Screen:
     # ----------------------------------------------------------------------------
     def on_message(self, name, body):
         if name == 'SmartPoule::RefereeHandshake':
-            published = body.get('livepoule-version', '')
+            published = body.get('poulerepeater-version', '')
             self.update_version = published if is_newer(published) else None
             self.hide_code()
             self.reset_display()
@@ -513,7 +513,7 @@ class Screen:
 # --------------------------------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser(
-        description='Afficheur de match LivePoule (Tkinter)'
+        description='Afficheur de match PouleRepeater (Tkinter)'
     )
     parser.add_argument('--strip', type=int, default=1, help='numéro de piste')
     parser.add_argument('--ip', help='adresse IP annoncée dans le QR code')

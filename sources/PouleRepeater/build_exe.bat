@@ -1,5 +1,5 @@
 @echo off
-rem Génère LivePoule.exe (autonome) et le publie dans ..\www\livepoule,
+rem Génère PouleRepeater.exe (autonome) et le publie dans ..\www\poulerepeater,
 rem d'où BellePoule le sert. À lancer sous Windows avec Python 3 (Tkinter inclus).
 setlocal
 cd /d "%~dp0"
@@ -12,12 +12,12 @@ if not defined PYTHON set PYTHON=py
 %PYTHON% -m pip install --quiet pyinstaller qrcode cryptography || exit /b 1
 
 %PYTHON% -m PyInstaller --noconfirm --clean --onefile --windowed ^
-    --name LivePoule ^
+    --name PouleRepeater ^
     --icon "%~dp0..\..\resources\cocotte2.ico" ^
-    --distpath ..\www\livepoule ^
+    --distpath ..\www\poulerepeater ^
     --workpath build ^
     --specpath build ^
-    livepoule_tk.py || exit /b 1
+    poulerepeater_tk.py || exit /b 1
 
 rmdir /s /q build
-echo LivePoule.exe publié dans ..\www\livepoule
+echo PouleRepeater.exe publié dans ..\www\poulerepeater

@@ -70,7 +70,7 @@
   const DEFAULT_TIME = 3 * 60;
 
   const state = {
-    brokers: {BellePoule: null, LivePoule: null},  // {url, name, ref, key}
+    brokers: {BellePoule: null, PouleRepeater: null},  // {url, name, ref, key}
     round:   null,                                 // {competition, title, bouts}
     selected: 0
   };
@@ -113,7 +113,15 @@
         return;
       }
 
-      state.brokers  = Object.assign (state.brokers, data.brokers);
+      // Les brokers inconnus (ex : ancien LivePoule) sont ignorés
+      for (const name of Object.keys (state.brokers))
+      {
+        if (data.brokers && data.brokers[name])
+        {
+          state.brokers[name] = data.brokers[name];
+        }
+      }
+
       state.selected = data.selected || 0;
 
       if (data.round)
@@ -142,9 +150,9 @@
   }
 
   // --------------------------------------------------------
-  // Communication avec BellePoule / LivePoule
+  // Communication avec BellePoule / PouleRepeater
   // --------------------------------------------------------
-  const send_queue = {BellePoule: Promise.resolve (), LivePoule: Promise.resolve ()};
+  const send_queue = {BellePoule: Promise.resolve (), PouleRepeater: Promise.resolve ()};
 
   function setBrokerStatus (name, ok)
   {
@@ -156,7 +164,7 @@
   }
 
   // --------------------------------------------------------
-  // Un LivePoule en HTTPS auto-signé n'est joignable qu'après avoir accepté son certificat
+  // Un PouleRepeater en HTTPS auto-signé n'est joignable qu'après avoir accepté son certificat
   // dans le navigateur (impossible depuis la page : il faut naviguer vers son adresse).
   function showAuthorizeLink (name)
   {
@@ -177,20 +185,20 @@
   }
 
   // --------------------------------------------------------
-  // Version de LivePoule publiée par BellePoule (nom du wheel listé dans wheel.txt).
-  // Elle est transmise à LivePoule, qui signale ainsi lui-même qu'il est périmé sans accès internet.
-  let published_livepoule = null;
+  // Version de PouleRepeater publiée par BellePoule (nom du wheel listé dans wheel.txt).
+  // Elle est transmise à PouleRepeater, qui signale ainsi lui-même qu'il est périmé sans accès internet.
+  let published_poulerepeater = null;
 
-  async function publishedLivePouleVersion ()
+  async function publishedPouleRepeaterVersion ()
   {
-    if (published_livepoule === null && location.protocol.startsWith ('http'))
+    if (published_poulerepeater === null && location.protocol.startsWith ('http'))
     {
       try
       {
-        const response = await fetch ('/livepoule/wheel.txt');
-        const match    = (await response.text ()).match (/^livepoule-(\d+(?:\.\d+)*)-/);
+        const response = await fetch ('/poulerepeater/wheel.txt');
+        const match    = (await response.text ()).match (/^poulerepeater-(\d+(?:\.\d+)*)-/);
 
-        published_livepoule = (response.ok && match) ? match[1] : '';
+        published_poulerepeater = (response.ok && match) ? match[1] : '';
       }
       catch (e)
       {
@@ -198,7 +206,7 @@
       }
     }
 
-    return published_livepoule || '';
+    return published_poulerepeater || '';
   }
 
   // --------------------------------------------------------
@@ -206,23 +214,23 @@
   {
     const message = new Message ('SmartPoule::RefereeHandshake');
 
-    if (name === 'LivePoule')
+    if (name === 'PouleRepeater')
     {
-      message.set ('livepoule-version', await publishedLivePouleVersion ());
+      message.set ('poulerepeater-version', await publishedPouleRepeaterVersion ());
     }
 
     return send (name, message);
   }
 
   // --------------------------------------------------------
-  // Au retour de l'onglet d'autorisation, relance la connexion à LivePoule
-  function retryLivePoule ()
+  // Au retour de l'onglet d'autorisation, relance la connexion à PouleRepeater
+  function retryPouleRepeater ()
   {
-    const row = document.querySelector ('.broker[data-broker="LivePoule"]');
+    const row = document.querySelector ('.broker[data-broker="PouleRepeater"]');
 
-    if (state.brokers.LivePoule && row.classList.contains ('error'))
+    if (state.brokers.PouleRepeater && row.classList.contains ('error'))
     {
-      handshake ('LivePoule');
+      handshake ('PouleRepeater');
     }
   }
 
@@ -343,8 +351,8 @@
         console.warn ('SmartPoule: envoi impossible', e);
         setBrokerStatus (name, false);
         setStatus (`Erreur de transmission vers ${name}`
-                   + ((name === 'LivePoule' && broker.url.startsWith ('https:'))
-                      ? '\nTouchez « Autoriser » pour accepter le certificat de LivePoule, puis revenez ici.'
+                   + ((name === 'PouleRepeater' && broker.url.startsWith ('https:'))
+                      ? '\nTouchez « Autoriser » pour accepter le certificat de PouleRepeater, puis revenez ici.'
                       : ''));
         return false;
       }
@@ -475,7 +483,7 @@
       message.set ('red-score',    bout.scoreA.value);
       message.set ('green-fencer', bout.fencerB.name);
       message.set ('green-score',  bout.scoreB.value);
-      send ('LivePoule', message);
+      send ('PouleRepeater', message);
     }
   }
 
@@ -665,7 +673,7 @@
       {
         message.set ('state', state_name);
       }
-      send ('LivePoule', message);
+      send ('PouleRepeater', message);
     },
 
     setState (name)
@@ -832,12 +840,12 @@
     if (qr.user)
     {
       const {host, port, name, ref, key} = qr.user;
-      const broker_name = (name === 'Piste') ? 'LivePoule' : 'BellePoule';
+      const broker_name = (name === 'Piste') ? 'PouleRepeater' : 'BellePoule';
 
       // BellePoule héberge cette page : son adresse (éventuellement en .local) est celle de la page,
       // plus fiable que l'adresse IP encodée dans le QR code.
       const served = location.protocol.startsWith ('http') && (broker_name === 'BellePoule');
-      // Une page HTTPS ne peut joindre qu'un LivePoule en HTTPS (contenu mixte)
+      // Une page HTTPS ne peut joindre qu'un PouleRepeater en HTTPS (contenu mixte)
       const scheme = (location.protocol === 'https:') ? 'https' : 'http';
       const url    = served ? location.origin : `${scheme}://${host}:${port}`;
 
@@ -1015,7 +1023,7 @@
       }
     });
 
-    document.addEventListener ('visibilitychange', () => { if (!document.hidden) { refreshRound (); retryLivePoule (); } });
+    document.addEventListener ('visibilitychange', () => { if (!document.hidden) { refreshRound (); retryPouleRepeater (); } });
     document.addEventListener ('visibilitychange', keepAwake);
     keepAwake ();
 

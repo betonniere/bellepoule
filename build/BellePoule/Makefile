@@ -7,18 +7,18 @@ FTP_FOLDER    = stable
 WIN_INSTALLER = distributions/windows/Output/$(PRODUCT)-$(VERSION_MAJOR)-$(VERSION_MINOR)-win.exe
 
 .SILENT:
-.PHONY: help linux windows package-windows publish-windows livepoule-tag tests clean all
+.PHONY: help linux windows package-windows publish-windows poulerepeater-tag tests clean all
 
 all: linux
 
 help:
-	@echo "make linux            Build Linux Debug (distributions/debug/linux)"
-	@echo "make windows          Binaires Windows"
-	@echo "make package-windows  Installeur windows (distributions/windows/Output)"
-	@echo "make publish-windows  Build puis publication de l'installeur Windows"
-	@echo "make livepoule-tag    Propose une version de LivePoule, fixe __version__, committe et pose le tag livepoule-vX.Y.Z"
-	@echo "make tests            Build et lance les tests du marshaller"
-	@echo "make clean            Supprime les répertoires de build (debug, release)"
+	@echo "make linux             Build Linux Debug (distributions/debug/linux)"
+	@echo "make windows           Binaires Windows"
+	@echo "make package-windows   Installeur windows (distributions/windows/Output)"
+	@echo "make publish-windows   Build puis publication de l'installeur Windows"
+	@echo "make poulerepeater-tag Propose une version de PouleRepeater, fixe __version__, committe et pose le tag poulerepeater-vX.Y.Z"
+	@echo "make tests             Build et lance les tests du marshaller"
+	@echo "make clean             Supprime les répertoires de build (debug, release)"
 
 linux:
 	cmake --preset linux
@@ -34,8 +34,8 @@ package-windows: windows
 publish-windows: windows
 	lftp -u betton.escrime ftp://ftpperso.free.fr -e "put -O /documents/BellePoule/$(FTP_FOLDER) $(WIN_INSTALLER); quit"
 
-livepoule-tag:
-	../../sources/LivePoule/tag.py
+poulerepeater-tag:
+	../../sources/PouleRepeater/tag.py
 
 tests:
 	cmake --preset linux

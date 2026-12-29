@@ -1,10 +1,10 @@
 #!/bin/sh
-# Installe LivePoule depuis BellePoule (Linux, Raspberry Pi OS).
-# Usage : curl -ksS https://IP:8443/livepoule/install.sh | sh -s IP:8443
+# Installe PouleRepeater depuis BellePoule (Linux, Raspberry Pi OS).
+# Usage : curl -ksS https://IP:8443/poulerepeater/install.sh | sh -s IP:8443
 set -e
 
 SERVER="${1:?usage: install.sh IP:PORT}"
-BASE="https://$SERVER/livepoule"
+BASE="https://$SERVER/poulerepeater"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -28,4 +28,4 @@ pipx install --force "$TMP/$WHEEL"
 pipx ensurepath
 
 echo
-echo "LivePoule est installé. Lancement : livepoule --strip 1"
+echo "PouleRepeater est installé. Lancement : poulerepeater --strip 1"

@@ -110,7 +110,7 @@ if __name__ == '__main__':
         tidy(args.source)
     else:
         for path, dirs, files in os.walk('../../sources'):
-            if path.endswith('LivePoule') is False:
+            if path.endswith('PouleRepeater') is False:
                 print('\n' + Color.BLUE + path + Color.END)
                 for f in files:
                     if f.endswith('.cpp') or f.endswith('.hpp'):

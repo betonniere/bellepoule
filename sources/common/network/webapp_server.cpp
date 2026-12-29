@@ -46,7 +46,7 @@ namespace Net
     g_cond_init  (&_start_cond);
 
     _www_directory       = g_build_filename (Global::_www_static, "smartpoule", nullptr);
-    _livepoule_directory = g_build_filename (Global::_www_static, "livepoule", nullptr);
+    _poulerepeater_directory = g_build_filename (Global::_www_static, "poulerepeater", nullptr);
 
     _instance = this;
   }
@@ -59,7 +59,7 @@ namespace Net
     _instance = nullptr;
 
     g_free (_www_directory);
-    g_free (_livepoule_directory);
+    g_free (_poulerepeater_directory);
     g_free (_ip_address);
     g_mutex_clear (&_start_mutex);
     g_cond_clear  (&_start_cond);
@@ -125,7 +125,7 @@ namespace Net
     struct lws_context_creation_info  info;
     static struct lws_protocols       protocols[3];
     static struct lws_http_mount      mount;
-    static struct lws_http_mount      livepoule_mount;
+    static struct lws_http_mount      poulerepeater_mount;
     static struct lws_protocol_vhost_options mime_wheel = { nullptr,      nullptr,     ".whl", "application/octet-stream" };
     static struct lws_protocol_vhost_options mime_exe   = { &mime_wheel,  nullptr,     ".exe", "application/octet-stream" };
     static struct lws_protocol_vhost_options mime_sh    = { &mime_exe,    nullptr,     ".sh",  "text/plain" };
@@ -154,16 +154,16 @@ namespace Net
     mount.origin         = _www_directory;
     mount.def            = "index.html";
     mount.origin_protocol = LWSMPRO_FILE;
-    mount.mount_next      = &livepoule_mount;
+    mount.mount_next      = &poulerepeater_mount;
 
-    // Téléchargement de LivePoule depuis la machine de piste
-    memset (&livepoule_mount, 0, sizeof (livepoule_mount));
-    livepoule_mount.mountpoint      = "/livepoule";
-    livepoule_mount.mountpoint_len  = (unsigned char) strlen (livepoule_mount.mountpoint);
-    livepoule_mount.origin          = _livepoule_directory;
-    livepoule_mount.def             = "index.html";
-    livepoule_mount.origin_protocol = LWSMPRO_FILE;
-    livepoule_mount.extra_mimetypes = &mime_sh;
+    // Téléchargement de PouleRepeater depuis la machine de piste
+    memset (&poulerepeater_mount, 0, sizeof (poulerepeater_mount));
+    poulerepeater_mount.mountpoint      = "/poulerepeater";
+    poulerepeater_mount.mountpoint_len  = (unsigned char) strlen (poulerepeater_mount.mountpoint);
+    poulerepeater_mount.origin          = _poulerepeater_directory;
+    poulerepeater_mount.def             = "index.html";
+    poulerepeater_mount.origin_protocol = LWSMPRO_FILE;
+    poulerepeater_mount.extra_mimetypes = &mime_sh;
 
     memset (&info, 0, sizeof (info));
     {

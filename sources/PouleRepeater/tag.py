@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fixe __version__ de LivePoule, committe et pose le tag livepoule-vX.Y.Z.
+"""Fixe __version__ de PouleRepeater, committe et pose le tag poulerepeater-vX.Y.Z.
 
 La version proposée est __version__ si elle n'est pas encore taguée, sinon la dernière
 version taguée avec son dernier nombre incrémenté. Elle est demandée, sauf si
-LIVEPOULE_VERSION est fourni. Le push du tag (non fait ici) déclenche le workflow
-livepoule-exe.
+POULEREPEATER_VERSION est fourni. Le push du tag (non fait ici) déclenche le workflow
+poulerepeater-exe.
 """
 
 import os
@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CORE = HERE / 'livepoule_core.py'
-PREFIX = 'livepoule-v'
+CORE = HERE / 'poulerepeater_core.py'
+PREFIX = 'poulerepeater-v'
 VERSION_LINE = re.compile(r"^__version__ = '(.*)'$", re.MULTILINE)
 
 
@@ -50,7 +50,7 @@ def main():
     if last:
         changes = git('log', '--oneline', f'{PREFIX}{last}..HEAD', '--', '.')
         if not changes:
-            fail(f"LivePoule n'a pas changé depuis {PREFIX}{last} : rien à taguer")
+            fail(f"PouleRepeater n'a pas changé depuis {PREFIX}{last} : rien à taguer")
 
         print(f'Modifications depuis {PREFIX}{last} :')
         print('\n'.join(f'  {line}' for line in changes.splitlines()))
@@ -61,11 +61,11 @@ def main():
         numbers = key(last)
         suggested = '.'.join(map(str, (*numbers[:-1], numbers[-1] + 1)))
 
-    version = os.environ.get('LIVEPOULE_VERSION')
+    version = os.environ.get('POULEREPEATER_VERSION')
     if not version:
         if not sys.stdin.isatty():
-            fail('Version à fournir : LIVEPOULE_VERSION=X.Y.Z')
-        version = input(f'Version de LivePoule [{suggested}] : ').strip() or suggested
+            fail('Version à fournir : POULEREPEATER_VERSION=X.Y.Z')
+        version = input(f'Version de PouleRepeater [{suggested}] : ').strip() or suggested
 
     if not re.fullmatch(r'\d+(\.\d+)*', version):
         fail(f'Version invalide : {version}')
@@ -82,7 +82,7 @@ def main():
             VERSION_LINE.sub(f"__version__ = '{version}'", text, count=1),
             encoding='utf-8',
         )
-        git('commit', '-q', '-m', f'LivePoule {version}.', '--', str(CORE))
+        git('commit', '-q', '-m', f'PouleRepeater {version}.', '--', str(CORE))
 
     git('tag', PREFIX + version)
     print(

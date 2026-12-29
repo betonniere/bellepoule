@@ -81,7 +81,7 @@ namespace Net
       struct lws_context   *_context;
       GList                *_clients;
       gchar                *_www_directory;
-      gchar                *_livepoule_directory;
+      gchar                *_poulerepeater_directory;
       gchar                *_ip_address;
 
       ~WebAppServer () override;

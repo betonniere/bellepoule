@@ -12,7 +12,7 @@ Elle est hébergée et servie par BellePoule avec le serveur web existant.
    le navigateur n'autorise la caméra qu'en HTTPS.
    Pour BellePoule, les échanges passent par la page elle-même (même origine, le nom `.local` fonctionne),
    et non par l'adresse IP encodée dans le QR code.
-2. Onglet 🔑 : scanner le QR code de connexion de BellePoule (et celui de la piste pour LivePoule).
+2. Onglet 🔑 : scanner le QR code de connexion de BellePoule (et celui de la piste pour PouleRepeater).
 3. Scanner le QR code d'une feuille de match papier : les matches arrivent dans l'onglet ☰.
    La liste est resynchronisée avec BellePoule à chaque affichage de l'onglet ☰, au retour de l'application au premier plan et à la reconnexion
    (résultats des matches terminés ; un match en cours n'est pas écrasé).
@@ -23,7 +23,7 @@ Elle est hébergée et servie par BellePoule avec le serveur web existant.
 - Un navigateur ne peut ni écouter un port ni émettre en UDP : la page ouvre un WebSocket sécurisé
   (`wss://<hôte>/ws`, sous-protocole `smartpoule`) vers BellePoule (`sources/common/network/webapp_server.cpp`,
   libwebsockets, TLS). Les messages restent chiffrés en AES avec la clé du QR code et sont poussés en direct.
-- Contenu mixte : depuis la page HTTPS, l'envoi direct vers LivePoule n'est possible qu'en HTTPS (LivePoule sert en HTTPS avec un certificat auto-signé) ;
+- Contenu mixte : depuis la page HTTPS, l'envoi direct vers PouleRepeater n'est possible qu'en HTTPS (PouleRepeater sert en HTTPS avec un certificat auto-signé) ;
   après le scan du QR code de la piste, toucher « Autoriser » (onglet 🔑) : l'adresse de la piste s'ouvre dans un nouvel onglet pour accepter le certificat une fois,
   puis revenir dans SmartPoule, qui relance la connexion tout seul (un navigateur n'offre aucun autre moyen d'accepter un certificat).
 - Le Wi-Fi n'est pas configuré automatiquement : le QR code réseau affiche le SSID et le mot de passe.
