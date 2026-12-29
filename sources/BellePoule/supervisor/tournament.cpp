@@ -106,7 +106,7 @@ void Tournament::Start (gchar *filename)
     GtkWidget *link_button = _glade->GetWidget ("linkbutton");
     gchar     *html_url;
 
-    html_url = g_strdup_printf ("http://%s%s", Net::Ring::_broker->GetIpV4Address (), Global::_www_port);
+    html_url = g_strdup_printf ("http://%s%s/poulecast/", Net::Ring::_broker->GetIpV4Address (), Global::_www_port);
 
     SetFlashRef (html_url);
 

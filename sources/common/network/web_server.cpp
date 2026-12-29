@@ -241,6 +241,29 @@ namespace Net
       return Reply (connection, MHD_HTTP_BAD_REQUEST, "text/plain", "Bad request", 11);
     }
 
+    {
+      static const gchar prefix[] = "/poulecast";
+
+      if (g_strcmp0 (url, "/") == 0 || g_strcmp0 (url, prefix) == 0)
+      {
+        struct MHD_Response *response = MHD_create_response_from_buffer (0, (void *) "", MHD_RESPMEM_PERSISTENT);
+        int                  ret;
+
+        MHD_add_response_header (response, "Location", "/poulecast/");
+        ret = MHD_queue_response (connection, MHD_HTTP_MOVED_PERMANENTLY, response);
+        MHD_destroy_response (response);
+
+        return ret;
+      }
+
+      if (g_str_has_prefix (url, "/poulecast/") == FALSE)
+      {
+        return Reply (connection, MHD_HTTP_NOT_FOUND, "text/plain", not_found, strlen (not_found));
+      }
+
+      url += strlen (prefix);
+    }
+
     if (g_strcmp0 (url, "/api/competitions") == 0)
     {
       GString  *json  = g_string_new ("[");
@@ -273,7 +296,7 @@ namespace Net
       }
       else
       {
-        path = g_build_filename (Global::_www_static, "live", &url[1], nullptr);
+        path = g_build_filename (Global::_www_static, "poulecast", &url[1], nullptr);
       }
 
       if (g_file_test (path, G_FILE_TEST_IS_REGULAR) && g_file_get_contents (path, &content, &length, nullptr))
