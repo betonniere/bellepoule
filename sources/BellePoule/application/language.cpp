@@ -120,11 +120,70 @@ Language::Language ()
 #endif
 
   textdomain ("BellePoule");
+
+  CacheTooltips ();
 }
 
 // --------------------------------------------------------------------------------
 Language::~Language ()
 {
+  g_hash_table_destroy (_tooltips);
+}
+
+// --------------------------------------------------------------------------------
+void Language::CacheTooltips ()
+{
+  // Translations are cached here because changing LANGUAGE is not allowed
+  // once GTK has created its threads.
+  gchar *contents;
+  gchar *filename = g_build_filename (Global::_share_dir, "resources", "translations", "index.txt", nullptr);
+  gchar *favorite = g_strdup (g_getenv ("LANGUAGE"));
+
+  _tooltips = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+
+  if (g_file_get_contents (filename,
+                           &contents,
+                           nullptr,
+                           nullptr) == TRUE)
+  {
+    gchar **lines = g_strsplit_set (contents, "\n", 0);
+
+    for (guint l = 0; lines[l] && lines[l][0]; l++)
+    {
+      gchar **tokens = g_strsplit_set (lines[l], ";", 0);
+
+      if (tokens && tokens[0])
+      {
+        g_setenv ("LANGUAGE",
+                  tokens[0],
+                  TRUE);
+        textdomain ("BellePoule");
+
+        g_hash_table_insert (_tooltips,
+                             g_strdup (tokens[0]),
+                             g_strdup (gettext ("Restart BellePoule for this change to take effect")));
+      }
+      g_strfreev (tokens);
+    }
+
+    g_strfreev (lines);
+    g_free (contents);
+  }
+
+  if (favorite)
+  {
+    g_setenv ("LANGUAGE",
+              favorite,
+              TRUE);
+  }
+  else
+  {
+    g_unsetenv ("LANGUAGE");
+  }
+  textdomain ("BellePoule");
+
+  g_free (favorite);
+  g_free (filename);
 }
 
 // --------------------------------------------------------------------------------
@@ -167,11 +226,6 @@ void Language::Populate (GtkMenuItem  *menu_item,
         {
           GtkWidget *item;
 
-          g_setenv ("LANGUAGE",
-                    tokens[0],
-                    TRUE);
-          textdomain ("BellePoule");
-
           g_strdelimit (tokens[1],
                         "\n\r",
                         '\0');
@@ -182,7 +236,7 @@ void Language::Populate (GtkMenuItem  *menu_item,
           gtk_menu_shell_append (menu_shell,
                                  item);
           gtk_widget_set_tooltip_text (item,
-                                       gettext ("Restart BellePoule for this change to take effect"));
+                                       (const gchar *) g_hash_table_lookup (_tooltips, tokens[0]));
 
           g_signal_connect (item, "toggled",
                             G_CALLBACK (OnLocaleToggled), (void *)
@@ -204,15 +258,7 @@ void Language::Populate (GtkMenuItem  *menu_item,
       {
         gtk_menu_item_set_label (menu_item,
                                  favorite);
-        g_setenv ("LANGUAGE",
-                  favorite,
-                  TRUE);
-        textdomain ("BellePoule");
         g_free (favorite);
-      }
-      else
-      {
-        g_unsetenv ("LANGUAGE");
       }
 
       g_strfreev (lines);

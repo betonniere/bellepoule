@@ -27,7 +27,11 @@ class Language : public Object
                    GtkMenuShell *menu_shell);
 
   private:
+    GHashTable *_tooltips;
+
     ~Language () override;
+
+    void CacheTooltips ();
 
     static void OnLocaleToggled (GtkCheckMenuItem *checkmenuitem,
                                  gchar            *locale);

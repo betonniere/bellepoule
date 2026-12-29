@@ -15,6 +15,7 @@
 //   along with BellePoule.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <stdlib.h>
+#include <locale.h>
 #include <curl/curl.h>
 #include <unistd.h>
 #include <sys/types.h>
@@ -193,6 +194,11 @@ Application::Application (Net::Ring::Role     role,
       g_free (gtkrc);
     }
 
+    setlocale (LC_ALL, "");
+
+    Global::_user_config = new UserConfig (public_name);
+    _language            = new Language ();
+
     {
       gtk_init (argc, argv);
 
@@ -212,15 +218,11 @@ Application::Application (Net::Ring::Role     role,
 
   curl_global_init (CURL_GLOBAL_ALL);
 
-  Global::_user_config = new UserConfig (public_name);
-
   {
     _version_downloader = new Net::Downloader ("_version_downloader",
                                                this);
     _version_downloader->Start ("http://betton.escrime.free.fr/documents/BellePoule/latest.html");
   }
-
-  _language = new Language ();
 }
 
 // --------------------------------------------------------------------------------
