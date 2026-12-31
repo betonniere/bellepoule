@@ -140,6 +140,50 @@ namespace Net
     {
       Upload ();
       curl_formfree (_form_head);
+
+      if (_current_job == 0)
+      {
+        UseServerTempFile ();
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------------
+  void GregUploader::UseServerTempFile ()
+  {
+    // GREG renames the uploaded file and announces the new name in the
+    // action of the validation form: ...envoyer.php?fichier=<name>&amp;valide=1
+    const gchar *body = GetResponseBody ();
+
+    if (body)
+    {
+      const gchar *form = g_strstr_len (body, -1, "ValidationResultat");
+
+      if (form)
+      {
+        const gchar *key = g_strstr_len (form, -1, "envoyer.php?fichier=");
+
+        if (key)
+        {
+          const gchar *begin = key + strlen ("envoyer.php?fichier=");
+          const gchar *end   = begin;
+
+          while (*end && (*end != '"') && (*end != '&'))
+          {
+            end++;
+          }
+
+          if (end > begin)
+          {
+            gchar *name = g_strndup (begin, end - begin);
+
+            g_free (_job_url[1]);
+            _job_url[1] = g_strdup_printf ("https://greg.escrime-info.com/envoyer.php?fichier=%s&valide=1",
+                                           name);
+            g_free (name);
+          }
+        }
+      }
     }
   }
 

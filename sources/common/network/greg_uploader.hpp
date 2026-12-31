@@ -56,6 +56,8 @@ namespace Net
 
       void Looper () override;
 
+      void UseServerTempFile ();
+
       static void FeedFormField (GQuark        quark,
                                  const gchar  *value,
                                  GregUploader *uploader);
